@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Installation du serveur FTP et ajout d&#x27;un nom de domaine sur un serveur dédié (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Installation du serveur FTP et ajout d&#x27;un nom de domaine sur un serveur dédié », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/">https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/</a></li>
+<li>Publié le : 2011-08-13T10:28:53</li>
+<li>Dernière modification avant la mise à jour : 2016-07-08T18:11:53</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : apache, bind, configuration ndd, dns, 134, 384, 402, 401, 383, 399, 376</li>
+<li>Identifiant WordPress : 1492, slug : installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Installation du serveur FTP et ajout d&#x27;un nom de domaine sur un serveur dédié</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/#Installation_du_serveur_FTP" >Installation du serveur FTP</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/#Configuration_dapache_les_virtuals_hosts" >Configuration d&rsquo;apache : les virtuals hosts</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/#Configuration_des_DNS_avec_Bind9" >Configuration des DNS avec Bind9</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/#Manipulation_a_faire_sur_le_panel_dOVH" >Manipulation à faire sur le panel d&rsquo;OVH</a></li></ul></nav></div>
+<p>Dans ce tutoriel consacré aux serveurs dédiés (<a href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/">cliquez ici</a> pour le sommaire), nous allons voir comment installer un serveur FTP avec <strong>proftpd</strong>, comment faire pointer un <strong>nom de domaine</strong> sur un serveur dédié en configurant les <strong>DNS</strong> avec bind et comment configurer <strong>apache</strong> pour ajouter un site internet.</p>
+<p>Ce tutoriel est sans doute l&rsquo;un des plus compliqués de la série sur les serveurs dédiés.<br />
+Pour résumé simplement, on va ajouter un site internet sur notre serveur dédié. Pour ajouter un site, on a besoin de configurer le serveur DNS pour que le <a href="https://fr.wikipedia.org/wiki/Domain_Name_System">nom de domaine</a> soit bien géré par notre serveur dédié et configurer apache pour lui dire « si tu reçois une requête pour ce nom de domaine, voilà où sont situé les fichiers nécessaires et voilà les règles à appliquer ».</p>
+<p>Avant de commencer la vidéo, je vous recommande de lire (en diagonale) <a href="https://fr.wikipedia.org/wiki/Domain_Name_System">la page wikipedia</a> sur les serveurs DNS pour que vous puissiez vous faire une idée de ce que c&rsquo;est.</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tuto vidéo : Installer un serveur FTP et configurer des noms de domaines sur son serveur" width="500" height="375" src="https://www.youtube.com/embed/_tsBGE6Fp0M?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em>Vous pouvez <a href="https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_dedie_dns.mp4">télécharger la vidéo</a> ou la regarder sur <a href="https://www.youtube.com/watch?v=_tsBGE6Fp0M">Youtube</a> ou <a href="https://www.dailymotion.com/video/xkhq72_tutoriel-video-installation-d-un-site-configuration-des-dns-et-du-ftp-sur-un-serveur_tech">Dailymotion</a></em>
+</div>
+<p>Comme d&rsquo;habitude, un petit résumé de la vidéo avec les différents codes utilisés s&rsquo;impose.</p>
+<h3><span class="ez-toc-section" id="Installation_du_serveur_FTP"></span>Installation du serveur FTP<span class="ez-toc-section-end"></span></h3>
+<p>L&rsquo;installation du serveur FTP est l&rsquo;étape la plus simple de la vidéo, il suffit de faire un « <strong>apt-get install proftpd</strong> » et de choisir « <strong>indépendamment</strong> » (standalone) lors de l&rsquo;installation pour avoir un serveur FTP fonctionnel. </p>
+<p>Niveau configuration, voici ce que je recommande :</p>
+<p>/etc/proftpd/proftpd.conf</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code"># On est pas encore en IPV6 mais ça risque de changer sous peu<br/>UseIPv6 Off<br/># Désactive l&#039;identification distante<br/>IdentLookUps Off<br/># Cache les liens symboliques<br/>ShowSymLinks Off<br/># Enfermer les utilisateurs dans leurs homes (~) respectives (ou ~/www plutôt)<br/>DefaultRoot ~/www<br/># Autoriser la reprise d&#039;upload<br/>AllowStoreRestart On<br/># Autoriser la reprise de download<br/>AllowRetrieveRestart On</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/ftp-dns/proftpd.conf" title="Afficher proftpd.conf" target="_blank" class="code-embed-name">proftpd.conf</a> </div> </div>
+<p>N&rsquo;oubliez pas de faire un « <strong>/etc/init.d/proftpd restart</strong> » et vous pouvez tester en vous loguant avec un utilisateur système valide à partir d&rsquo;un client FTP comme FileZilla par exemple.</p>
+<p>Si vous avez des soucis avec l&rsquo;envoi de fichier par FTP, c&rsquo;est sans doute un problème de droits. La plupart du temps, c&rsquo;est qu&rsquo;un dossier appartient à « Root », vous pouvez changer cela avec <strong>chown</strong> et <strong>chgrp</strong>.</p>
+<h3><span class="ez-toc-section" id="Configuration_dapache_les_virtuals_hosts"></span>Configuration d&rsquo;apache : les virtuals hosts<span class="ez-toc-section-end"></span></h3>
+<p>Si l&rsquo;on souhaite ajouter un site internet sur notre serveur, il faut configurer apache pour qu&rsquo;il sache quoi faire (dans quel dossier aller chercher les fichiers du site, les règles qu&rsquo;il doit appliquer, ce genre de choses). Je vous recommande de suivre une règle simple : un nouveau site sur notre serveur = un nouveau fichier « virtual host » dans « <strong>/etc/apache2/sites-available/nom_du_site</strong>« .</p>
+<p>Au niveau de la configuration, c&rsquo;est plutôt simple puisque la plupart des fichiers virtual hosts se ressemblent, à force ce n&rsquo;est plus que du copier/coller. Voici un exemple de virtual host :<br />
+/etc/apache2/sites-available/tutorielvideo.fr</p>
+<div class="code-embed-wrapper"> <pre class="language-apacheconf code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-apacheconf code-embed-code">&lt;VirtualHost *:80&gt;<br/>	# Adresse email à contacter en cas de problemes<br/>	ServerAdmin <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3d5f4b58560c134d4f525b7d5a505c5451135e5250">[email&#160;protected]</a><br/>	# Nom de domaine avec les www<br/>	ServerName www.tutorielvideo.fr<br/>	# Les différents alias du site, généralement le NDD sans les www<br/>	ServerAlias tutorielvideo.fr<br/>	# La où sont stocké les données du site<br/>	DocumentRoot /home/tutorielvideo/www<br/>	&lt;Directory /&gt;<br/>		# Des options : ici suivre les liens symboliques<br/>		Options FollowSymLinks<br/>		# Autoriser l&#039;override, autrement dit les .htaccess<br/>		AllowOverride All<br/>	&lt;/Directory&gt;<br/><br/>	&lt;Directory /home/tutorielvideo/www&gt;<br/>		# Encore des options : multiviews peut être pratique<br/>		# Si on essaye d&#039;accéder à site.com/index<br/>		# Et que index n&#039;existe pas, le serveur va rechercher index.*<br/>		# Autrement dit : index.php, index.html etc...<br/>		Options FollowSymLinks MultiViews<br/>		# Autorise les htaccess<br/>		AllowOverride All<br/>		Order allow,deny<br/>		allow from all<br/>	&lt;/Directory&gt;<br/><br/>	# Log pour les erreurs<br/>	ErrorLog ${APACHE_LOG_DIR}/error.log<br/>	LogLevel warn<br/>	# Log des connexion au site<br/>	CustomLog ${APACHE_LOG_DIR}/access.log combined<br/><br/>&lt;/VirtualHost&gt;</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/ftp-dns/tutorielvideo.fr" title="Afficher tutorielvideo.fr" target="_blank" class="code-embed-name">tutorielvideo.fr</a> </div> </div>
+<p>Je vous conseille de reprendre mon fichier et de faire à peu près pareil pour tous vos sites. Surtout n&rsquo;hésitez pas à regarder la <a href="http://httpd.apache.org/docs/2.0/">documentation d&rsquo;apache</a> pour découvrir de nouvelles options intéressantes.</p>
+<p>Au passage, j&rsquo;en profite pour dire que j&rsquo;ai une configuration assez particulière en ce qui concerne les sites. Pour moi, un site sur mon dédié = un utilisateur.<br />
+C&rsquo;est assez pratique et intéressant au niveau de la sécurité (un site = un utilisateur = un compte ftp différents par sites, des répertoires séparés et cloisonné). Par contre, avec apache vous devez utiliser le mode <strong>userdir</strong> et modifier le userdir.conf (dans <strong>/etc/apache2/mods-available</strong>) pour remplacer « public_html » par « www ». Enfin bref, c&rsquo;est expliqué dans la vidéo, c&rsquo;était juste une parenthèse pour ceux qui souhaite copier/coller ma configuration.</p>
+<h3><span class="ez-toc-section" id="Configuration_des_DNS_avec_Bind9"></span>Configuration des DNS avec Bind9<span class="ez-toc-section-end"></span></h3>
+<p>Pour faire pointer un nom de domaine sur notre serveur dédié, on doit configurer le serveur de <strong>DNS bind</strong>. On distingue 2 grandes étapes pendant cette configuration : créer la zone dans <strong>/etc/bind/named.conf.local</strong> et créer le fichier de configuration du site dans <strong>/etc/bind/db.nomdusite</strong>.</p>
+<p>Si c&rsquo;est la première fois que vous configurez vos DNS, vous devez également modifier le fichier <strong>/etc/bind/named.conf.option</strong>s pour remplacer le « listen-on{127.0.0.1;}; » par « <strong>listen-on{any;};</strong> » sinon les requêtes ne parviendront pas au serveur.</p>
+<p>Exemple de zone dans : /etc/bind/named.conf.local</p>
+<div class="code-embed-wrapper"> <pre class="language-markup code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-markup code-embed-code">zone &quot;tutorielvideo.fr&quot; {<br/>	type master;<br/>	file &quot;/etc/bind/db.tutorielvideo.fr&quot;;<br/>	allow-transfer {213.186.33.199;};<br/>	allow-query{any;};<br/>	notify yes;<br/>};</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/ftp-dns/named.conf.local" title="Afficher named.conf.local" target="_blank" class="code-embed-name">named.conf.local</a> </div> </div>
+<ul>
+<li><strong>type master</strong> : indique qu&rsquo;il s&rsquo;agit du serveur dédié maitre (pour un dédié secondaire, on aurait mis « slave » (esclave))</li>
+<li><strong>allow-transter</strong> :l&rsquo;adresse IP du serveur DNS secondaire, elle vous est fourni par votre hébergeur.</li>
+<li><strong>allow-query</strong> : autorise tout le monde à interroger le serveur</li>
+<li><strong>notify</strong> : envoie une notification aux esclaves en cas de mise à jour</li>
+<li><strong>file « /etc/bind/db.tutorielvideo.fr »</strong> : indique le fichier qui contient les informations sur le nom de domaine et les sous domaines.</li>
+</ul>
+<p>Exemple d&rsquo;un fichier de zone : /etc/bind/db.nomdedomaine</p>
+<div class="code-embed-wrapper"> <pre class="language-markup code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-markup code-embed-code">; tutorielvideo.fr<br/>$TTL    3600<br/>@	IN	SOA	ks383544.kimsufi.com. root.tutorielvideo.fr. (<br/>			2011020906 ; SERIAL<br/>			3600; REFRESH<br/>			15M; RETRY<br/>			1W; EXPIRE<br/>			600 ) ; Negative Cache TTL<br/>;<br/>; NAMESERVERS<br/>;<br/>tutorielvideo.fr. IN       NS       ks383544.kimsufi.com.<br/>tutorielvideo.fr. IN       NS       ns.kimsufi.com.<br/>;<br/>; Nodes in domain<br/>;<br/>www       IN A         94.23.254.44<br/>mail      IN A         94.23.254.44<br/>ns1       IN A         94.23.254.44<br/>smtp      IN A         94.23.254.44<br/>pop       IN A         94.23.254.44<br/>ftp       IN A         94.23.254.44<br/>imap      IN A         94.23.254.44<br/>tutorielvideo.fr.	IN	A	94.23.254.44<br/>tutorielvideo.fr.	IN	MX	10 mail.tutorielvideo.fr.<br/>;<br/>; subdomains<br/>;<br/>*.tutorielvideo.fr. IN A 94.23.254.44</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/ftp-dns/db.nomdedomaine" title="Afficher db.nomdedomaine" target="_blank" class="code-embed-name">db.nomdedomaine</a> </div> </div>
+<ul>
+<li><strong>$TTL</strong> : si on traduit, c&rsquo;est la durée de vie, autrement dit le temps max que les informations peuvent rester en cache (ici 3600s = 1h).</li>
+<li><strong>@</strong> : ça fait référence au domaine de base que l&rsquo;on est en train d&rsquo;écrire (ici tutorielvideo.fr)</li>
+<li><strong>IN</strong> : c&rsquo;est la classe, on le retrouve sur chaque ligne et sur internet c&rsquo;est la seule option possible (autrement dit, on met toujours IN)</li>
+<li><strong>SOA</strong> : cet enregistrement sert à indiquer le serveur de nom primaire, l&rsquo;adresse email à contacter en cas de soucis (le @ remplacer par un .) et des paramètres d&rsquo;expiration</li>
+<li><strong>SERIAL</strong> : c&rsquo;est une sorte de timestamp sous le format « yyyymmddnn », à changer à chaque modification du fichier pour indiquer une mise à jour</li>
+<li><strong>Refresh</strong> : indique au bout de combien de temps les serveurs esclaves doivent rafraîchir leurs caches</li>
+<li><strong>Retry</strong> : délai en seconde que les serveurs doivent attendre avant de faire une deuxième requête si la première a échoué</li>
+<li><strong>Expire</strong> : le délai en seconde au terme du quel la zone est considérée comme expiré si les serveurs esclaves n&rsquo;arrivent pas à contacter le serveur primaire</li>
+<li><strong>Negative cache</strong> : durée de vie minimale de chaque enregistrement présenté plus bas dans le fichier</li>
+</ul>
+<p>Ensuite on déclare tous les enregistrements. De manière globale, voici comment fonctionne un enregistrement (= 1 ligne)</p>
+<ol>
+<li>En premier on a le nom de domaine concerné, par exemple pour www.tutorielvideo.fr on écrit simplement www. La même chose avec ftp.tutorielvideo.fr, on écrit juste FTP. Dans mon cas vous remarqez que la liste est plutôt longue, mais ce n&rsquo;est pas obligatoire.</li>
+<li>Ensuite on peut ajouter un TTL, chose que je n&rsquo;ai pas faites ici.</li>
+<li>On ajoute le mot clé IN, dans tous les cas.</li>
+<li>On précise le type d&rsquo;enregistrement (et c&rsquo;est là que ça se complique). Il y a le <strong>type A</strong> qui permet d&rsquo;associer une IP à un domaine, le<strong> type MX</strong> pour définir les serveurs de mail, le <strong>type CNAME</strong> pour faire des alias.</li>
+<li>En dernier, la valeur. C&rsquo;est généralement une adresse IP ou un nom de domaine. Pour les types A c&rsquo;est une adresse IP.</li>
+</ol>
+<p>Voilà pour la configuration de <strong>bind</strong> sur notre serveur dédié. C&rsquo;est probablement la chose la plus compliquée à comprendre alors je vous recommande ces liens qui vous donneront des infos supplémentaires :</p>
+<ul>
+<li>La page <a href="https://fr.wikipedia.org/wiki/Domain_Name_System">Wikipedia des DNS</a> : c&rsquo;est une de mes sources pour ce tutoriel 🙂</li>
+<li>Un tutoriel sur le <a href="http://www.siteduzero.com/tutoriel-3-272111-gerer-son-nom-de-domaine.html">siteduzero</a> : également une de mes sources, simple à comprendre pour les débutants</li>
+<li>Un article de <a href="https://www.skyminds.net/2011/02/24/serveur-dedie-changer-les-dns-du-nom-de-domaine-et-le-faire-pointer-vers-le-serveur/">SkyMinds </a>: c&rsquo;est un peu grâce à lui que j&rsquo;ai réussi à faire fonctionner mes DNS la première fois 🙂</li>
+</ul>
+<p>Maintenant que nous avons configurer <strong>bind</strong>, je vous propose quelques astuces pour vérifier vos fichiers de configuration. Premièrement, lorsque vous avez fini, placez vous dans le répertoire <strong>/etc/bind</strong> et lancez la commande « <strong>named-checkconf -z</strong> » qui se chargera de vérifier vos fichiers.</p>
+<p>Je vous recommande également de lancer la commande « <strong>named-checkzone nomdedomaine. db.nomdedomaine</strong> » pour vérifier vos zones. N&rsquo;oublier pas de redémarrer bind une fois terminé avec « <strong>/etc/init.d/bind9 reload</strong>« .</p>
+<p>Une dernière vérification, lancez un terminal (côté client cette fois) et essayez « <strong>nslookup nomDeDomaine adresseDuServeur</strong> » et si tout est ok vous devez avoir votre nom de domaine suivi de l&rsquo;adresse ip de votre serveur. Si c&rsquo;est bon, vous pouvez passer à la configuration côté OVH.</p>
+<h3><span class="ez-toc-section" id="Manipulation_a_faire_sur_le_panel_dOVH"></span>Manipulation à faire sur le panel d&rsquo;OVH<span class="ez-toc-section-end"></span></h3>
+<p>Lorsque vous avez fini de configurer votre serveur DNS sur le serveur, vous devez faire quelques manipulations dans votre <strong>panel OVH</strong>. La première chose à faire, c&rsquo;est d&rsquo;ajouter le nom de domaine que vous souhaitez héberger sur votre dédié dans le DNS secondaire d&rsquo;ovh. Pour faire ça, vous devez sélectionner votre serveur dédié, onglet services, puis DNS secondaire. Vous cliquez sur « nouveau domaine » et vous précisez le nom de domaine avec l&rsquo;ip de votre serveur. À la fin, vous devez avoir un truc qui ressemble à ça :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns2.png"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-1507" title="serveur_dedie_ovh_dns" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns2.png" alt="" width="546" height="249" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns2.png 546w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns2-300x136.png 300w" sizes="auto, (max-width: 546px) 100vw, 546px" /></a><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns1.png"><br />
+</a></p>
+<p>Ensuite, vous devez sélectionner le domaine que vous souhaitez mettre sur votre serveur dédié, cliquer sur « Domaine et DNS » puis « Serveur DNS » et enfin modification. En DNS primaire vous mettez votre serveur dédié et en secondaire, si vous avez un Kimsufi, ns.kimsufi.com (si vous avez une autre offre, renseigner vous). Vous devez avoir un truc comme ça :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dede_ovh_ndd_dns.png"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-1509" title="serveur_dede_ovh_ndd_dns" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dede_ovh_ndd_dns.png" alt="" width="540" height="379" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dede_ovh_ndd_dns.png 540w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dede_ovh_ndd_dns-300x210.png 300w" sizes="auto, (max-width: 540px) 100vw, 540px" /></a>Ensuite vous validez et patientez pendant 10-15 minutes. Si vous recevez un email vous confirmant que ça c&rsquo;est bien passé, vous devez attendre encore 48h (ou moins si vous êtes chanceux) le temps que l&rsquo;info se propage. Si vous avez une erreur, vérifier votre configuration de bind, surtout ce fichier <strong>/etc/bind/named.conf.option</strong>s, regarder la ligne « listen-on » qui doit être sur « any » et non pas « 127.0.0.1 ».</p>
+<p>Voilà, le tutoriel est enfin terminé, j&rsquo;espère que vous avez appréciez et que ça fonctionne de votre côté. Si vous avez des questions vous pouvez laisser un commentaire ci dessous (mais par pitié, lisez de la doc et faites des recherches avant, je suis surchargé de questions &#8230;). N&rsquo;hésitez pas à partager cette page sur Facebook/Twitter/Google+ et rejoingez la page officiel du blog sur <a href="https://www.facebook.com/tutorielvideo">Facebook</a> (merci !).</p>
+<p><em>(Image à la une : <a href="https://www.online.net/fr/a-propos">Image du kit online</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce tutoriel consacré aux serveurs dédiés (&lt;a href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/&quot;&gt;cliquez ici&lt;/a&gt; pour le sommaire), nous allons voir comment installer un serveur FTP avec &lt;strong&gt;proftpd&lt;/strong&gt;, comment faire pointer un &lt;strong&gt;nom de domaine&lt;/strong&gt; sur un serveur dédié en configurant les &lt;strong&gt;DNS&lt;/strong&gt; avec bind et comment configurer &lt;strong&gt;apache&lt;/strong&gt; pour ajouter un site internet.
+
+Ce tutoriel est sans doute l&#x27;un des plus compliqués de la série sur les serveurs dédiés. 
+Pour résumé simplement, on va ajouter un site internet sur notre serveur dédié. Pour ajouter un site, on a besoin de configurer le serveur DNS pour que le &lt;a href=&quot;http://fr.wikipedia.org/wiki/Domain_Name_System&quot;&gt;nom de domaine&lt;/a&gt; soit bien géré par notre serveur dédié et configurer apache pour lui dire &quot;si tu reçois une requête pour ce nom de domaine, voilà où sont situé les fichiers nécessaires et voilà les règles à appliquer&quot;.
+
+Avant de commencer la vidéo, je vous recommande de lire (en diagonale) &lt;a href=&quot;http://fr.wikipedia.org/wiki/Domain_Name_System&quot;&gt;la page wikipedia&lt;/a&gt; sur les serveurs DNS pour que vous puissiez vous faire une idée de ce que c&#x27;est.
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=_tsBGE6Fp0M[/embed]
+&lt;em&gt;Vous pouvez &lt;a href=&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_dedie_dns.mp4&quot;&gt;télécharger la vidéo&lt;/a&gt; ou la regarder sur &lt;a href=&quot;https://www.youtube.com/watch?v=_tsBGE6Fp0M&quot;&gt;Youtube&lt;/a&gt; ou &lt;a href=&quot;http://www.dailymotion.com/video/xkhq72_tutoriel-video-installation-d-un-site-configuration-des-dns-et-du-ftp-sur-un-serveur_tech&quot;&gt;Dailymotion&lt;/a&gt;&lt;/em&gt;
+&lt;/div&gt;
+
+Comme d&#x27;habitude, un petit résumé de la vidéo avec les différents codes utilisés s&#x27;impose.
+
+&lt;h3&gt;Installation du serveur FTP&lt;/h3&gt;
+
+L&#x27;installation du serveur FTP est l&#x27;étape la plus simple de la vidéo, il suffit de faire un &quot;&lt;strong&gt;apt-get install proftpd&lt;/strong&gt;&quot; et de choisir &quot;&lt;strong&gt;indépendamment&lt;/strong&gt;&quot; (standalone) lors de l&#x27;installation pour avoir un serveur FTP fonctionnel. 
+
+Niveau configuration, voici ce que je recommande :
+
+/etc/proftpd/proftpd.conf
+
+[pastacode lang=&quot;bash&quot;  path_id=&quot;codes/ftp-dns/proftpd.conf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+N&#x27;oubliez pas de faire un &quot;&lt;strong&gt;/etc/init.d/proftpd restart&lt;/strong&gt;&quot; et vous pouvez tester en vous loguant avec un utilisateur système valide à partir d&#x27;un client FTP comme FileZilla par exemple.
+
+Si vous avez des soucis avec l&#x27;envoi de fichier par FTP, c&#x27;est sans doute un problème de droits. La plupart du temps, c&#x27;est qu&#x27;un dossier appartient à &quot;Root&quot;, vous pouvez changer cela avec &lt;strong&gt;chown&lt;/strong&gt; et &lt;strong&gt;chgrp&lt;/strong&gt;.
+
+&lt;h3&gt;Configuration d&#x27;apache : les virtuals hosts&lt;/h3&gt;
+
+Si l&#x27;on souhaite ajouter un site internet sur notre serveur, il faut configurer apache pour qu&#x27;il sache quoi faire (dans quel dossier aller chercher les fichiers du site, les règles qu&#x27;il doit appliquer, ce genre de choses). Je vous recommande de suivre une règle simple : un nouveau site sur notre serveur = un nouveau fichier &quot;virtual host&quot; dans &quot;&lt;strong&gt;/etc/apache2/sites-available/nom_du_site&lt;/strong&gt;&quot;.
+
+Au niveau de la configuration, c&#x27;est plutôt simple puisque la plupart des fichiers virtual hosts se ressemblent, à force ce n&#x27;est plus que du copier/coller. Voici un exemple de virtual host :
+/etc/apache2/sites-available/tutorielvideo.fr
+
+[pastacode lang=&quot;apacheconf&quot;  path_id=&quot;codes/ftp-dns/tutorielvideo.fr&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Je vous conseille de reprendre mon fichier et de faire à peu près pareil pour tous vos sites. Surtout n&#x27;hésitez pas à regarder la &lt;a href=&quot;http://httpd.apache.org/docs/2.0/&quot;&gt;documentation d&#x27;apache&lt;/a&gt; pour découvrir de nouvelles options intéressantes.
+
+Au passage, j&#x27;en profite pour dire que j&#x27;ai une configuration assez particulière en ce qui concerne les sites. Pour moi, un site sur mon dédié = un utilisateur. 
+C&#x27;est assez pratique et intéressant au niveau de la sécurité (un site = un utilisateur = un compte ftp différents par sites, des répertoires séparés et cloisonné). Par contre, avec apache vous devez utiliser le mode &lt;strong&gt;userdir&lt;/strong&gt; et modifier le userdir.conf (dans &lt;strong&gt;/etc/apache2/mods-available&lt;/strong&gt;) pour remplacer &quot;public_html&quot; par &quot;www&quot;. Enfin bref, c&#x27;est expliqué dans la vidéo, c&#x27;était juste une parenthèse pour ceux qui souhaite copier/coller ma configuration.
+
+
+&lt;h3&gt;Configuration des DNS avec Bind9&lt;/h3&gt;
+
+Pour faire pointer un nom de domaine sur notre serveur dédié, on doit configurer le serveur de &lt;strong&gt;DNS bind&lt;/strong&gt;. On distingue 2 grandes étapes pendant cette configuration : créer la zone dans &lt;strong&gt;/etc/bind/named.conf.local&lt;/strong&gt; et créer le fichier de configuration du site dans &lt;strong&gt;/etc/bind/db.nomdusite&lt;/strong&gt;.
+
+Si c&#x27;est la première fois que vous configurez vos DNS, vous devez également modifier le fichier &lt;strong&gt;/etc/bind/named.conf.option&lt;/strong&gt;s pour remplacer le &quot;listen-on{127.0.0.1;};&quot; par &quot;&lt;strong&gt;listen-on{any;};&lt;/strong&gt;&quot; sinon les requêtes ne parviendront pas au serveur.
+
+Exemple de zone dans : /etc/bind/named.conf.local
+
+[pastacode lang=&quot;markup&quot;  path_id=&quot;codes/ftp-dns/named.conf.local&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+&lt;ul&gt;
+ 	&lt;li&gt;&lt;strong&gt;type master&lt;/strong&gt; : indique qu&#x27;il s&#x27;agit du serveur dédié maitre (pour un dédié secondaire, on aurait mis &quot;slave&quot; (esclave))&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;allow-transter&lt;/strong&gt; :l&#x27;adresse IP du serveur DNS secondaire, elle vous est fourni par votre hébergeur.&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;allow-query&lt;/strong&gt; : autorise tout le monde à interroger le serveur&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;notify&lt;/strong&gt; : envoie une notification aux esclaves en cas de mise à jour&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;file &quot;/etc/bind/db.tutorielvideo.fr&quot;&lt;/strong&gt; : indique le fichier qui contient les informations sur le nom de domaine et les sous domaines.&lt;/li&gt;
+&lt;/ul&gt;
+Exemple d&#x27;un fichier de zone : /etc/bind/db.nomdedomaine
+
+[pastacode lang=&quot;markup&quot;  path_id=&quot;codes/ftp-dns/db.nomdedomaine&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+&lt;ul&gt;
+ 	&lt;li&gt;&lt;strong&gt;$TTL&lt;/strong&gt; : si on traduit, c&#x27;est la durée de vie, autrement dit le temps max que les informations peuvent rester en cache (ici 3600s = 1h).&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;@&lt;/strong&gt; : ça fait référence au domaine de base que l&#x27;on est en train d&#x27;écrire (ici tutorielvideo.fr)&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;IN&lt;/strong&gt; : c&#x27;est la classe, on le retrouve sur chaque ligne et sur internet c&#x27;est la seule option possible (autrement dit, on met toujours IN)&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;SOA&lt;/strong&gt; : cet enregistrement sert à indiquer le serveur de nom primaire, l&#x27;adresse email à contacter en cas de soucis (le @ remplacer par un .) et des paramètres d&#x27;expiration&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;SERIAL&lt;/strong&gt; : c&#x27;est une sorte de timestamp sous le format &quot;yyyymmddnn&quot;, à changer à chaque modification du fichier pour indiquer une mise à jour&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Refresh&lt;/strong&gt; : indique au bout de combien de temps les serveurs esclaves doivent rafraîchir leurs caches&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Retry&lt;/strong&gt; : délai en seconde que les serveurs doivent attendre avant de faire une deuxième requête si la première a échoué&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Expire&lt;/strong&gt; : le délai en seconde au terme du quel la zone est considérée comme expiré si les serveurs esclaves n&#x27;arrivent pas à contacter le serveur primaire&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Negative cache&lt;/strong&gt; : durée de vie minimale de chaque enregistrement présenté plus bas dans le fichier&lt;/li&gt;
+&lt;/ul&gt;
+Ensuite on déclare tous les enregistrements. De manière globale, voici comment fonctionne un enregistrement (= 1 ligne)
+&lt;ol&gt;
+ 	&lt;li&gt;En premier on a le nom de domaine concerné, par exemple pour www.tutorielvideo.fr on écrit simplement www. La même chose avec ftp.tutorielvideo.fr, on écrit juste FTP. Dans mon cas vous remarqez que la liste est plutôt longue, mais ce n&#x27;est pas obligatoire.&lt;/li&gt;
+ 	&lt;li&gt;Ensuite on peut ajouter un TTL, chose que je n&#x27;ai pas faites ici.&lt;/li&gt;
+ 	&lt;li&gt;On ajoute le mot clé IN, dans tous les cas.&lt;/li&gt;
+ 	&lt;li&gt;On précise le type d&#x27;enregistrement (et c&#x27;est là que ça se complique). Il y a le &lt;strong&gt;type A&lt;/strong&gt; qui permet d&#x27;associer une IP à un domaine, le&lt;strong&gt; type MX&lt;/strong&gt; pour définir les serveurs de mail, le &lt;strong&gt;type CNAME&lt;/strong&gt; pour faire des alias.&lt;/li&gt;
+ 	&lt;li&gt;En dernier, la valeur. C&#x27;est généralement une adresse IP ou un nom de domaine. Pour les types A c&#x27;est une adresse IP.&lt;/li&gt;
+&lt;/ol&gt;
+Voilà pour la configuration de &lt;strong&gt;bind&lt;/strong&gt; sur notre serveur dédié. C&#x27;est probablement la chose la plus compliquée à comprendre alors je vous recommande ces liens qui vous donneront des infos supplémentaires :
+&lt;ul&gt;
+ 	&lt;li&gt;La page &lt;a href=&quot;http://fr.wikipedia.org/wiki/Domain_Name_System&quot;&gt;Wikipedia des DNS&lt;/a&gt; : c&#x27;est une de mes sources pour ce tutoriel :)&lt;/li&gt;
+ 	&lt;li&gt;Un tutoriel sur le &lt;a href=&quot;http://www.siteduzero.com/tutoriel-3-272111-gerer-son-nom-de-domaine.html&quot;&gt;siteduzero&lt;/a&gt; : également une de mes sources, simple à comprendre pour les débutants&lt;/li&gt;
+ 	&lt;li&gt;Un article de &lt;a href=&quot;http://www.skyminds.net/2011/02/24/serveur-dedie-changer-les-dns-du-nom-de-domaine-et-le-faire-pointer-vers-le-serveur/&quot;&gt;SkyMinds &lt;/a&gt;: c&#x27;est un peu grâce à lui que j&#x27;ai réussi à faire fonctionner mes DNS la première fois :)&lt;/li&gt;
+&lt;/ul&gt;
+Maintenant que nous avons configurer &lt;strong&gt;bind&lt;/strong&gt;, je vous propose quelques astuces pour vérifier vos fichiers de configuration. Premièrement, lorsque vous avez fini, placez vous dans le répertoire &lt;strong&gt;/etc/bind&lt;/strong&gt; et lancez la commande &quot;&lt;strong&gt;named-checkconf -z&lt;/strong&gt;&quot; qui se chargera de vérifier vos fichiers.
+
+Je vous recommande également de lancer la commande &quot;&lt;strong&gt;named-checkzone nomdedomaine. db.nomdedomaine&lt;/strong&gt;&quot; pour vérifier vos zones. N&#x27;oublier pas de redémarrer bind une fois terminé avec &quot;&lt;strong&gt;/etc/init.d/bind9 reload&lt;/strong&gt;&quot;.
+
+Une dernière vérification, lancez un terminal (côté client cette fois) et essayez &quot;&lt;strong&gt;nslookup nomDeDomaine adresseDuServeur&lt;/strong&gt;&quot; et si tout est ok vous devez avoir votre nom de domaine suivi de l&#x27;adresse ip de votre serveur. Si c&#x27;est bon, vous pouvez passer à la configuration côté OVH.
+&lt;h3&gt;Manipulation à faire sur le panel d&#x27;OVH&lt;/h3&gt;
+Lorsque vous avez fini de configurer votre serveur DNS sur le serveur, vous devez faire quelques manipulations dans votre &lt;strong&gt;panel OVH&lt;/strong&gt;. La première chose à faire, c&#x27;est d&#x27;ajouter le nom de domaine que vous souhaitez héberger sur votre dédié dans le DNS secondaire d&#x27;ovh. Pour faire ça, vous devez sélectionner votre serveur dédié, onglet services, puis DNS secondaire. Vous cliquez sur &quot;nouveau domaine&quot; et vous précisez le nom de domaine avec l&#x27;ip de votre serveur. À la fin, vous devez avoir un truc qui ressemble à ça :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns2.png&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-1507&quot; title=&quot;serveur_dedie_ovh_dns&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns2.png&quot; alt=&quot;&quot; width=&quot;546&quot; height=&quot;249&quot; /&gt;&lt;/a&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dedie_ovh_dns1.png&quot;&gt;
+&lt;/a&gt;
+
+Ensuite, vous devez sélectionner le domaine que vous souhaitez mettre sur votre serveur dédié, cliquer sur &quot;Domaine et DNS&quot; puis &quot;Serveur DNS&quot; et enfin modification. En DNS primaire vous mettez votre serveur dédié et en secondaire, si vous avez un Kimsufi, ns.kimsufi.com (si vous avez une autre offre, renseigner vous). Vous devez avoir un truc comme ça :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dede_ovh_ndd_dns.png&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-1509&quot; title=&quot;serveur_dede_ovh_ndd_dns&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/serveur_dede_ovh_ndd_dns.png&quot; alt=&quot;&quot; width=&quot;540&quot; height=&quot;379&quot; /&gt;&lt;/a&gt;Ensuite vous validez et patientez pendant 10-15 minutes. Si vous recevez un email vous confirmant que ça c&#x27;est bien passé, vous devez attendre encore 48h (ou moins si vous êtes chanceux) le temps que l&#x27;info se propage. Si vous avez une erreur, vérifier votre configuration de bind, surtout ce fichier &lt;strong&gt;/etc/bind/named.conf.option&lt;/strong&gt;s, regarder la ligne &quot;listen-on&quot; qui doit être sur &quot;any&quot; et non pas &quot;127.0.0.1&quot;.
+
+Voilà, le tutoriel est enfin terminé, j&#x27;espère que vous avez appréciez et que ça fonctionne de votre côté. Si vous avez des questions vous pouvez laisser un commentaire ci dessous (mais par pitié, lisez de la doc et faites des recherches avant, je suis surchargé de questions ...). N&#x27;hésitez pas à partager cette page sur Facebook/Twitter/Google+ et rejoingez la page officiel du blog sur &lt;a href=&quot;https://www.facebook.com/tutorielvideo&quot;&gt;Facebook&lt;/a&gt; (merci !).
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;https://www.online.net/fr/a-propos&quot;&gt;Image du kit online&lt;/a&gt;)&lt;/em&gt;</pre>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

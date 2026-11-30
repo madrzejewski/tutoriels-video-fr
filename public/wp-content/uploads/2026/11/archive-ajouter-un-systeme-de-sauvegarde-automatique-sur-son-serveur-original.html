@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Ajouter un système de sauvegarde automatique sur son serveur (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Ajouter un système de sauvegarde automatique sur son serveur », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/">https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/</a></li>
+<li>Publié le : 2011-09-02T14:44:57</li>
+<li>Dernière modification avant la mise à jour : 2016-07-08T16:02:57</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : backup, backup-manager, 421, 384, 383, 419, 411, 376</li>
+<li>Identifiant WordPress : 1692, slug : ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Ajouter un système de sauvegarde automatique sur son serveur</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/#Installation_de_backup-manager" >Installation de backup-manager</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/#Configuration" >Configuration</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/#Automatisation_des_backups" >Automatisation des backups</a></li></ul></nav></div>
+<p><img loading="lazy" decoding="async" class="alignright size-full wp-image-1693" title="backup_ftp_server_tuto" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/09/backup_ftp_server_tuto.png" alt="" width="128" height="128" />Dans ce tutoriel vidéo (<a title="Sommaire des tutoriels sur les serveurs dédiés" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/">sommaire des tutos ici</a>), nous allons voir comment ajouter un système de <strong>sauvegarde automatique</strong> (autrement dit Backup) sur notre serveur dédié.</p>
+<p>Backup-manager est logiciel en ligne de commande qui permet de sauvegarder le contenu de certains dossiers quotidiennement, sous forme d&rsquo;archives. Il est également capable d&rsquo;envoyer ces sauvegardes sur un serveur distant via FTP ou SSH. Comme OVH propose un serveur FTP de backup avec ces offres pour les dédiés, nous allons l&rsquo;utiliser pour <strong>sauvegarder</strong> tous les fichiers sensibles du serveur (fichier de configuration, base de données, email, site).</p>
+<div style="text-align: center;">
+<iframe loading="lazy" title="Comment installer un système de Backup/sauvegarde sur son serveur - Tutoriel vidéo" width="500" height="375" src="https://www.youtube.com/embed/wHWnh7Jg6C4?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+(Lien pour voir <a title="Vidéo sur Dailymotion" href="https://www.dailymotion.com/video/xksf9l_tutoriel-video-installer-un-systeme-de-sauvergarde-automatique-sur-son-serveur_tech">la vidéo sur Dailymotio</a>n ou télécharger la vidéo : <a title="Télécharger la vidéo sur le système de backup" href="https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_sauvegarde_backup_serveur.mp4">installer d&rsquo;un système de backup</a>)</div>
+<h2><span class="ez-toc-section" id="Installation_de_backup-manager"></span>Installation de backup-manager<span class="ez-toc-section-end"></span></h2>
+<p>Pour installer ce logiciel, la commande « <strong>apt-get install backup-manager</strong> » est amplement suffisante. Durant l&rsquo;installation, vous devrez répondre à certaine question pour commencer à configurer Backup-manager. Si vous vous trompez ce n&rsquo;est pas grave puisqu&rsquo;on va modifier manuellement la configuration pour ajouter le serveur FTP distant.</p>
+<h2><span class="ez-toc-section" id="Configuration"></span>Configuration<span class="ez-toc-section-end"></span></h2>
+<p>Le fichier de configuration de<strong> backup-manager</strong> se situe dans<strong> /etc/backup-manager.conf</strong> et voici une liste non exhaustive des options intéressantes :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code"># /etc/backup-manager.conf<br/># Répertoire ou sont stockés vos backup<br/>export BM_REPOSITORY_ROOT=&quot;/var/archives&quot;<br/># Durée de vie max des archives<br/>export BM_ARCHIVE_TTL=&quot;5&quot;<br/># Format des archives (peut être aussi tar.gz)<br/>export BM_TARBALL_FILETYPE=&quot;tar&quot;<br/># Répertoire à sauvegarder<br/>export BM_TARBALL_DIRECTORIES=&quot;/etc /home /var/lib/mysql /var/www /var/mail&quot;<br/># Type de fichiers à exclure de la sauvegarde<br/>export BM_TARBALL_BLACKLIST=&quot;/var/archives *.mp3 *.avi *.rar *.zip *.ogg *.sql<br/>*.tgz *.mpg *.log *.7z&quot;<br/><br/># Configuration du FTP<br/><br/># Méthode d&#039;envoi<br/>export BM_UPLOAD_METHOD=&quot;ftp&quot;<br/># Login FTP<br/>export BM_UPLOAD_FTP_USER=&quot;votre login&quot;<br/># Mot de passe<br/>export BM_UPLOAD_FTP_PASSWORD=&quot;votre mot de passe&quot;<br/># Adresse du serveur FTP distant<br/>export BM_UPLOAD_FTP_HOSTS=&quot;adresse du serveur (IP ou hostname)&quot;<br/><br/># Purge les archives trop anciennes :<br/>export BM_UPLOAD_FTP_PURGE=&quot;true&quot;<br/># Avec un délai de 5 jours :<br/>export BM_UPLOAD_FTP_TTL=&quot;5&quot;<br/># Destination d&#039;upload sur le serveur FTP distant<br/>export BM_UPLOAD_FTP_DESTINATION=&quot;/&quot;<br/># Bonus : exécuter un script lorsque c&#039;est fini<br/>export BM_POST_BACKUP_COMMAND=&quot;/etc/votre_script&quot;</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/backup/backup-manager.conf" title="Afficher backup-manager.conf" target="_blank" class="code-embed-name">backup-manager.conf</a> </div> </div>
+<p>N&rsquo;hésitez pas à activer votre serveur<strong> FTP de backup</strong> proposé gratuitement par OVH avec l&rsquo;achat d&rsquo;un serveur dédié !</p>
+<p>Une petite remarque au passage, vous pouvez vous connecter au serveur FTP de backup d&rsquo;ovh qu&rsquo;à partir du serveur dédié, il y a une<strong> vérification de l&rsquo;adresse IP</strong>. C&rsquo;est une sécurité qui fait que vous ne pouvez pas vous connecter sur votre serveur de backup à partir de filezilla sur votre PC par exemple.</p>
+<h2><span class="ez-toc-section" id="Automatisation_des_backups"></span>Automatisation des backups<span class="ez-toc-section-end"></span></h2>
+<p>Dans les vieilles versions de Backup-Manager, le système lançait le script automatiquement. Maintenant il faut créer un fichier de configuration dans le dossier<strong> /etc/cron.daily</strong> pour que backup-manager se lance tous les jours :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">#!/bin/sh<br/># cron script for backup-manager<br/>test -x /usr/sbin/backup-manager || exit 0<br/>/usr/sbin/backup-manager</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/backup/cron.sh" title="Afficher cron.sh" target="_blank" class="code-embed-name">cron.sh</a> </div> </div>
+<p>N&rsquo;oubliez pas de donner les droits d&rsquo;exécution au script avec un <strong>chmod 751 /etc/cron.daily/votre_script</strong>.</p>
+<p>N&rsquo;hésitez pas à poser vos questions en commentaire, à partager ce billet sur Facebook/Twitter et à rejoindre <a title="Tutoriels-video.fr sur facebook !" href="https://www.facebook.com/tutorielvideo">la page du blog sur Facebook</a> !</p>
+<p><em>(Image à la une : <a href="http://fr.freeimages.com/photo/hard-disk-2-1243024">Hard Disk</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>&lt;img class=&quot;alignright size-full wp-image-1693&quot; title=&quot;backup_ftp_server_tuto&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/09/backup_ftp_server_tuto.png&quot; alt=&quot;&quot; width=&quot;128&quot; height=&quot;128&quot; /&gt;Dans ce tutoriel vidéo (&lt;a title=&quot;Sommaire des tutoriels sur les serveurs dédiés&quot; href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/&quot;&gt;sommaire des tutos ici&lt;/a&gt;), nous allons voir comment ajouter un système de &lt;strong&gt;sauvegarde automatique&lt;/strong&gt; (autrement dit Backup) sur notre serveur dédié.
+
+Backup-manager est logiciel en ligne de commande qui permet de sauvegarder le contenu de certains dossiers quotidiennement, sous forme d&#x27;archives. Il est également capable d&#x27;envoyer ces sauvegardes sur un serveur distant via FTP ou SSH. Comme OVH propose un serveur FTP de backup avec ces offres pour les dédiés, nous allons l&#x27;utiliser pour &lt;strong&gt;sauvegarder&lt;/strong&gt; tous les fichiers sensibles du serveur (fichier de configuration, base de données, email, site).
+
+&lt;div style=&quot;text-align: center;&quot;&gt;
+[embed]https://www.youtube.com/watch?v=wHWnh7Jg6C4[/embed]
+(Lien pour voir &lt;a title=&quot;Vidéo sur Dailymotion&quot; href=&quot;http://www.dailymotion.com/video/xksf9l_tutoriel-video-installer-un-systeme-de-sauvergarde-automatique-sur-son-serveur_tech&quot;&gt;la vidéo sur Dailymotio&lt;/a&gt;n ou télécharger la vidéo : &lt;a title=&quot;Télécharger la vidéo sur le système de backup&quot; href=&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_sauvegarde_backup_serveur.mp4&quot;&gt;installer d&#x27;un système de backup&lt;/a&gt;)&lt;/div&gt;
+
+&lt;h2&gt;Installation de backup-manager&lt;/h2&gt;
+
+Pour installer ce logiciel, la commande &quot;&lt;strong&gt;apt-get install backup-manager&lt;/strong&gt;&quot; est amplement suffisante. Durant l&#x27;installation, vous devrez répondre à certaine question pour commencer à configurer Backup-manager. Si vous vous trompez ce n&#x27;est pas grave puisqu&#x27;on va modifier manuellement la configuration pour ajouter le serveur FTP distant.
+&lt;h2&gt;Configuration&lt;/h2&gt;
+Le fichier de configuration de&lt;strong&gt; backup-manager&lt;/strong&gt; se situe dans&lt;strong&gt; /etc/backup-manager.conf&lt;/strong&gt; et voici une liste non exhaustive des options intéressantes :
+
+[pastacode message=&quot;test&quot; lang=&quot;bash&quot; path_id=&quot;codes/backup/backup-manager.conf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+N&#x27;hésitez pas à activer votre serveur&lt;strong&gt; FTP de backup&lt;/strong&gt; proposé gratuitement par OVH avec l&#x27;achat d&#x27;un serveur dédié !
+
+Une petite remarque au passage, vous pouvez vous connecter au serveur FTP de backup d&#x27;ovh qu&#x27;à partir du serveur dédié, il y a une&lt;strong&gt; vérification de l&#x27;adresse IP&lt;/strong&gt;. C&#x27;est une sécurité qui fait que vous ne pouvez pas vous connecter sur votre serveur de backup à partir de filezilla sur votre PC par exemple.
+
+&lt;h2&gt;Automatisation des backups&lt;/h2&gt;
+
+Dans les vieilles versions de Backup-Manager, le système lançait le script automatiquement. Maintenant il faut créer un fichier de configuration dans le dossier&lt;strong&gt; /etc/cron.daily&lt;/strong&gt; pour que backup-manager se lance tous les jours :
+
+[pastacode lang=&quot;bash&quot; message=&quot;/etc/monit/conf.d/config&quot; path_id=&quot;codes/backup/cron.sh&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+N&#x27;oubliez pas de donner les droits d&#x27;exécution au script avec un &lt;strong&gt;chmod 751 /etc/cron.daily/votre_script&lt;/strong&gt;.
+
+N&#x27;hésitez pas à poser vos questions en commentaire, à partager ce billet sur Facebook/Twitter et à rejoindre &lt;a title=&quot;Tutoriels-video.fr sur facebook !&quot; href=&quot;https://www.facebook.com/tutorielvideo&quot;&gt;la page du blog sur Facebook&lt;/a&gt; !
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;http://fr.freeimages.com/photo/hard-disk-2-1243024&quot;&gt;Hard Disk&lt;/a&gt;)&lt;/em&gt;</pre>
+</body>
+</html>

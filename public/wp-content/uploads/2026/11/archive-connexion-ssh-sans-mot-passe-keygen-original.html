@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Comment se connecter en SSH sans mot de passe (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Comment se connecter en SSH sans mot de passe », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/connexion-ssh-sans-mot-passe-keygen/">https://www.tutoriels-video.fr/connexion-ssh-sans-mot-passe-keygen/</a></li>
+<li>Publié le : 2012-04-08T12:15:26</li>
+<li>Dernière modification avant la mise à jour : 2016-02-07T17:17:12</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : asymétrique, clé, connexion, cryptographie, 377, 429</li>
+<li>Identifiant WordPress : 1782, slug : connexion-ssh-sans-mot-passe-keygen</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Comment se connecter en SSH sans mot de passe</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/connexion-ssh-sans-mot-passe-keygen/#Generation_des_cles" >Génération des clés</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/connexion-ssh-sans-mot-passe-keygen/#Envoi_de_la_cle_publique_sur_le_serveur" >Envoi de la clé publique sur le serveur</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/connexion-ssh-sans-mot-passe-keygen/#Passphrase" >Passphrase</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/connexion-ssh-sans-mot-passe-keygen/#Bonus" >Bonus</a></li></ul></nav></div>
+<p>Le protocole SSH permet de se connecter sur une machine distante de manière sécurisé grâce à la cryptographie asymétrique. SSH est largement utilisé par les administrateurs systèmes, car il est simple à mettre en place et très puissant.<br />
+Néanmoins, par défaut on doit utiliser un mot de passe pour s&rsquo;authentifier sur un ordinateur distant avec SSH. Ce n&rsquo;est pas très contraignant si vous avez un seul serveur, mais si vous avez plusieurs machines avec le besoin de faire des scripts pour automatiser certaines tâches, ça devient compliqué pour 2 raisons. La première, c&rsquo;est que ce n&rsquo;est pas évident de « scripter » une <strong>connexion SSH</strong> avec un mot de passe. La deuxième, c&rsquo;est que ça n&rsquo;est pas du tout sécurisé puisque le mot de passe est en dur dans le code.<br />
+Dans ce tutoriel, nous allons voir comment mettre en place un <strong>système de clé publique/clé privée</strong> pour se <strong>connecter sans mot de passe de manière sécurisé</strong>.</p>
+<h2><span class="ez-toc-section" id="Generation_des_cles"></span>Génération des clés<span class="ez-toc-section-end"></span></h2>
+<p>La première étape consiste à générer les clés SSH (une publique, l&rsquo;autre privée). Connectez-vous sur votre station de travail avec le même utilisateur que vous utilisez habituellement. Lancer un shell et tapez la commande :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh-keygen -t rsa</code></pre> <div class="code-embed-infos"> <span class="code-embed-name">Génération des clés SSH</span> </div> </div>
+<p>On vous demandera plusieurs choses.</p>
+<ul>
+<li><em>Enter file in which to save the key</em> : on vous demande de choisir le nom de la clé privée. Si c&rsquo;est la première fois que vous faites ça, vous pouvez laisser le choix par défaut. Dans le cas contraire, vous aurez probablement un message vous indiquant que le fichier id_rsa existe déjà.</li>
+<li><em>Enter passphrase (empty for no passphrase)</em> : ce choix dépend de la sécurité de votre station de travail. La <strong>passphrase</strong> permet de chiffrer la clé privée pour éviter de vous la faire voler. Si votre station de travail est sûr, appuyez 2 fois sur entrer pour ne pas mettre de passphrase. Dans le cas contraire, ajouter votre mot de passe, sachant qu&rsquo;il faudra faire une étape supplémentaire après.</li>
+</ul>
+<p>Si tout se passe bien, vous devez avoir une « randomart image » (une sorte de petit dessin symbolisant votre clé) qui apparaît. À partir de ce moment, vous devriez avoir 2 nouveaux fichiers :</p>
+<ul>
+<li>~/.ssh/id_rsa : la clé privée (qui doit absolument rester secrète)</li>
+<li>~/.ssh/id_rsa.pub : la clé publique que vous allez envoyer sur le serveur</li>
+</ul>
+<h2><span class="ez-toc-section" id="Envoi_de_la_cle_publique_sur_le_serveur"></span>Envoi de la clé publique sur le serveur<span class="ez-toc-section-end"></span></h2>
+<p>Pour que l&rsquo;identification fonctionne, il faut envoyer la clé publique sur le serveur et garder la clé privée sur la station de travail.</p>
+<div id="attachment_1786-2" style="width: 668px" class="wp-caption aligncenter"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-1786-2" class="size-full wp-image-1786" title="ssh_schema_cle" src="https://www.tutoriels-video.fr/wp-content/uploads/2012/04/ssh_schema_cle.png" alt="Explication du système de clé SSH" width="658" height="132" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2012/04/ssh_schema_cle.png 658w, https://www.tutoriels-video.fr/wp-content/uploads/2012/04/ssh_schema_cle-300x60.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2012/04/ssh_schema_cle-560x112.png 560w" sizes="auto, (max-width: 658px) 100vw, 658px" /><p id="caption-attachment-1786-2" class="wp-caption-text">Explication du système de clé SSH</p></div>
+<p>Pour envoyer un fichier sur le serveur, le plus simple reste d&rsquo;utiliser scp. Voici un exemple :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">scp ~/.ssh/id_rsa.pub root@ipServeur:/root/.ssh/</code></pre> <div class="code-embed-infos"> <span class="code-embed-name">Envoi du fichier</span> </div> </div>
+<p>En premier argument, le fichier à envoyer (id_rsa.pub), ensuite le nom d&rsquo;utilisateur et l&rsquo;ip du serveur (à la manière de SSH) suivi de l&rsquo;endroit ou placer le fichier. Si vous avez changé le port par défaut de SSH (22), vous pouvez le préciser avec l&rsquo;option « -P » de scp.</p>
+<p>Normalement, on doit renommer la clé publique (id_rsa.pub) en authorized_keys2 sur le serveur. Cependant, si ce fichier existe déjà, vous risquez de le supprimer. Voici une astuce pour ajouter le contenu de votre clé publique à la fin du fichier authoried_keys2 pour éviter ce problème :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh root@votreServeur -p votrePortSSH<br/>cd /root/.ssh<br/>cat id_rsa.pub &gt;&gt; authorized_keys2</code></pre> <div class="code-embed-infos"> <span class="code-embed-name">Ajout de clé publique</span> </div> </div>
+<p>Voilà, normalement ça fonctionne ! Vous pouvez le tester en vous connectant par SSH sur votre serveur, aucun mot de passe ne vous sera demandé. Cependant, si vous avez ajouté une passphrase, il y a une étape supplémentaire pour éviter de l&rsquo;écrire à chaque fois.</p>
+<h2><span class="ez-toc-section" id="Passphrase"></span>Passphrase<span class="ez-toc-section-end"></span></h2>
+<p>Tout ceux qui ont ajouté une passphrase (qui permet de chiffrer le fichier id_rsa), doivent toujours taper un mot de passe pour se connecter. Heureusement, il existe un logiciel qui fait ça pour nous.<br />
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh-agent $BASH<br/>ssh-agent add</code></pre> <div class="code-embed-infos"> <span class="code-embed-name">Gestion de la passphrase</span> </div> </div>
+<p>Dorénavant, SSH ne vous demandera plus votre passphrase, ssh-agent s&rsquo;en occupera pour vous.</p>
+<h2><span class="ez-toc-section" id="Bonus"></span>Bonus<span class="ez-toc-section-end"></span></h2>
+<p>Pour faire une liste des clés gérées par ssh-agent :<br />
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh-add -l</code></pre> <div class="code-embed-infos"> </div> </div>
+<p>Pour supprimer toutes les clés de ssh-agent :<br />
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh-add -D</code></pre> <div class="code-embed-infos"> </div> </div>
+<p>Pour supprimer une clé spécifique sur ssh-agent :<br />
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh-add -d cle</code></pre> <div class="code-embed-infos"> </div> </div>
+<p>Si vous avez changé le port par défaut de SSH sur votre serveur, vous devez le spécifier à chaque fois avec l&rsquo;option -p du client SSH. Ce n&rsquo;est pas spécialement pratique, mais vous pouvez modifier le fichier ~/.ssh/config pour changer le port par défaut :<br />
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">Host serveur1<br/>Hostname nomDeDomaineDeVotreServeur.fr<br/>Port 2222<br/>User utilisateurServeur</code></pre> <div class="code-embed-infos"> </div> </div>
+<p>Avec ce fichier, vous préciser le nom d&rsquo;utilisateur qui se connecte sur votre serveur, le nom de domaine de votre serveur et le port SSH utilisé. Ainsi, vous n&rsquo;aurez plus qu&rsquo;à taper :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">ssh serveur1</code></pre> <div class="code-embed-infos"> </div> </div>
+<p>Si vous avez d&rsquo;autres astuces sur SSH, n&rsquo;hésitez pas à les partager en postant un commentaire en dessous 😉</p>
+<p><em>(<a href="http://fr.freeimages.com/photo/lock-1226687" target="_blank">Image à la une</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Le protocole SSH permet de se connecter sur une machine distante de manière sécurisé grâce à la cryptographie asymétrique. SSH est largement utilisé par les administrateurs systèmes, car il est simple à mettre en place et très puissant.
+Néanmoins, par défaut on doit utiliser un mot de passe pour s&#x27;authentifier sur un ordinateur distant avec SSH. Ce n&#x27;est pas très contraignant si vous avez un seul serveur, mais si vous avez plusieurs machines avec le besoin de faire des scripts pour automatiser certaines tâches, ça devient compliqué pour 2 raisons. La première, c&#x27;est que ce n&#x27;est pas évident de &quot;scripter&quot; une &lt;strong&gt;connexion SSH&lt;/strong&gt; avec un mot de passe. La deuxième, c&#x27;est que ça n&#x27;est pas du tout sécurisé puisque le mot de passe est en dur dans le code.
+Dans ce tutoriel, nous allons voir comment mettre en place un &lt;strong&gt;système de clé publique/clé privée&lt;/strong&gt; pour se &lt;strong&gt;connecter sans mot de passe de manière sécurisé&lt;/strong&gt;.
+&lt;h2&gt;Génération des clés&lt;/h2&gt;
+La première étape consiste à générer les clés SSH (une publique, l&#x27;autre privée). Connectez-vous sur votre station de travail avec le même utilisateur que vous utilisez habituellement. Lancer un shell et tapez la commande :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Génération des clés SSH&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh-keygen -t rsa&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+
+On vous demandera plusieurs choses.
+&lt;ul&gt;
+	&lt;li&gt;&lt;em&gt;Enter file in which to save the key&lt;/em&gt; : on vous demande de choisir le nom de la clé privée. Si c&#x27;est la première fois que vous faites ça, vous pouvez laisser le choix par défaut. Dans le cas contraire, vous aurez probablement un message vous indiquant que le fichier id_rsa existe déjà.&lt;/li&gt;
+	&lt;li&gt;&lt;em&gt;Enter passphrase (empty for no passphrase)&lt;/em&gt; : ce choix dépend de la sécurité de votre station de travail. La &lt;strong&gt;passphrase&lt;/strong&gt; permet de chiffrer la clé privée pour éviter de vous la faire voler. Si votre station de travail est sûr, appuyez 2 fois sur entrer pour ne pas mettre de passphrase. Dans le cas contraire, ajouter votre mot de passe, sachant qu&#x27;il faudra faire une étape supplémentaire après.&lt;/li&gt;
+&lt;/ul&gt;
+Si tout se passe bien, vous devez avoir une &quot;randomart image&quot; (une sorte de petit dessin symbolisant votre clé) qui apparaît. À partir de ce moment, vous devriez avoir 2 nouveaux fichiers :
+&lt;ul&gt;
+	&lt;li&gt;~/.ssh/id_rsa : la clé privée (qui doit absolument rester secrète)&lt;/li&gt;
+	&lt;li&gt;~/.ssh/id_rsa.pub : la clé publique que vous allez envoyer sur le serveur&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Envoi de la clé publique sur le serveur&lt;/h2&gt;
+Pour que l&#x27;identification fonctionne, il faut envoyer la clé publique sur le serveur et garder la clé privée sur la station de travail.
+
+[caption id=&quot;attachment_1786&quot; align=&quot;aligncenter&quot; width=&quot;658&quot; caption=&quot;Explication du système de clé SSH&quot;]&lt;img class=&quot;size-full wp-image-1786&quot; title=&quot;ssh_schema_cle&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2012/04/ssh_schema_cle.png&quot; alt=&quot;Explication du système de clé SSH&quot; width=&quot;658&quot; height=&quot;132&quot; /&gt;[/caption]
+
+Pour envoyer un fichier sur le serveur, le plus simple reste d&#x27;utiliser scp. Voici un exemple :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Envoi du fichier&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;scp ~/.ssh/id_rsa.pub root@ipServeur:/root/.ssh/&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+En premier argument, le fichier à envoyer (id_rsa.pub), ensuite le nom d&#x27;utilisateur et l&#x27;ip du serveur (à la manière de SSH) suivi de l&#x27;endroit ou placer le fichier. Si vous avez changé le port par défaut de SSH (22), vous pouvez le préciser avec l&#x27;option &quot;-P&quot; de scp.
+
+Normalement, on doit renommer la clé publique (id_rsa.pub) en authorized_keys2 sur le serveur. Cependant, si ce fichier existe déjà, vous risquez de le supprimer. Voici une astuce pour ajouter le contenu de votre clé publique à la fin du fichier authoried_keys2 pour éviter ce problème :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Ajout de clé publique&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh root@votreServeur -p votrePortSSH
+cd /root/.ssh
+cat id_rsa.pub &gt;&gt; authorized_keys2&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+
+Voilà, normalement ça fonctionne ! Vous pouvez le tester en vous connectant par SSH sur votre serveur, aucun mot de passe ne vous sera demandé. Cependant, si vous avez ajouté une passphrase, il y a une étape supplémentaire pour éviter de l&#x27;écrire à chaque fois.
+
+&lt;h2&gt;Passphrase&lt;/h2&gt;
+
+Tout ceux qui ont ajouté une passphrase (qui permet de chiffrer le fichier id_rsa), doivent toujours taper un mot de passe pour se connecter. Heureusement, il existe un logiciel qui fait ça pour nous. 
+[pastacode lang=&quot;bash&quot; message=&quot;Gestion de la passphrase&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh-agent $BASH
+ssh-agent add&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+Dorénavant, SSH ne vous demandera plus votre passphrase, ssh-agent s&#x27;en occupera pour vous.
+
+&lt;h2&gt;Bonus&lt;/h2&gt;
+
+Pour faire une liste des clés gérées par ssh-agent :
+[pastacode lang=&quot;bash&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh-add -l&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+Pour supprimer toutes les clés de ssh-agent :
+[pastacode lang=&quot;bash&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh-add -D&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+Pour supprimer une clé spécifique sur ssh-agent :
+[pastacode lang=&quot;bash&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh-add -d cle&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+Si vous avez changé le port par défaut de SSH sur votre serveur, vous devez le spécifier à chaque fois avec l&#x27;option -p du client SSH. Ce n&#x27;est pas spécialement pratique, mais vous pouvez modifier le fichier ~/.ssh/config pour changer le port par défaut :
+[pastacode lang=&quot;bash&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;Host serveur1
+Hostname nomDeDomaineDeVotreServeur.fr
+Port 2222
+User utilisateurServeur&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+Avec ce fichier, vous préciser le nom d&#x27;utilisateur qui se connecte sur votre serveur, le nom de domaine de votre serveur et le port SSH utilisé. Ainsi, vous n&#x27;aurez plus qu&#x27;à taper :
+
+[pastacode lang=&quot;bash&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;pre&gt;&lt;code&gt;ssh serveur1&lt;/code&gt;&lt;/pre&gt;
+[/pastacode]
+
+Si vous avez d&#x27;autres astuces sur SSH, n&#x27;hésitez pas à les partager en postant un commentaire en dessous ;)
+
+&lt;em&gt;(&lt;a href=&quot;http://fr.freeimages.com/photo/lock-1226687&quot; target=&quot;_blank&quot;&gt;Image à la une&lt;/a&gt;)&lt;/em&gt;</pre>
+</body>
+</html>

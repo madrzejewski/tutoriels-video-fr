@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Personnaliser l&#x27;affichage de son FTP (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Personnaliser l&#x27;affichage de son FTP », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/personnaliser-laffichage-son-ftp/">https://www.tutoriels-video.fr/personnaliser-laffichage-son-ftp/</a></li>
+<li>Publié le : 2011-04-02T21:31:32</li>
+<li>Dernière modification avant la mise à jour : 2016-07-09T09:23:30</li>
+<li>Catégories : Développement web</li>
+<li>Étiquettes : css, design, 134, 120, 171, 366, 287</li>
+<li>Identifiant WordPress : 1333, slug : personnaliser-laffichage-son-ftp</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Personnaliser l&#x27;affichage de son FTP</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce tutoriel vidéo vous allez apprendre comment changer l&rsquo;apparence de votre FTP. Quand je parle de FTP je veux parler de l&rsquo;arborescence lorsque nous naviguons dans les dossiers de nos sites avec un navigateur. Pour vous faire une idée concrète du tutoriel, voici une image avant/après (ou <a href="https://www.tutoriels-video.fr/tutoriel/ftp/">cliquez ici</a> pour voir un exemple) :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-avant.jpg"><img loading="lazy" decoding="async" class="alignleft size-medium wp-image-1335" style="border: none; margin-left: 19px;" title="personnaliser-ftp-avant" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-avant-300x148.jpg" alt="" width="251" height="123" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-avant-300x148.jpg 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-avant-560x277.jpg 560w" sizes="auto, (max-width: 251px) 100vw, 251px" /></a><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres.jpg"><img loading="lazy" decoding="async" class="alignleft size-medium wp-image-1334" style="border: none; margin-left: 20px;" title="personnaliser-ftp-apres" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres-300x147.jpg" alt="" width="251" height="123" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres-300x147.jpg 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres-560x274.jpg 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres.jpg 1023w" sizes="auto, (max-width: 251px) 100vw, 251px" /></a></p>
+<p style="clear: both;">&nbsp;</p>
+<p>Le principe pour personnaliser son FTP est très simple et il se fait en 2 grandes étapes :</p>
+<ol>
+<li>On crée ces fichiers header et footer qui contiennent le design de l&rsquo;entête et du pied de page</li>
+<li>On affecte à chaque type de fichier (.pdf, .avi et j&rsquo;en passe) une image plus jolie que celle par défaut mais aussi une description.</li>
+</ol>
+<p>Voici la vidéo qui détaille principalement la seconde étapes.</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Personnaliser l&amp;apos;affichage de son FTP" width="500" height="375" src="https://www.youtube.com/embed/3IV2w65ya88?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="http://ressources.tutoriels-video.fr/Developpement-web/Tuto-Personnaliser-ftp.mp4">Télécharger la vidéo</a> &#8211; <a href="https://www.youtube.com/watch?v=3IV2w65ya88">Voir sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xhxrp9_tutoriel-video-personnaliser-l-affichage-de-son-ftp_tech">Voir sur Dailymotion</a></div>
+<p>Comme vous avez pu le constater dans la vidéo ce n&rsquo;est pas bien compliqué, c&rsquo;est surtout très répétitif. Néanmoins voici un petit résumé sur le fichier htaccess avec quelques précisions :</p>
+<div class="code-embed-wrapper"> <pre class="language-apacheconf code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-apacheconf code-embed-code"># On précise le chemin de l&#039;entete et footer<br/>HeaderName /tutoriel/ftp/header.htm<br/>ReadmeName /tutoriel/ftp/footer.htm<br/><br/># On cache certains fichier et le dossier Images<br/>IndexIgnore .htaccess footer.htm header.htm /tutoriel/ftp/Images<br/># On donne quelques options : taille automatique, dimensions des icones<br/># mettre les dossiers en premier et ne pas tenir compte de la casse<br/>IndexOptions SuppressHTMLPreamble FancyIndexing NameWidth=* DescriptionWidth=* IconWidth=32 IconHeight=32 FoldersFirst IgnoreCase<br/>IndexOrderDefault Ascending Description<br/><br/># On personnalise l&#039;icone et la description pour les fichiers pdf<br/>AddIcon (IMG,/tutoriel/ftp/Images/pdf.png) .pdf .PDF<br/>AddDescription &quot;Document Adobe PDF&quot; *.pdf *.PDF<br/><br/># Cas particulier du dossier parent (revenir en arrière)<br/>AddIcon (PAR,/tutoriel/ftp/Images/back.png) ..<br/>AddDescription &quot;Revenir en arrière&quot; ..<br/><br/># Cas particulier des dossiers<br/>AddIcon (DIR,/tutoriel/ftp/Images/folder.png) ^^DIRECTORY^^<br/>AddDescription &quot;Répertoire&quot; */<br/><br/># Pour les extensions inconnus, une image par défaut<br/>DefaultIcon /tutoriel/ftp/Images/unknow.png</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/perso-ftp/htaccess.txt" title="Afficher htaccess.txt" target="_blank" class="code-embed-name">htaccess.txt</a> </div> </div>
+<p>Comme promis voici les fichiers utilisés lors de cette vidéo ainsi qu&rsquo;un lien pour télécharger le tutoriel : <a href="https://www.tutoriels-video.fr/tutoriel/ftp/tutoftp.zip">Télécharger les fichiers</a>.</p>
+<p>J&rsquo;espère que vous avez apprécié le tutoriel, n&rsquo;hésitez pas à poser des questions et faites un tour sur <a href="https://www.facebook.com/tutorielvideo">la page facebook</a> ça me fera plaisir !</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce tutoriel vidéo vous allez apprendre comment changer l&#x27;apparence de votre FTP. Quand je parle de FTP je veux parler de l&#x27;arborescence lorsque nous naviguons dans les dossiers de nos sites avec un navigateur. Pour vous faire une idée concrète du tutoriel, voici une image avant/après (ou &lt;a href=&quot;https://www.tutoriels-video.fr/tutoriel/ftp/&quot;&gt;cliquez ici&lt;/a&gt; pour voir un exemple) :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-avant.jpg&quot;&gt;&lt;img class=&quot;alignleft size-medium wp-image-1335&quot; style=&quot;border: none; margin-left: 19px;&quot; title=&quot;personnaliser-ftp-avant&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-avant-300x148.jpg&quot; alt=&quot;&quot; width=&quot;251&quot; height=&quot;123&quot; /&gt;&lt;/a&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres.jpg&quot;&gt;&lt;img class=&quot;alignleft size-medium wp-image-1334&quot; style=&quot;border: none; margin-left: 20px;&quot; title=&quot;personnaliser-ftp-apres&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/04/personnaliser-ftp-apres-300x147.jpg&quot; alt=&quot;&quot; width=&quot;251&quot; height=&quot;123&quot; /&gt;&lt;/a&gt;
+&lt;p style=&quot;clear: both;&quot;&gt;&amp;nbsp;&lt;/p&gt;
+Le principe pour personnaliser son FTP est très simple et il se fait en 2 grandes étapes :
+&lt;ol&gt;
+	&lt;li&gt;On crée ces fichiers header et footer qui contiennent le design de l&#x27;entête et du pied de page&lt;/li&gt;
+	&lt;li&gt;On affecte à chaque type de fichier (.pdf, .avi et j&#x27;en passe) une image plus jolie que celle par défaut mais aussi une description.&lt;/li&gt;
+&lt;/ol&gt;
+
+Voici la vidéo qui détaille principalement la seconde étapes.
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=3IV2w65ya88[/embed]
+&lt;em&gt;&lt;a href=&quot;http://ressources.tutoriels-video.fr/Developpement-web/Tuto-Personnaliser-ftp.mp4&quot;&gt;Télécharger la vidéo&lt;/a&gt; - &lt;a href=&quot;https://www.youtube.com/watch?v=3IV2w65ya88&quot;&gt;Voir sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xhxrp9_tutoriel-video-personnaliser-l-affichage-de-son-ftp_tech&quot;&gt;Voir sur Dailymotion&lt;/a&gt;&lt;/div&gt;
+
+Comme vous avez pu le constater dans la vidéo ce n&#x27;est pas bien compliqué, c&#x27;est surtout très répétitif. Néanmoins voici un petit résumé sur le fichier htaccess avec quelques précisions :
+
+[pastacode lang=&quot;apacheconf&quot;  path_id=&quot;codes/perso-ftp/htaccess.txt&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Comme promis voici les fichiers utilisés lors de cette vidéo ainsi qu&#x27;un lien pour télécharger le tutoriel : &lt;a href=&quot;https://www.tutoriels-video.fr/tutoriel/ftp/tutoftp.zip&quot;&gt;Télécharger les fichiers&lt;/a&gt;.
+
+J&#x27;espère que vous avez apprécié le tutoriel, n&#x27;hésitez pas à poser des questions et faites un tour sur &lt;a href=&quot;https://www.facebook.com/tutorielvideo&quot;&gt;la page facebook&lt;/a&gt; ça me fera plaisir !</pre>
+</body>
+</html>

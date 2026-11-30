@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Apprendre à utiliser l&#x27;éditeur VI (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Apprendre à utiliser l&#x27;éditeur VI », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/">https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/</a></li>
+<li>Publié le : 2011-08-13T10:28:13</li>
+<li>Dernière modification avant la mise à jour : 2016-07-09T08:37:36</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : editeur, 384, 387, 383, 376, 385, 386</li>
+<li>Identifiant WordPress : 1477, slug : apprendre-a-utiliser-lediteur-vi</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Apprendre à utiliser l&#x27;éditeur VI</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/#Deplacement" >Déplacement</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/#Modes" >Modes</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/#Couper_Copier_Coller_Effacer" >Couper / Copier / Coller / Effacer</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/#Recherche" >Recherche</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-5" href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/#Enregistrer_et_quitter" >Enregistrer et quitter</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-6" href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/#Parametrage_de_VI" >Paramétrage de VI</a></li></ul></nav></div>
+<p><img loading="lazy" decoding="async" class="alignleft size-thumbnail wp-image-1535" title="vim_logo_editeur" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/vim_logo_editeur-150x150.png" alt="" width="150" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/vim_logo_editeur-150x150.png 150w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/vim_logo_editeur-300x300.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/vim_logo_editeur.png 400w" sizes="auto, (max-width: 150px) 100vw, 150px" /><br />
+Lorsqu&rsquo;on administre des serveurs dédiés ou qu&rsquo;on effectue des tâches de maintenance sur un système Unix, la plupart du temps l&rsquo;interface graphique n&rsquo;est pas disponible et on est obligé de se débrouiller avec les <strong>lignes de commandes</strong>. Ce n&rsquo;est pas plus mal, puisque la console sur Unix est un outil très puissant, si on sait s&rsquo;en servir un tant soit peu (voir mes <a href="https://www.tutoriels-video.fr/decouverte-de-la-console-sous-ubuntu/">tutoriels sur les lignes de commandes</a> pour apprendre).</p>
+<p>Par conséquent, pour <strong>créer/éditer des fichiers</strong> en console, on est obligé d&rsquo;utiliser des outils à l&rsquo;apparence simpliste et pas très « user friendly ». <strong>VI</strong> fait partie de ces éditeurs qu&rsquo;il faut absolument savoir maîtriser, car il est installé par défaut sur les systèmes Unix.<br />
+Dans cette vidéo je vous montre les <strong>principes de bases</strong> pour comprendre comment VI fonctionne et pour savoir l&rsquo;utiliser.</p>
+<p>La vidéo n&rsquo;est pas très exhaustive et plutôt rapide, car VI est tellement riche qu&rsquo;il est impossible de tout expliqué (à vous de faire quelques recherches par la suite).</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Apprendre à utiliser l&amp;apos;éditeur de texte VI sous Unix" width="500" height="375" src="https://www.youtube.com/embed/UIUg2Ktwccw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_editeur_vi.mp4">Télécharger la vidéo</a> &#8211; <a href="https://www.youtube.com/watch?v=UIUg2Ktwccw">Voir sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xkcnbj_tutoriel-video-l-editeur-de-texte-vi-sous-linux_tech">Voir sur Dailymotion</a></em>
+</div>
+<p>Je pense qu&rsquo;un petit résumé des différentes fonctionnalités basique de VI ne fera pas de mal (n&rsquo;hésitez pas à les recopier sur une feuille pour l&rsquo;avoir à portée de main).</p>
+<h3><span class="ez-toc-section" id="Deplacement"></span>Déplacement<span class="ez-toc-section-end"></span></h3>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/tutoriel_editeur_vi_deplacement.png"><img loading="lazy" decoding="async" class="alignright size-thumbnail wp-image-1482" title="tutoriel_editeur_vi_deplacement" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/tutoriel_editeur_vi_deplacement-150x150.png" alt="" width="150" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/tutoriel_editeur_vi_deplacement-150x150.png 150w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/tutoriel_editeur_vi_deplacement.png 200w" sizes="auto, (max-width: 150px) 100vw, 150px" /></a></p>
+<ul>
+<li><strong>h</strong> : aller à gauche (équivalent de la flèche gauche)</li>
+<li><strong>j</strong> : aller en bas (flèche bas)</li>
+<li><strong>k</strong> : aller en haut (flèche haut)</li>
+<li><strong>l</strong> : aller à droite (flèche droite)</li>
+<li><strong>0</strong> : se placer en début de ligne</li>
+<li><strong>$</strong> : se placer en fin de ligne</li>
+<li><strong>w</strong> : se déplacer de mot en mot (w = word)</li>
+<li><strong>G</strong> : dernière ligne du document</li>
+<li><strong>gg</strong> : première ligne du document</li>
+</ul>
+<h3><span class="ez-toc-section" id="Modes"></span>Modes<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><strong>i</strong> : passage en mode insertion (sur le caractère courant)</li>
+<li><strong>a</strong> : passage en mode insertion (après le carractère courant)</li>
+<li><strong>r</strong> : remplacer une lettre</li>
+<li><strong>ESC (echap)</strong> : passage en mode commande</li>
+</ul>
+<h3><span class="ez-toc-section" id="Couper_Copier_Coller_Effacer"></span>Couper / Copier / Coller / Effacer<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><strong>x ou Suppr</strong> : efface les lettres  (<strong>4x</strong> efface 4 lettres)</li>
+<li><strong>dd</strong> : supprime (coupe) une ligne  (<strong>2dd</strong> pour couper 2 lignes)</li>
+<li><strong>dw</strong> : supprime (coupe) un mot</li>
+<li><strong>d0</strong> : supprimer du curseur jusqu&rsquo;au début de la ligne</li>
+<li><strong>d$</strong> : supprime du curseur jusqu’à la fin de ligne</li>
+<li><strong>yy</strong> : copie la ligne</li>
+<li><strong>p</strong> : pour coller (ce qu&rsquo;on à couper avec dd, d0, d$, dw ou yy etc&#8230;)</li>
+</ul>
+<h3><span class="ez-toc-section" id="Recherche"></span>Recherche<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><strong>/mot clé</strong> : recherche le mot clé dans le document</li>
+<li><strong>n</strong> : passe au mot clé suivant</li>
+<li><strong>:s/ancien/nouveau</strong> : recherche « ancien » et le remplace par « nouveau »</li>
+<li><strong>:s/ancien/nouveau/g</strong> : même chose que précédemment, mais sur toutes les occurrences d&rsquo;une ligne</li>
+<li><strong>:%s/ancien/nouveau/g</strong> : remplace « ancien » par « nouveau » dans tout le document</li>
+</ul>
+<h3><span class="ez-toc-section" id="Enregistrer_et_quitter"></span>Enregistrer et quitter<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><strong>:w</strong> : enregistre le fichier (sans quitter VI)</li>
+<li><strong>:wq</strong> : enregistre le fichier et quitte VI</li>
+<li><strong>:q</strong> : quitter VI (à condition que le fichier soit déjà enregistré)</li>
+<li><strong>:q!</strong> : quitte VI (sans enregistrer les modifications)</li>
+</ul>
+<h3><span class="ez-toc-section" id="Parametrage_de_VI"></span>Paramétrage de VI<span class="ez-toc-section-end"></span></h3>
+
+<p>On copie le fichier de configuration dans notre répertoire personnel et on l&rsquo;ouvre pour le modifier. Voici les options intéressantes :</p>
+<ul>
+<li><strong>syntax on</strong> : pour activer la coloration syntaxique</li>
+<li><strong>set background=dark</strong> : permet d&rsquo;améliorer la lisibilité en faisant ressortir le texte</li>
+<li><strong>set number</strong> : ajoute des numéros devant les lignes</li>
+<li><strong>set mouse=a</strong> : activer la gestion de la souris (permet de scroller avec la roulette et de placer le curseur)</li>
+</ul>
+<p>Voilà pour les bases de VI, si vous souhaitez approfondir vos connaissances il y a des tonnes de tutoriels sur internet ! Si vous avez des questions n&rsquo;hésitez pas à laisser un commentaire (mais faites l&rsquo;effort de faire une recherche avant, merci). N&rsquo;oubliez pas de partager cet article sur Facebook/Twitter et allez rejoindre <a href="https://www.facebook.com/tutorielvideo">la page Facebook du blog</a> 🙂 .</p>
+<p><em>(Image à la une : écran d’accueil de Vim édité par mes soins)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>&lt;img class=&quot;alignleft size-thumbnail wp-image-1535&quot; title=&quot;vim_logo_editeur&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/vim_logo_editeur-150x150.png&quot; alt=&quot;&quot; width=&quot;150&quot; height=&quot;150&quot; /&gt;
+Lorsqu&#x27;on administre des serveurs dédiés ou qu&#x27;on effectue des tâches de maintenance sur un système Unix, la plupart du temps l&#x27;interface graphique n&#x27;est pas disponible et on est obligé de se débrouiller avec les &lt;strong&gt;lignes de commandes&lt;/strong&gt;. Ce n&#x27;est pas plus mal, puisque la console sur Unix est un outil très puissant, si on sait s&#x27;en servir un tant soit peu (voir mes &lt;a href=&quot;https://www.tutoriels-video.fr/decouverte-de-la-console-sous-ubuntu/&quot;&gt;tutoriels sur les lignes de commandes&lt;/a&gt; pour apprendre).
+
+Par conséquent, pour &lt;strong&gt;créer/éditer des fichiers&lt;/strong&gt; en console, on est obligé d&#x27;utiliser des outils à l&#x27;apparence simpliste et pas très &quot;user friendly&quot;. &lt;strong&gt;VI&lt;/strong&gt; fait partie de ces éditeurs qu&#x27;il faut absolument savoir maîtriser, car il est installé par défaut sur les systèmes Unix.
+Dans cette vidéo je vous montre les &lt;strong&gt;principes de bases&lt;/strong&gt; pour comprendre comment VI fonctionne et pour savoir l&#x27;utiliser.
+
+La vidéo n&#x27;est pas très exhaustive et plutôt rapide, car VI est tellement riche qu&#x27;il est impossible de tout expliqué (à vous de faire quelques recherches par la suite).
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=UIUg2Ktwccw[/embed]
+&lt;em&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_editeur_vi.mp4&quot;&gt;Télécharger la vidéo&lt;/a&gt; - &lt;a href=&quot;https://www.youtube.com/watch?v=UIUg2Ktwccw&quot;&gt;Voir sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xkcnbj_tutoriel-video-l-editeur-de-texte-vi-sous-linux_tech&quot;&gt;Voir sur Dailymotion&lt;/a&gt;&lt;/em&gt;
+&lt;/div&gt;
+
+
+Je pense qu&#x27;un petit résumé des différentes fonctionnalités basique de VI ne fera pas de mal (n&#x27;hésitez pas à les recopier sur une feuille pour l&#x27;avoir à portée de main).
+
+&lt;h3&gt;Déplacement&lt;/h3&gt;
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/tutoriel_editeur_vi_deplacement.png&quot;&gt;&lt;img class=&quot;alignright size-thumbnail wp-image-1482&quot; title=&quot;tutoriel_editeur_vi_deplacement&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/tutoriel_editeur_vi_deplacement-150x150.png&quot; alt=&quot;&quot; width=&quot;150&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;h&lt;/strong&gt; : aller à gauche (équivalent de la flèche gauche)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;j&lt;/strong&gt; : aller en bas (flèche bas)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;k&lt;/strong&gt; : aller en haut (flèche haut)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;l&lt;/strong&gt; : aller à droite (flèche droite)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;0&lt;/strong&gt; : se placer en début de ligne&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;$&lt;/strong&gt; : se placer en fin de ligne&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;w&lt;/strong&gt; : se déplacer de mot en mot (w = word)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;G&lt;/strong&gt; : dernière ligne du document&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;gg&lt;/strong&gt; : première ligne du document&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Modes&lt;/h3&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;i&lt;/strong&gt; : passage en mode insertion (sur le caractère courant)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;a&lt;/strong&gt; : passage en mode insertion (après le carractère courant)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;r&lt;/strong&gt; : remplacer une lettre&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;ESC (echap)&lt;/strong&gt; : passage en mode commande&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Couper / Copier / Coller / Effacer&lt;/h3&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;x ou Suppr&lt;/strong&gt; : efface les lettres  (&lt;strong&gt;4x&lt;/strong&gt; efface 4 lettres)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;dd&lt;/strong&gt; : supprime (coupe) une ligne  (&lt;strong&gt;2dd&lt;/strong&gt; pour couper 2 lignes)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;dw&lt;/strong&gt; : supprime (coupe) un mot&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;d0&lt;/strong&gt; : supprimer du curseur jusqu&#x27;au début de la ligne&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;d$&lt;/strong&gt; : supprime du curseur jusqu’à la fin de ligne&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;yy&lt;/strong&gt; : copie la ligne&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;p&lt;/strong&gt; : pour coller (ce qu&#x27;on à couper avec dd, d0, d$, dw ou yy etc...)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Recherche&lt;/h3&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;/mot clé&lt;/strong&gt; : recherche le mot clé dans le document&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;n&lt;/strong&gt; : passe au mot clé suivant&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;:s/ancien/nouveau&lt;/strong&gt; : recherche &quot;ancien&quot; et le remplace par &quot;nouveau&quot;&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;:s/ancien/nouveau/g&lt;/strong&gt; : même chose que précédemment, mais sur toutes les occurrences d&#x27;une ligne&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;:%s/ancien/nouveau/g&lt;/strong&gt; : remplace &quot;ancien&quot; par &quot;nouveau&quot; dans tout le document&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Enregistrer et quitter&lt;/h3&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;:w&lt;/strong&gt; : enregistre le fichier (sans quitter VI)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;:wq&lt;/strong&gt; : enregistre le fichier et quitte VI&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;:q&lt;/strong&gt; : quitter VI (à condition que le fichier soit déjà enregistré)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;:q!&lt;/strong&gt; : quitte VI (sans enregistrer les modifications)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Paramétrage de VI&lt;/h3&gt;
+
+[pastacode lang=&quot;bash&quot; message=&quot;&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+cp /etc/vim/vimrc ~/.vimrc
+vi ~/.vimrc
+[/pastacode]
+
+On copie le fichier de configuration dans notre répertoire personnel et on l&#x27;ouvre pour le modifier. Voici les options intéressantes :
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;syntax on&lt;/strong&gt; : pour activer la coloration syntaxique&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;set background=dark&lt;/strong&gt; : permet d&#x27;améliorer la lisibilité en faisant ressortir le texte&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;set number&lt;/strong&gt; : ajoute des numéros devant les lignes&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;set mouse=a&lt;/strong&gt; : activer la gestion de la souris (permet de scroller avec la roulette et de placer le curseur)&lt;/li&gt;
+&lt;/ul&gt;
+Voilà pour les bases de VI, si vous souhaitez approfondir vos connaissances il y a des tonnes de tutoriels sur internet ! Si vous avez des questions n&#x27;hésitez pas à laisser un commentaire (mais faites l&#x27;effort de faire une recherche avant, merci). N&#x27;oubliez pas de partager cet article sur Facebook/Twitter et allez rejoindre &lt;a href=&quot;http://www.facebook.com/tutorielvideo&quot;&gt;la page Facebook du blog&lt;/a&gt; :-) .
+
+&lt;em&gt;(Image à la une : écran d’accueil de Vim édité par mes soins)&lt;/em&gt;</pre>
+</body>
+</html>

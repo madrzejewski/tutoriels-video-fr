@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Personnaliser ubuntu : l&#x27;écran de boot (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Personnaliser ubuntu : l&#x27;écran de boot », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/personnaliser-ubuntu-lecran-de-boot/">https://www.tutoriels-video.fr/personnaliser-ubuntu-lecran-de-boot/</a></li>
+<li>Publié le : 2010-07-22T18:03:27</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T09:13:28</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : big-tuto, boot, couleur, écran, 295, 14, 287, 301</li>
+<li>Identifiant WordPress : 756, slug : personnaliser-ubuntu-lecran-de-boot</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Personnaliser ubuntu : l&#x27;écran de boot</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce<strong> tutoriel vidéo</strong>, vous allez apprendre à <strong>personnaliser</strong> l&rsquo;écran de <strong>Boot d&rsquo;ubuntu</strong> ! L&rsquo;écran de boot apparait lorsqu&rsquo;on a choisi de faire une installation en <strong>DualBoot</strong>, c&rsquo;est le menu qui nous permet de choisir entre Windows et Ubuntu par exemple.</p>
+<p>Si vous avez fait une <a href="https://www.tutoriels-video.fr/installation-basique-dubuntu-2/" target="_self">installation simple d&rsquo;ubuntu</a>, c&rsquo;est-à-dire que vous avez seulement installer Ubuntu comme OS principal, <strong>ce menu n&rsquo;apparait pas</strong> mais on peut le faire apparaitre (même si c&rsquo;est un peu inutile).</p>
+<p>À la fin de cette vidéo, vous serez capable d&rsquo;ajouter un <strong>fond d&rsquo;écran personnaliser</strong> à grub et vous pourrez changer la <strong>couleur du texte</strong>. On passera d&rsquo;un écran sur fond noir avec du texte blanc, à un écran avec  une <strong>image</strong> et des <strong>couleurs de textes</strong> personnalisé. Voici un exemple de ce que l&rsquo;on obtient à la fin de la vidéo (c&rsquo;est laid, mais c&rsquo;est pour l&rsquo;exemple 😛 ) :</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-767" title="personnalisation-grub" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/personnalisation-grub.jpg" alt="" width="560" height="417" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/personnalisation-grub.jpg 749w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/personnalisation-grub-300x223.jpg 300w" sizes="auto, (max-width: 560px) 100vw, 560px" /></p>
+<p>J&rsquo;espère vous avoir donné envie de regarder la vidéo, vous allez voir que ce n&rsquo;est pas bien compliqué et ça peut se faire en 5-10 minutes lorsqu&rsquo;on a compris le principe ! En revanche, <strong>faites bien attention</strong> lorsque vous ferez les manipulations, on va toucher à des fichiers systèmes donc si vous faites des bêtises ça peut avoir des conséquences graves. (Mais avec la vidéo, ça devrait être bon 😉 )</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Personnaliser Ubuntu : L’écran De Boot" frameborder="0" width="800" height="520" src="https://geo.dailymotion.com/player.html?video=xe2e3o&#038;" allowfullscreen allow="autoplay; fullscreen; picture-in-picture; web-share"></iframe><br />
+<em><a href="https://www.dailymotion.com/video/xe2e3o_tutoriel-video-personnaliser-ubuntu_tech">Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Perso-Boot.avi">Télécharger la vidéo</a></em></div>
+<p>Comme d&rsquo;habitude, un petit résumé sous forme de texte ne fera pas de mal :</p>
+<p><strong>1ere étape =&gt;</strong> La première chose est de regarder, lorsque votre ordinateur démarre, si vous avez bien le menu de grub. Si oui, vous pouvez appuyer sur la touche « c », vous aurez accès à une console, tapez : « vbeinfo » (et non « vbetest » comme je l&rsquo;ai dit dans la vidéo).</p>
+<p>Normalement ça vous donne une liste de résolutions d&rsquo;écrans, notez les valeurs les plus élevés, ça nous sera utile pour la suite. Pour quitter ce mode console, appuyer simultanément sur « CTRL + ALT + SUPPR » (vous devez avoir l&rsquo;habitude quand windows plante 😛 ). Si vous n&rsquo;y arrivez pas, ce n&rsquo;est pas grave, cette étape est optionnelle.</p>
+<p><strong>2eme étapes =&gt;</strong> Lorsque ubuntu est démarré, allez dans Applications/Accessoires/Terminal. Il faut vérifier si un logiciel est installé, pour cela tapez « sudo apt-get install imagemagick » (puis vous entrez votre mot de passe) et normalement ça vous affiche qu&rsquo;il est déjà installé (dans le cas contraire, il s&rsquo;installera tout seul).</p>
+<p><strong>3eme étapes =&gt;</strong> Ensuite, toujours dans la console, on a besoin d&rsquo;éditer un fichier. Pour cela, vous devez taper « sudo gedit /etc/default/grub », vous repérez la ligne « #GRUB_GFXMODE » et vous enlevez le dièse # qui se situe devant et vous mettez une petite liste de résolution (idéalement, la liste qu&rsquo;on a récupéré juste avant).<br />
+Faites bien attention à ne pas mettre d&rsquo;espace entre chaques résolutions que vous allez écrire et il faut utiliser le « x » et non l&rsquo;étoile « * ». À la fin, vous devriez avoir quelque chose dans ce style :</p>
+<blockquote><p>GRUB_GFXMODE=1024x768x32,800x600x32,800&#215;600</p></blockquote>
+<p><strong>4eme étapes =&gt; </strong>Vous allez ensuite modifier un second fichier, pour cela tapez la commande : « sudo gedit /etc/grub.d/05_debian_theme » et changer les lignes WALLPAPER, COLOR_NORMAL et COLOR_HIGHLIGHT comme ci-dessous :</p>
+<blockquote><p>WALLPAPER= »00_image_de_fond.jpg »<br />
+COLOR_NORMAL= »white/black »<br />
+COLOR_HIGHLIGHT= »light-green/magenta »</p></blockquote>
+<p>color_normal correspond à la couleur du texte lorsqu&rsquo;il n&rsquo;est pas sélectionné, le second paramètre « black » veut dire que ce sera transparent et color_highlight correspond à la couleur du texte lorsqu&rsquo;il est sélectionné et le second paramètre « magenta » correspond à sa couleur de fond.</p>
+<p><strong>5eme étapes =&gt;</strong> On à fini au niveau des commandes, maintenant prenez l&rsquo;image que vous voulez mettre en fond et placer la dans votre dossier personnel. Ensuite, il faut la convertir afin qu&rsquo;elle soit compatible, pour cela utiliser la commande :</p>
+<blockquote><p>convert $HOME/votre_image.jpg -resize 1024&#215;768! -depth 16 $HOME/nouvelle_image.jpg</p></blockquote>
+<p>Cette commande est à adapter selon plusieurs paramètres. Déjà, votre image de base peut être dans un autre format que le jpg, par exemple un .png (dans ce cas, on aurait « votre_image.png »). Ensuite, dans j&rsquo;ai réduit l&rsquo;image en 1024&#215;768 car c&rsquo;était ma résolution maximal, bien évidemment vous devez adapter en fonction de votre config. Normalement, vous devez avoir une nouvelle image, dans le bon format, dans votre dossier personnel.</p>
+<p><strong>6eme étapes =&gt;</strong> Une fois que votre image est convertie, vous devez la copier dans le dossier de grub à l&rsquo;aide de cette commande :</p>
+<blockquote><p>sudo cp $HOME/nouvelle_image.jpg /boot/grub/00_image_de_fond.jpg</p></blockquote>
+<p>Et pour terminer, « sudo update-grub » et vous pouvez redémarrer votre ordinateur pour profiter de votre joli menu de boot tout beau !</p>
+<p>Je pense que j&rsquo;ai à peu près tout dit, néanmoins si vous avez des questions vous pouvez toujours faire un tour sur le forum :).</p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce&lt;strong&gt; tutoriel vidéo&lt;/strong&gt;, vous allez apprendre à &lt;strong&gt;personnaliser&lt;/strong&gt; l&#x27;écran de &lt;strong&gt;Boot d&#x27;ubuntu&lt;/strong&gt; ! L&#x27;écran de boot apparait lorsqu&#x27;on a choisi de faire une installation en &lt;strong&gt;DualBoot&lt;/strong&gt;, c&#x27;est le menu qui nous permet de choisir entre Windows et Ubuntu par exemple.
+
+Si vous avez fait une &lt;a href=&quot;https://www.tutoriels-video.fr/installation-basique-dubuntu-2/&quot; target=&quot;_self&quot;&gt;installation simple d&#x27;ubuntu&lt;/a&gt;, c&#x27;est-à-dire que vous avez seulement installer Ubuntu comme OS principal, &lt;strong&gt;ce menu n&#x27;apparait pas&lt;/strong&gt; mais on peut le faire apparaitre (même si c&#x27;est un peu inutile).
+
+À la fin de cette vidéo, vous serez capable d&#x27;ajouter un &lt;strong&gt;fond d&#x27;écran personnaliser&lt;/strong&gt; à grub et vous pourrez changer la &lt;strong&gt;couleur du texte&lt;/strong&gt;. On passera d&#x27;un écran sur fond noir avec du texte blanc, à un écran avec  une &lt;strong&gt;image&lt;/strong&gt; et des &lt;strong&gt;couleurs de textes&lt;/strong&gt; personnalisé. Voici un exemple de ce que l&#x27;on obtient à la fin de la vidéo (c&#x27;est laid, mais c&#x27;est pour l&#x27;exemple :P ) :
+
+&lt;img class=&quot;aligncenter size-full wp-image-767&quot; title=&quot;personnalisation-grub&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/personnalisation-grub.jpg&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;417&quot; /&gt;
+
+J&#x27;espère vous avoir donné envie de regarder la vidéo, vous allez voir que ce n&#x27;est pas bien compliqué et ça peut se faire en 5-10 minutes lorsqu&#x27;on a compris le principe ! En revanche, &lt;strong&gt;faites bien attention&lt;/strong&gt; lorsque vous ferez les manipulations, on va toucher à des fichiers systèmes donc si vous faites des bêtises ça peut avoir des conséquences graves. (Mais avec la vidéo, ça devrait être bon ;) )
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed width=&quot;800px&quot;]http://www.dailymotion.com/video/xe2e3o_tutoriel-video-personnaliser-ubuntu_tech[/embed]
+&lt;em&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xe2e3o_tutoriel-video-personnaliser-ubuntu_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Perso-Boot.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+Comme d&#x27;habitude, un petit résumé sous forme de texte ne fera pas de mal :
+
+&lt;strong&gt;1ere étape =&amp;gt;&lt;/strong&gt; La première chose est de regarder, lorsque votre ordinateur démarre, si vous avez bien le menu de grub. Si oui, vous pouvez appuyer sur la touche &quot;c&quot;, vous aurez accès à une console, tapez : &quot;vbeinfo&quot; (et non &quot;vbetest&quot; comme je l&#x27;ai dit dans la vidéo).
+
+Normalement ça vous donne une liste de résolutions d&#x27;écrans, notez les valeurs les plus élevés, ça nous sera utile pour la suite. Pour quitter ce mode console, appuyer simultanément sur &quot;CTRL + ALT + SUPPR&quot; (vous devez avoir l&#x27;habitude quand windows plante :P ). Si vous n&#x27;y arrivez pas, ce n&#x27;est pas grave, cette étape est optionnelle.
+
+&lt;strong&gt;2eme étapes =&amp;gt;&lt;/strong&gt; Lorsque ubuntu est démarré, allez dans Applications/Accessoires/Terminal. Il faut vérifier si un logiciel est installé, pour cela tapez &quot;sudo apt-get install imagemagick&quot; (puis vous entrez votre mot de passe) et normalement ça vous affiche qu&#x27;il est déjà installé (dans le cas contraire, il s&#x27;installera tout seul).
+
+&lt;strong&gt;3eme étapes =&amp;gt;&lt;/strong&gt; Ensuite, toujours dans la console, on a besoin d&#x27;éditer un fichier. Pour cela, vous devez taper &quot;sudo gedit /etc/default/grub&quot;, vous repérez la ligne &quot;#GRUB_GFXMODE&quot; et vous enlevez le dièse # qui se situe devant et vous mettez une petite liste de résolution (idéalement, la liste qu&#x27;on a récupéré juste avant).
+Faites bien attention à ne pas mettre d&#x27;espace entre chaques résolutions que vous allez écrire et il faut utiliser le &quot;x&quot; et non l&#x27;étoile &quot;*&quot;. À la fin, vous devriez avoir quelque chose dans ce style :
+&lt;blockquote&gt;GRUB_GFXMODE=1024x768x32,800x600x32,800x600&lt;/blockquote&gt;
+&lt;strong&gt;4eme étapes =&amp;gt; &lt;/strong&gt;Vous allez ensuite modifier un second fichier, pour cela tapez la commande : &quot;sudo gedit /etc/grub.d/05_debian_theme&quot; et changer les lignes WALLPAPER, COLOR_NORMAL et COLOR_HIGHLIGHT comme ci-dessous :
+&lt;blockquote&gt;WALLPAPER=&quot;00_image_de_fond.jpg&quot;
+COLOR_NORMAL=&quot;white/black&quot;
+COLOR_HIGHLIGHT=&quot;light-green/magenta&quot;&lt;/blockquote&gt;
+color_normal correspond à la couleur du texte lorsqu&#x27;il n&#x27;est pas sélectionné, le second paramètre &quot;black&quot; veut dire que ce sera transparent et color_highlight correspond à la couleur du texte lorsqu&#x27;il est sélectionné et le second paramètre &quot;magenta&quot; correspond à sa couleur de fond.
+
+&lt;strong&gt;5eme étapes =&amp;gt;&lt;/strong&gt; On à fini au niveau des commandes, maintenant prenez l&#x27;image que vous voulez mettre en fond et placer la dans votre dossier personnel. Ensuite, il faut la convertir afin qu&#x27;elle soit compatible, pour cela utiliser la commande :
+&lt;blockquote&gt;convert $HOME/votre_image.jpg -resize 1024x768! -depth 16 $HOME/nouvelle_image.jpg&lt;/blockquote&gt;
+Cette commande est à adapter selon plusieurs paramètres. Déjà, votre image de base peut être dans un autre format que le jpg, par exemple un .png (dans ce cas, on aurait &quot;votre_image.png&quot;). Ensuite, dans j&#x27;ai réduit l&#x27;image en 1024x768 car c&#x27;était ma résolution maximal, bien évidemment vous devez adapter en fonction de votre config. Normalement, vous devez avoir une nouvelle image, dans le bon format, dans votre dossier personnel.
+
+&lt;strong&gt;6eme étapes =&amp;gt;&lt;/strong&gt; Une fois que votre image est convertie, vous devez la copier dans le dossier de grub à l&#x27;aide de cette commande :
+&lt;blockquote&gt;sudo cp $HOME/nouvelle_image.jpg /boot/grub/00_image_de_fond.jpg&lt;/blockquote&gt;
+Et pour terminer, &quot;sudo update-grub&quot; et vous pouvez redémarrer votre ordinateur pour profiter de votre joli menu de boot tout beau !
+
+Je pense que j&#x27;ai à peu près tout dit, néanmoins si vous avez des questions vous pouvez toujours faire un tour sur le forum :).
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+</body>
+</html>

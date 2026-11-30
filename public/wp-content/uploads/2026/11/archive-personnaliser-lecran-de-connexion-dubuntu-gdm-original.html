@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Personnaliser l&#x27;écran de connexion d&#x27;ubuntu (GDM) (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Personnaliser l&#x27;écran de connexion d&#x27;ubuntu (GDM) », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/personnaliser-lecran-de-connexion-dubuntu-gdm/">https://www.tutoriels-video.fr/personnaliser-lecran-de-connexion-dubuntu-gdm/</a></li>
+<li>Publié le : 2010-07-22T18:03:40</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T09:07:47</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : apparence, big-tuto, connexion, écran, 291, 295, 294, 287</li>
+<li>Identifiant WordPress : 814, slug : personnaliser-lecran-de-connexion-dubuntu-gdm</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Personnaliser l&#x27;écran de connexion d&#x27;ubuntu (GDM)</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce <strong>tutoriel vidéo</strong>, vous allez apprendre à <strong>personnaliser l&rsquo;écran de connexion d&rsquo;ubuntu</strong>. L&rsquo;écran de connexion vous permet de vous connecter à un compte utilisateur, vous allez voir qu&rsquo;on peut changer son f<strong>ond d&rsquo;écran</strong> et l&rsquo;<strong>apparence de la boite de dialogue</strong> nous demandant notre login/mot de passe. Concrètement, voilà à quoi ressemble cet écran sur Ubuntu (version 10.04 Lucid Lynx) :</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-823" title="connex2" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/connex21.jpg" alt="" width="500" height="350" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/connex21.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/connex21-300x210.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></p>
+<p>Dans la vidéo on va changer le fond d&rsquo;écran par une image de notre choix et modifier l&rsquo;apparence de la fenêtre centrale et du menu inférieure. Les manipulations sont très simples puisqu&rsquo;un logiciel existe, néanmoins à l&rsquo;heure actuelle celui-ci est bugué et nous sommes obligé de passer par une astuce que j&rsquo;ai trouvé et que je vous explique dans la vidéo. En avant !</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Personnaliser L’écran De Connexion D’ubuntu" frameborder="0" width="800" height="500" src="https://geo.dailymotion.com/player.html?video=xe2eci&#038;" allowfullscreen allow="autoplay; fullscreen; picture-in-picture; web-share"></iframe><br />
+<em><a href="https://www.dailymotion.com/video/xe2eci_tutoriel-video-personnaliser-l-ecra_tech">Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Perso-Connexion.avi">Télécharger la vidéo</a></em></div>
+<p>Comme d&rsquo;habitude le petit résumé qui va bien :</p>
+<p><strong>1ere étape =&gt;</strong> il faut ajouter un dépôt et installer un logiciel, pour ce faire :</p>
+<blockquote><p>sudo add-apt-repository ppa:gdm2setup/gdm2setup<br />
+sudo apt-get update<br />
+sudo apt-get install python-gdm2setup</p></blockquote>
+<p><strong>2eme étapes =&gt;</strong> Lorsque c&rsquo;est fini, le logiciel est présent dans « Système/Administration/Login Screen (<strong>GDM2Setup</strong>) ». Pour lancer le logiciel, vous devez entrer votre mot de passe, en effet  il a besoin des privilèges administrateur pour fonctionner correctement.  Le logiciel est plutôt simple d&rsquo;utilisation, il possède plusieurs  onglets.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-820" title="gdm2setup" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gdm2setup.jpg" alt="" width="513" height="323" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gdm2setup.jpg 513w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gdm2setup-300x188.jpg 300w" sizes="auto, (max-width: 513px) 100vw, 513px" /></p>
+<p><strong>3eme étapes =&gt;</strong> Dans l&rsquo;onglet « General » on peut décider de se connecter automatiquement au démarrage de l&rsquo;ordinateur,  enlever le son lorsqu&rsquo;on se logue ou encore ajouter un petit message personnalisé. Cet onglet n&rsquo;est donc pas bien intéressant contrairement à « Wallpaper » qui permet de changer le fond d&rsquo;écran du menu de connexion ! Malheureusement, à l&rsquo;heure actuelle est <strong>bugué</strong> et lorsqu&rsquo;on choisie une image le <strong>bouton validé reste bloqué.</strong> J&rsquo;ai trouvé une alternative, le problème vient du fait que le logiciel cherche un fichier « bg.jpg » dans un répertoire qui n&rsquo;existe pas. Il faut donc le créer et mettre un fichier « bg.jpg » bidon car de toute manière il sera écrasé :</p>
+<blockquote><p>sudo mkdir /usr/share/images/xsplash/</p>
+<p><em>Créez un fichier « img.jpg » dans votre répertoire perso :<br />
+</em><br />
+sudo cp $HOME/img.jpg /usr/share/images/xsplash/bg.jpg</p></blockquote>
+<p>Avec cette petite astuce le logiciel re-fonctionne et vous pouvez choisir un fond d&rsquo;écran dans « Wallpaper ». Enfin le dernier onglet « Decoration » permet de changer le thème de la boite de dialogue de l&rsquo;écran de connexion. Les thèmes disponibles sont en réalité le mêmes thèmes que sur votre environnement de travail.</p>
+<p>J&rsquo;espère que ce tutoriel vous aura plu, si vous avez des questions vous pouvez toujours faire un tour <a href="https://www.tutoriels-video.fr/forum/">sur le forum</a> :).</p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce &lt;strong&gt;tutoriel vidéo&lt;/strong&gt;, vous allez apprendre à &lt;strong&gt;personnaliser l&#x27;écran de connexion d&#x27;ubuntu&lt;/strong&gt;. L&#x27;écran de connexion vous permet de vous connecter à un compte utilisateur, vous allez voir qu&#x27;on peut changer son f&lt;strong&gt;ond d&#x27;écran&lt;/strong&gt; et l&#x27;&lt;strong&gt;apparence de la boite de dialogue&lt;/strong&gt; nous demandant notre login/mot de passe. Concrètement, voilà à quoi ressemble cet écran sur Ubuntu (version 10.04 Lucid Lynx) :
+
+&lt;img class=&quot;aligncenter size-full wp-image-823&quot; title=&quot;connex2&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/connex21.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;350&quot; /&gt;
+
+Dans la vidéo on va changer le fond d&#x27;écran par une image de notre choix et modifier l&#x27;apparence de la fenêtre centrale et du menu inférieure. Les manipulations sont très simples puisqu&#x27;un logiciel existe, néanmoins à l&#x27;heure actuelle celui-ci est bugué et nous sommes obligé de passer par une astuce que j&#x27;ai trouvé et que je vous explique dans la vidéo. En avant !
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed width=&quot;800px&quot;]http://www.dailymotion.com/video/xe2eci_tutoriel-video-personnaliser-l-ecra_tech[/embed]
+&lt;em&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xe2eci_tutoriel-video-personnaliser-l-ecra_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Perso-Connexion.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+Comme d&#x27;habitude le petit résumé qui va bien :
+
+&lt;strong&gt;1ere étape =&amp;gt;&lt;/strong&gt; il faut ajouter un dépôt et installer un logiciel, pour ce faire :
+&lt;blockquote&gt;sudo add-apt-repository ppa:gdm2setup/gdm2setup
+sudo apt-get update
+sudo apt-get install python-gdm2setup&lt;/blockquote&gt;
+&lt;strong&gt;2eme étapes =&amp;gt;&lt;/strong&gt; Lorsque c&#x27;est fini, le logiciel est présent dans &quot;Système/Administration/Login Screen (&lt;strong&gt;GDM2Setup&lt;/strong&gt;)&quot;. Pour lancer le logiciel, vous devez entrer votre mot de passe, en effet  il a besoin des privilèges administrateur pour fonctionner correctement.  Le logiciel est plutôt simple d&#x27;utilisation, il possède plusieurs  onglets.
+
+&lt;img class=&quot;aligncenter size-full wp-image-820&quot; title=&quot;gdm2setup&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gdm2setup.jpg&quot; alt=&quot;&quot; width=&quot;513&quot; height=&quot;323&quot; /&gt;
+
+&lt;strong&gt;3eme étapes =&amp;gt;&lt;/strong&gt; Dans l&#x27;onglet &quot;General&quot; on peut décider de se connecter automatiquement au démarrage de l&#x27;ordinateur,  enlever le son lorsqu&#x27;on se logue ou encore ajouter un petit message personnalisé. Cet onglet n&#x27;est donc pas bien intéressant contrairement à &quot;Wallpaper&quot; qui permet de changer le fond d&#x27;écran du menu de connexion ! Malheureusement, à l&#x27;heure actuelle est &lt;strong&gt;bugué&lt;/strong&gt; et lorsqu&#x27;on choisie une image le &lt;strong&gt;bouton validé reste bloqué.&lt;/strong&gt; J&#x27;ai trouvé une alternative, le problème vient du fait que le logiciel cherche un fichier &quot;bg.jpg&quot; dans un répertoire qui n&#x27;existe pas. Il faut donc le créer et mettre un fichier &quot;bg.jpg&quot; bidon car de toute manière il sera écrasé :
+&lt;blockquote&gt;sudo mkdir /usr/share/images/xsplash/
+
+&lt;em&gt;Créez un fichier &quot;img.jpg&quot; dans votre répertoire perso :
+&lt;/em&gt;
+sudo cp $HOME/img.jpg /usr/share/images/xsplash/bg.jpg&lt;/blockquote&gt;
+Avec cette petite astuce le logiciel re-fonctionne et vous pouvez choisir un fond d&#x27;écran dans &quot;Wallpaper&quot;. Enfin le dernier onglet &quot;Decoration&quot; permet de changer le thème de la boite de dialogue de l&#x27;écran de connexion. Les thèmes disponibles sont en réalité le mêmes thèmes que sur votre environnement de travail.
+
+J&#x27;espère que ce tutoriel vous aura plu, si vous avez des questions vous pouvez toujours faire un tour &lt;a href=&quot;https://www.tutoriels-video.fr/forum/&quot;&gt;sur le forum&lt;/a&gt; :).
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+</body>
+</html>

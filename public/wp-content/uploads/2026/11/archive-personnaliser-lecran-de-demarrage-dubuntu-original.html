@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Personnaliser l&#x27;écran de démarrage d&#x27;ubuntu ! (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Personnaliser l&#x27;écran de démarrage d&#x27;ubuntu ! », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/personnaliser-lecran-de-demarrage-dubuntu/">https://www.tutoriels-video.fr/personnaliser-lecran-de-demarrage-dubuntu/</a></li>
+<li>Publié le : 2010-07-22T18:03:45</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T09:00:25</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : big-tuto, chargement, demarrage, écran, 298, 287, 297</li>
+<li>Identifiant WordPress : 788, slug : personnaliser-lecran-de-demarrage-dubuntu</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Personnaliser l&#x27;écran de démarrage d&#x27;ubuntu !</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce <strong>tutoriel vidéo</strong>, vous allez apprendre à <strong>personnaliser l&rsquo;écran de démarrage d&rsquo;ubuntu</strong>. Cet écran se manifeste lorsque le logo d&rsquo;ubuntu apparait avec une barre de chargement. Mais comme une image vaut mille mots, c&rsquo;est cet écran :</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-790" title="plymouth_lucid_01" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_lucid_01.png" alt="" width="560" height="419" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_lucid_01.png 640w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_lucid_01-300x224.png 300w" sizes="auto, (max-width: 560px) 100vw, 560px" />En fonction de votre version d&rsquo;ubuntu cet écran change mais pour ce tuto on travaillera sur la dernière version à l&rsquo;heure actuelle qui est la « 10.04 Lucid Lynx ». À noter que les manipulations sont<strong> très différentes</strong> avec les versions antérieures, je vous recommande d&rsquo;aller voir la <a href="http://doc.ubuntu-fr.org/plymouth">documentation officielle</a>.</p>
+<p>Dans ce tuto, nous allons voir comment <strong>changer cet écran</strong> en installant des thèmes supplémentaires (déjà créer par des internautes), néanmoins je préfère vous prévenir tout de suite que <strong>les manipulations sont relativement compliquée pour un résultat final moyen</strong>. Je vous recommande aussi de faire une <strong><span style="text-decoration: underline;">sauvegarde</span></strong> de tous les fichiers qu&rsquo;on modifie même si dans la vidéo je ne le montre pas, faute de temps.</p>
+<p>Voila un aperçu de ce que l&rsquo;on va obtenir dans la vidéo, sachant que cette écran reste afficher peu de temps :</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-793" title="theme_plymouth1" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/theme_plymouth1.jpg" alt="" width="560" height="372" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/theme_plymouth1.jpg 560w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/theme_plymouth1-300x199.jpg 300w" sizes="auto, (max-width: 560px) 100vw, 560px" /><br />
+Si vous avez toujours envie de faire ça, voici la vidéo :</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Personnaliser L’écran De Démarrage D’ubuntu" frameborder="0" width="800" height="500" src="https://geo.dailymotion.com/player.html?video=xe2ehs&#038;" allowfullscreen allow="autoplay; fullscreen; picture-in-picture; web-share"></iframe><br />
+<em><a href="https://www.dailymotion.com/video/xe2ehs_tutoriel-video-personnaliser-l-ecra_tech">Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Perso-Demarrage.avi">Télécharger la vidéo</a></div>
+<p>Je pense qu&rsquo;un petit résumé ne fera pas de mal :).</p>
+<p><strong>1ere étape =&gt;</strong> On va modifier des fichiers systèmes important, donc on peut commencer par en faire une copie avec cette ligne de commande :</p>
+<blockquote><p>sudo cp /etc/default/grub /etc/default/grub_sauv<br />
+<em>(mot de passe)</em></p></blockquote>
+<p>Faites de même avec tous les autres fichiers qu&rsquo;on modifiera, l&rsquo;idée est de copier le fichier original en lui donnant un nom différent.</p>
+<p><strong>2eme étapes =&gt;</strong> On a besoin d&rsquo;augmenter la résolution de l&rsquo;écran de démarrage. Avant de faire cela, si vous avez grub qui se lance au démarrage (le menu ou l&rsquo;on vous propose de démarrer sur un système d&rsquo;exploitations précis dans le cas des dual boot), appuyer sur « c » puis tapez « vbeinfo » et « CTRL ALT SUPPR » pour quitter la console, afin d&rsquo;avoir une liste de résolution compatible. Si vous ne le faites pas, ce n&rsquo;est pas super grave. Pour augmenter la résolution d&rsquo;écran au démarrage, on a besoin de modifier un fichier en mode administrateur, pour cela :</p>
+<blockquote><p>sudo gedit /etc/default/grub</p></blockquote>
+<p>Si tout se passe bien, Gedit se lance en ouvrant un fichier, vous devez repérer la ligne :</p>
+<blockquote><p>#GRUB_GFXMODE=640&#215;480<br />
+<em>Remplacez la par (en fonction des résolutions compatibles) :</em><br />
+GRUB_GFXMODE=1280x1024x32,1280&#215;1024,1024&#215;768,800&#215;600,640&#215;480</p></blockquote>
+<p>Cette ligne indique à grub d&rsquo;augmenter sa résolution avec la première valeur, si elle ne marche pas, il lui indique de prendre la deuxième valeur, et ainsi de suite.</p>
+<p><strong>3eme étapes =&gt;</strong> Ensuite, on a besoin d&rsquo;éditer un second fichier, pour cela :</p>
+<blockquote><p>sudo cp /etc/grub.d/00_header /etc/grub.d/00_header_sauv<br />
+sudo gedit /etc/grub.d/00_header</p>
+<p><em>Repérez à la ligne 103 :</em><br />
+gfxmode=${GRUB_GFXMODE}</p>
+<p><em>Et ajouter en dessous </em>:<br />
+set gfxpayload=keep</p>
+<p><em>À la fin on a :</em><br />
+gfxmode=${GRUB_GFXMODE}<br />
+set gfxpayload=keep</p></blockquote>
+<p><strong>4eme étapes =&gt;</strong> Maintenant qu&rsquo;on a bien modifié les fichiers de configuration de grub, il faut lui dire de se mettre à jour avec la commande :</p>
+<blockquote><p>sudo update-grub</p></blockquote>
+<p><strong>5eme étapes =&gt; </strong>Désormais l&rsquo;écran de démarrage est près, il nous reste à installer des thèmes. Commençons par tous les thèmes disponibles dans les dépôts. Ils commencent tous par « plymouth-theme », on peut donc tous les installer en tapant :</p>
+<blockquote><p>sudo apt-get install &lsquo;plymouth-theme*&rsquo;</p></blockquote>
+<p>Tous les thèmes disponibles dans les dépôts officiel sont installés. Vous pouvez vous en procurez d&rsquo;autres en allant sur des sites comme <a href="http://gnome-look.org/" target="_blank">gnome-look</a>, <a href="http://art.gnome.org/" target="_blank">gnome-art</a> etc&#8230;</p>
+<p><strong>6eme étapes =&gt;</strong> Maintenant que les thèmes sont installés, il faut en choisir un, pour cela :</p>
+<blockquote><p>sudo update-alternatives &#8211;config default.plymouth</p>
+<p><em>Un tableau apparait :</em><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-809" title="plymouth_choix2" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_choix2.png" alt="" width="450" height="161" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_choix2.png 450w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_choix2-300x107.png 300w" sizes="auto, (max-width: 450px) 100vw, 450px" /></p></blockquote>
+<p>Choisissez un thème, pour voir à quoi il ressemble « Google is your friend ».</p>
+<p><strong>7eme étapes =&gt;</strong> il faut taper cette ligne  pour que le thème soit bien pris en compte :</p>
+<blockquote><p>sudo update-initramfs -u</p></blockquote>
+<p>Ça peut prendre du temps, mais c&rsquo;est normal :).</p>
+<p>Bon, j&rsquo;espère avoir été assez précis néanmoins si vous avez des questions <span style="text-decoration: line-through;">ou des insultes</span>, vous pouvez aller faire un tour <a href="https://www.tutoriels-video.fr/forum/" target="_self">sur le forum</a>.</p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce &lt;strong&gt;tutoriel vidéo&lt;/strong&gt;, vous allez apprendre à &lt;strong&gt;personnaliser l&#x27;écran de démarrage d&#x27;ubuntu&lt;/strong&gt;. Cet écran se manifeste lorsque le logo d&#x27;ubuntu apparait avec une barre de chargement. Mais comme une image vaut mille mots, c&#x27;est cet écran :
+
+&lt;img class=&quot;aligncenter size-full wp-image-790&quot; title=&quot;plymouth_lucid_01&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_lucid_01.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;419&quot; /&gt;En fonction de votre version d&#x27;ubuntu cet écran change mais pour ce tuto on travaillera sur la dernière version à l&#x27;heure actuelle qui est la &quot;10.04 Lucid Lynx&quot;. À noter que les manipulations sont&lt;strong&gt; très différentes&lt;/strong&gt; avec les versions antérieures, je vous recommande d&#x27;aller voir la &lt;a href=&quot;http://doc.ubuntu-fr.org/plymouth&quot;&gt;documentation officielle&lt;/a&gt;.
+
+Dans ce tuto, nous allons voir comment &lt;strong&gt;changer cet écran&lt;/strong&gt; en installant des thèmes supplémentaires (déjà créer par des internautes), néanmoins je préfère vous prévenir tout de suite que &lt;strong&gt;les manipulations sont relativement compliquée pour un résultat final moyen&lt;/strong&gt;. Je vous recommande aussi de faire une &lt;strong&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;sauvegarde&lt;/span&gt;&lt;/strong&gt; de tous les fichiers qu&#x27;on modifie même si dans la vidéo je ne le montre pas, faute de temps.
+
+Voila un aperçu de ce que l&#x27;on va obtenir dans la vidéo, sachant que cette écran reste afficher peu de temps :
+
+&lt;img class=&quot;aligncenter size-full wp-image-793&quot; title=&quot;theme_plymouth1&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/theme_plymouth1.jpg&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;372&quot; /&gt;
+Si vous avez toujours envie de faire ça, voici la vidéo :
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed width=&quot;800px&quot;]http://www.dailymotion.com/video/xe2ehs_tutoriel-video-personnaliser-l-ecra_tech[/embed]
+&lt;em&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xe2ehs_tutoriel-video-personnaliser-l-ecra_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Perso-Demarrage.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/div&gt;
+Je pense qu&#x27;un petit résumé ne fera pas de mal :).
+
+&lt;strong&gt;1ere étape =&amp;gt;&lt;/strong&gt; On va modifier des fichiers systèmes important, donc on peut commencer par en faire une copie avec cette ligne de commande :
+&lt;blockquote&gt;sudo cp /etc/default/grub /etc/default/grub_sauv
+&lt;em&gt;(mot de passe)&lt;/em&gt;&lt;/blockquote&gt;
+Faites de même avec tous les autres fichiers qu&#x27;on modifiera, l&#x27;idée est de copier le fichier original en lui donnant un nom différent.
+
+&lt;strong&gt;2eme étapes =&amp;gt;&lt;/strong&gt; On a besoin d&#x27;augmenter la résolution de l&#x27;écran de démarrage. Avant de faire cela, si vous avez grub qui se lance au démarrage (le menu ou l&#x27;on vous propose de démarrer sur un système d&#x27;exploitations précis dans le cas des dual boot), appuyer sur &quot;c&quot; puis tapez &quot;vbeinfo&quot; et &quot;CTRL ALT SUPPR&quot; pour quitter la console, afin d&#x27;avoir une liste de résolution compatible. Si vous ne le faites pas, ce n&#x27;est pas super grave. Pour augmenter la résolution d&#x27;écran au démarrage, on a besoin de modifier un fichier en mode administrateur, pour cela :
+&lt;blockquote&gt;sudo gedit /etc/default/grub&lt;/blockquote&gt;
+Si tout se passe bien, Gedit se lance en ouvrant un fichier, vous devez repérer la ligne :
+&lt;blockquote&gt;#GRUB_GFXMODE=640x480
+&lt;em&gt;Remplacez la par (en fonction des résolutions compatibles) :&lt;/em&gt;
+GRUB_GFXMODE=1280x1024x32,1280x1024,1024x768,800x600,640x480&lt;/blockquote&gt;
+Cette ligne indique à grub d&#x27;augmenter sa résolution avec la première valeur, si elle ne marche pas, il lui indique de prendre la deuxième valeur, et ainsi de suite.
+
+&lt;strong&gt;3eme étapes =&amp;gt;&lt;/strong&gt; Ensuite, on a besoin d&#x27;éditer un second fichier, pour cela :
+&lt;blockquote&gt;sudo cp /etc/grub.d/00_header /etc/grub.d/00_header_sauv
+sudo gedit /etc/grub.d/00_header
+
+&lt;em&gt;Repérez à la ligne 103 :&lt;/em&gt;
+gfxmode=${GRUB_GFXMODE}
+
+&lt;em&gt;Et ajouter en dessous &lt;/em&gt;:
+set gfxpayload=keep
+
+&lt;em&gt;À la fin on a :&lt;/em&gt;
+gfxmode=${GRUB_GFXMODE}
+set gfxpayload=keep&lt;/blockquote&gt;
+&lt;strong&gt;4eme étapes =&amp;gt;&lt;/strong&gt; Maintenant qu&#x27;on a bien modifié les fichiers de configuration de grub, il faut lui dire de se mettre à jour avec la commande :
+&lt;blockquote&gt;sudo update-grub&lt;/blockquote&gt;
+&lt;strong&gt;5eme étapes =&amp;gt; &lt;/strong&gt;Désormais l&#x27;écran de démarrage est près, il nous reste à installer des thèmes. Commençons par tous les thèmes disponibles dans les dépôts. Ils commencent tous par &quot;plymouth-theme&quot;, on peut donc tous les installer en tapant :
+&lt;blockquote&gt;sudo apt-get install &#x27;plymouth-theme*&#x27;&lt;/blockquote&gt;
+Tous les thèmes disponibles dans les dépôts officiel sont installés. Vous pouvez vous en procurez d&#x27;autres en allant sur des sites comme &lt;a href=&quot;http://gnome-look.org/&quot; target=&quot;_blank&quot;&gt;gnome-look&lt;/a&gt;, &lt;a href=&quot;http://art.gnome.org/&quot; target=&quot;_blank&quot;&gt;gnome-art&lt;/a&gt; etc...
+
+&lt;strong&gt;6eme étapes =&amp;gt;&lt;/strong&gt; Maintenant que les thèmes sont installés, il faut en choisir un, pour cela :
+&lt;blockquote&gt;sudo update-alternatives --config default.plymouth
+
+&lt;em&gt;Un tableau apparait :&lt;/em&gt;&lt;img class=&quot;aligncenter size-full wp-image-809&quot; title=&quot;plymouth_choix2&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/plymouth_choix2.png&quot; alt=&quot;&quot; width=&quot;450&quot; height=&quot;161&quot; /&gt;&lt;/blockquote&gt;
+Choisissez un thème, pour voir à quoi il ressemble &quot;Google is your friend&quot;.
+
+&lt;strong&gt;7eme étapes =&amp;gt;&lt;/strong&gt; il faut taper cette ligne  pour que le thème soit bien pris en compte :
+&lt;blockquote&gt;sudo update-initramfs -u&lt;/blockquote&gt;
+Ça peut prendre du temps, mais c&#x27;est normal :).
+
+Bon, j&#x27;espère avoir été assez précis néanmoins si vous avez des questions &lt;span style=&quot;text-decoration: line-through;&quot;&gt;ou des insultes&lt;/span&gt;, vous pouvez aller faire un tour &lt;a href=&quot;https://www.tutoriels-video.fr/forum/&quot; target=&quot;_self&quot;&gt;sur le forum&lt;/a&gt;.
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+</body>
+</html>

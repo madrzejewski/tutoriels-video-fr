@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Surveiller l&#x27;état de votre serveur avec monit et webmin (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Surveiller l&#x27;état de votre serveur avec monit et webmin », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/">https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/</a></li>
+<li>Publié le : 2011-09-25T15:01:52</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T12:11:32</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : debian, 384, 7, 424, 423, 396, 425, 422, 383, 376, 426, 395</li>
+<li>Identifiant WordPress : 1707, slug : surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Surveiller l&#x27;état de votre serveur avec monit et webmin</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/#Configuration_de_Monit" >Configuration de Monit</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/#Installation_de_webmin" >Installation de webmin</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/#Installation_de_LogWatch" >Installation de LogWatch</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/#Des_statistiques_avec_Munin" >Des statistiques avec Munin</a></li></ul></nav></div>
+<p>Aujourd&rsquo;hui nous allons voir comment <strong>surveiller l&rsquo;état de son serveur dédié</strong> à l&rsquo;aide d&rsquo;outils de <strong>monitoring</strong>. Voici les 4 grands logiciels que nous allons installer et configurer :</p>
+<ul>
+<li><strong>Monit</strong> : permet de surveiller l&rsquo;<strong>état des différents services</strong> comme <strong>Apache</strong>, le <strong>serveur</strong> <strong>FTP</strong>, DNS mais aussi l&rsquo;état des disques dur. Ce logiciel présente l&rsquo;avantage de faire des configurations très précises chaque service.</li>
+<li><strong>Webmin</strong> : c&rsquo;est une interface d&rsquo;<strong>administration</strong> en ligne. Ça vous permet de gérer votre serveur en vous connectant sur une <strong>page web</strong> sécurisé. Vous pouvez faire ce que vous voulez puisque vous avez même un accès à la ligne de commande.</li>
+<li><strong>Logwatch</strong> : ce logiciel vous envoie des emails avec un résumé des différents fichiers de logs comportant les actions « importantes » effectuées sur le serveur durant les dernières 24h. Ça permet de détecter assez rapidement les attaques ou les processus défaillants.</li>
+<li><strong>Munin</strong> : ce logiciel vous fournit des statistiques sous forme de graphique. Vous retrouvez la charge du CPU ainsi des statistiques liés aux différents services qui tournent sur votre serveur.</li>
+</ul>
+<p>Voici le tutoriel vidéo sur le monitoring de son serveur :</p>
+<div style="text-align: center;">
+<p><iframe loading="lazy" title="Comment surveiller l&amp;apos;état de son serveur à l&amp;apos;aide d&amp;apos;outils de monitoring - Tutoriel vidéo" width="500" height="375" src="https://www.youtube.com/embed/T2c3dwFgN1I?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em>(Vous pouvez <a title="Télécharger la vidéo sur le monitoring de son serveur" href="https://www.tutoriels-video.fr/videos/Serveur-dedie/tuto_dedie_monitoring_logwatch_munin_webmin.mp4">télécharger la vidéo</a> ou la regarder sur <a title="Regarder la vidéo sur le monitoring de son serveur sur Dailymotion" href="https://www.dailymotion.com/video/xktfaa_tutoriel-video-surveiller-l-etat-de-son-serveur-dedie-avec-des-logiciels-de-monitoring_tech">Dailymotion</a>)</em></div>
+<h3><span class="ez-toc-section" id="Configuration_de_Monit"></span>Configuration de Monit<span class="ez-toc-section-end"></span></h3>
+<p><img loading="lazy" decoding="async" class="size-full wp-image-1727 alignleft" title="tutoriel_monitoring_server_monit" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_monitoring_server_monit3.jpg" alt="" width="243" height="147" />Comme je l&rsquo;ai expliqué en introduction, il faut configurer chaque <strong>service</strong> que l&rsquo;on souhaite surveiller avec quelques lignes de codes. En réalité, ça ressemble assez à de la programmation classique, puisqu&rsquo;on donne une série de test et les actions à faire en fonction des résultats. C&rsquo;est d&rsquo;ailleurs ce qui rend <em>monit</em> si puissant.</p>
+<p>Vous devez commencer par <strong>activer Monit</strong> en éditant le fichier /etc/default/monit et en plaçant le paramètre startup à 1.</p>
+<p>Ensuite, je vous propose de reprendre mon<strong> fichier de configuration</strong> et de l&rsquo;adapter selon vos besoins.</p>
+<p>Ce fichier est découpé en plusieurs blocks, chaque block permet de <strong>surveiller un service</strong> (sauf le premier qui précise la configuration de Monit). Pour surveiller un service, on doit préciser au moins 3 éléments :</p>
+<ol>
+<li>La commande pour démarrer le service</li>
+<li>La commande pour le stopper</li>
+<li>Le chemin du fichier qui contient le PID du processus (en cas de problème, ça vient généralement de ce chemin qui est invalide)</li>
+</ol>
+<p>Ensuite on donne une série de test et les actions à effectuer si le test est positif. Une fois que l&rsquo;on à compris le fonctionnement d&rsquo;un block, c&rsquo;est plus ou moins similaire pour les autres.</p>
+<p>Pour plus d&rsquo;explications, vous trouverez un mini-tutorial dans les commentaires du fichier /etc/monit/monitrc et dans la vidéo.</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code"># /etc/monit/conf.d/config<br/># Configuration de Monit de base<br/> <br/>set daemon 120                  # verif toutes les 2 minutes<br/>    with start delay 240                # 1ere verif après 4min<br/>set logfile syslog facility log_daemon      # précise les fichiers de logs<br/>set mailserver localhost                # précise le serveur de mail pour les alertes<br/>set eventqueue<br/>                    # si le serveur de mail down, on stock les alertes<br/>    basedir /var/monit              # répertoire de stockage<br/>    slots 100                   # nomber d&#039;alertes max<br/>set mail-format {                   # le format du mail<br/>    from: monit@$HOST<br/>    subject: monit alert --  $EVENT $SERVICE<br/>}<br/>set alert  <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="463029323423032b272f2a0632343325682034">[email&#160;protected]</a>           # qui reçoit toutes les alertes<br/># set alert <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a7c3c2d2dfcec2cac28ac6c3d5c2d4d4c2e7d3d5d2c489c1d5">[email&#160;protected]</a> only on { timeout } # pour être précis<br/>set httpd port 4598 and<br/>    allow adminMonit:pass<br/> <br/># Services<br/> <br/># Apache2<br/>check process apache with pidfile /var/run/apache2.pid<br/>    group apache<br/>    start program = &quot;/etc/init.d/apache2 start&quot; with timeout 60 seconds<br/>    stop program  = &quot;/etc/init.d/apache2 stop&quot;<br/>    if cpu &gt; 70% for 2 cycles then alert<br/> <br/>    if cpu &gt; 90% for 5 cycles then restart<br/>    if children &gt; 250 then restart<br/>    if failed host 127.0.0.1 port 80<br/>    protocol http then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># MySQL<br/>check process mysqld with pidfile /var/run/mysqld/mysqld.pid<br/>    group database<br/>    start program = &quot;/etc/init.d/mysql start&quot;<br/>    stop program = &quot;/etc/init.d/mysql stop&quot;<br/>    if failed host 127.0.0.1 port 3306 then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># SSH<br/>check process sshd with pidfile /var/run/sshd.pid<br/>    group ssh<br/>    start program = &quot;/etc/init.d/ssh start&quot;<br/>    stop program = &quot;/etc/init.d/ssh stop&quot;<br/>    if failed host 127.0.0.1 port 2242 protocol ssh then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># Postfix<br/>check process postfix with pidfile /var/spool/postfix/pid/master.pid<br/>    group mail<br/>    start program = &quot;/etc/init.d/postfix start&quot;<br/>    stop program = &quot;/etc/init.d/postfix stop&quot;<br/>    if failed port 25 protocol smtp then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># FTP<br/>check process proftpd with pidfile /var/run/proftpd.pid<br/>    start program = &quot;/etc/init.d/proftpd start&quot;<br/>    stop program  = &quot;/etc/init.d/proftpd stop&quot;<br/>    if failed port 21 protocol ftp then restart<br/>    if 5 restarts within 5 cycles then timeout<br/># BIND<br/>check process bind9 with pidfile /var/run/named/named.pid<br/>    group bind<br/>    start program = &quot;/etc/init.d/bind9 start&quot;<br/>    stop  program = &quot;/etc/init.d/bind9 stop&quot;<br/>    if failed port 53 then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># POP3<br/>check process pop3 with pidfile /var/run/courier/pop3d.pid<br/>    group mail<br/>    start program = &quot;/etc/init.d/courier-pop start&quot;<br/>    stop  program = &quot;/etc/init.d/courier-pop stop&quot;<br/>    if failed port 110 then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># IMAP<br/>check process imap with pidfile /var/run/courier/imapd.pid<br/>    group mail<br/>    start program = &quot;/etc/init.d/courier-imap start&quot;<br/>    stop  program = &quot;/etc/init.d/courier-imap stop&quot;<br/>    if failed port 143 then restart<br/>    if 5 restarts within 5 cycles then timeout<br/> <br/># Disk<br/> <br/># SDA1<br/>check device sda1 with path /dev/sda1<br/>    group system<br/>    if space usage &gt; 85% then alert<br/>    if space usage &gt; 90% then exec &quot;/root/script/cleanup.sh&quot;<br/> <br/># SDA2<br/>check device sda2 with path /dev/sda2<br/>    group system<br/>    if space usage &gt; 85% then alert</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/monit/config_monit.txt" title="Afficher config_monit.txt" target="_blank" class="code-embed-name">config_monit.txt</a> </div> </div>
+<h3><span class="ez-toc-section" id="Installation_de_webmin"></span><img loading="lazy" decoding="async" class="alignright size-medium wp-image-1730" title="tutoriel_webmin_server_logo" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_webmin_server_logo-300x234.jpg" alt="" width="130" height="101" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_webmin_server_logo-300x234.jpg 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_webmin_server_logo-560x437.jpg 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_webmin_server_logo.jpg 640w" sizes="auto, (max-width: 130px) 100vw, 130px" />Installation de webmin<span class="ez-toc-section-end"></span></h3>
+<p>L&rsquo;installation de <strong>webmin</strong> est plutôt simple, mais comme ce n&rsquo;est pas une application « officiel », il faut ajouter un dépôt en éditant le fichier /etc/apt/sources.list et ajouter ces 2 lignes :</p>
+<span class="pastacode_message">/etc/apt/sources.list</span>
+<p>Ensuite enchaînez avec ces commandes pour authentifier le dépôt, mettre à jour la liste des paquets et installer webmin :</p>
+<span class="pastacode_message">Mise à jour et installation de webmin</span>
+<p>Ensuite, pour vous connecter sur Webmin, vous devez simplement taper l&rsquo;adresse IP de votre serveur (ou son nom de domaine du genre ksXXXXXX.kimsufi.com) sur le port 10000 (il faut juste ajouter :10000 dans l&rsquo;adresse). Si ça ne fonctionne pas, vérifiez bien votre Firewall pour débloquer ce port.</p>
+<h3><span class="ez-toc-section" id="Installation_de_LogWatch"></span>Installation de LogWatch<span class="ez-toc-section-end"></span></h3>
+<p>Ce logiciel est très pratique puisqu&rsquo;il vous envoie un <strong>résumé des différents fichiers de log par email</strong> tous les jours. En un coup d&rsquo;oeil on peut voir si le site subit des tentatives de piratage ou si un service bug.</p>
+<p>Pour l&rsquo;installer il suffit de faire un <strong>apt-get install logwatch</strong> et de préciser votre adresse email dans le fichier de configuration /usr/share/logwatch/default.conf/logwatch.conf sur la ligne « Mailto ».</p>
+<h3><span class="ez-toc-section" id="Des_statistiques_avec_Munin"></span>Des statistiques avec Munin<span class="ez-toc-section-end"></span></h3>
+<p>Munin est un outil pratique que l&rsquo;on retrouve sur certains hébergeurs pour voir l&rsquo;état de son serveur ou du réseau. Ça permet d&rsquo;avoir une représentation graphique de la charge du serveur, de l&rsquo;état de certain services, etc&#8230;</p>
+<p>Vous pouvez installer munin en tapant la commande <strong>apt-get install munin</strong>. Ensuite vous devez configurer munin pour avoir accès à l&rsquo;interface web. Ouvrez le fichier /etc/munin/munin.conf  pour dé-commenter et modifier ces lignes :</p>
+<span class="pastacode_message">Configuration de munin</span>
+<p>N&rsquo;oubliez pas de créer le dossier monitoring et de donner les droits à munin.</p>
+<span class="pastacode_message">Configuration de munin - Lancement</span>
+<p>Patientez entre 5 et 10 minutes pour voir apparaître les premières statistiques sur la page ksXXXXX.kimsufi.com/monitoring. Jusque la ça fonctionne mais c&rsquo;est une bonne idée de mettre un htaccess avec un mot de passe dans le dossier monitoring pour bloquer l&rsquo;accès. Pour ce faire, commencer par vérifier dans la configuration d&rsquo;apache (/etc/apache2/sites-available/default) que vous avez la directive « AllowOverride » sur All pour autoriser les htaccess. Puis vous pouvez placer un fichier htaccess de ce genre dans le dossier monitoring :</p>
+<span class="pastacode_message">Protection par mot de passe</span>
+<p>Et n&rsquo;oubliez pas de générer le fichier htpasswd qui contient les utilisateurs/mot de passe avec la commande : htpasswd -c .htpasswd admin (puis ajoutez votre mot de passe pour admin, le -c sert à créer le fichier htpasswd la preière fois).</p>
+<p>Le tutoriel est terminé, j&rsquo;espère que vous avez réussi à installer cette série de logiciel pour surveiller votre serveur dédié, dans le cas contraire vous pouvez poser vos questions via les commentaires. De même si vous connaissez d&rsquo;autres outils du genre, faites le savoir via les commentaires.</p>
+<p>Si vous avez apprécié le tutoriel, partager le sur Facebook ou Twitter et n&rsquo;oubliez pas de rejoindre la page <a title="Tutoriels-video.fr sur Facebook" href="https://www.facebook.com/tutorielvideo">facebook</a> du blog :).</p>
+<p><em>(Image à la une : <a href="http://www.publicdomainpictures.net/view-image.php?image=42717">ekg</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Aujourd&#x27;hui nous allons voir comment &lt;strong&gt;surveiller l&#x27;état de son serveur dédié&lt;/strong&gt; à l&#x27;aide d&#x27;outils de &lt;strong&gt;monitoring&lt;/strong&gt;. Voici les 4 grands logiciels que nous allons installer et configurer :
+&lt;ul&gt;
+ 	&lt;li&gt;&lt;strong&gt;Monit&lt;/strong&gt; : permet de surveiller l&#x27;&lt;strong&gt;état des différents services&lt;/strong&gt; comme &lt;strong&gt;Apache&lt;/strong&gt;, le &lt;strong&gt;serveur&lt;/strong&gt; &lt;strong&gt;FTP&lt;/strong&gt;, DNS mais aussi l&#x27;état des disques dur. Ce logiciel présente l&#x27;avantage de faire des configurations très précises chaque service.&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Webmin&lt;/strong&gt; : c&#x27;est une interface d&#x27;&lt;strong&gt;administration&lt;/strong&gt; en ligne. Ça vous permet de gérer votre serveur en vous connectant sur une &lt;strong&gt;page web&lt;/strong&gt; sécurisé. Vous pouvez faire ce que vous voulez puisque vous avez même un accès à la ligne de commande.&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Logwatch&lt;/strong&gt; : ce logiciel vous envoie des emails avec un résumé des différents fichiers de logs comportant les actions &quot;importantes&quot; effectuées sur le serveur durant les dernières 24h. Ça permet de détecter assez rapidement les attaques ou les processus défaillants.&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;Munin&lt;/strong&gt; : ce logiciel vous fournit des statistiques sous forme de graphique. Vous retrouvez la charge du CPU ainsi des statistiques liés aux différents services qui tournent sur votre serveur.&lt;/li&gt;
+&lt;/ul&gt;
+Voici le tutoriel vidéo sur le monitoring de son serveur :
+&lt;div style=&quot;text-align: center;&quot;&gt;
+
+[embed]https://www.youtube.com/watch?v=T2c3dwFgN1I[/embed]
+&lt;em&gt;(Vous pouvez &lt;a title=&quot;Télécharger la vidéo sur le monitoring de son serveur&quot; href=&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tuto_dedie_monitoring_logwatch_munin_webmin.mp4&quot;&gt;télécharger la vidéo&lt;/a&gt; ou la regarder sur &lt;a title=&quot;Regarder la vidéo sur le monitoring de son serveur sur Dailymotion&quot; href=&quot;http://www.dailymotion.com/video/xktfaa_tutoriel-video-surveiller-l-etat-de-son-serveur-dedie-avec-des-logiciels-de-monitoring_tech&quot;&gt;Dailymotion&lt;/a&gt;)&lt;/em&gt;&lt;/div&gt;
+&lt;h3&gt;Configuration de Monit&lt;/h3&gt;
+&lt;img class=&quot;size-full wp-image-1727 alignleft&quot; title=&quot;tutoriel_monitoring_server_monit&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_monitoring_server_monit3.jpg&quot; alt=&quot;&quot; width=&quot;243&quot; height=&quot;147&quot; /&gt;Comme je l&#x27;ai expliqué en introduction, il faut configurer chaque &lt;strong&gt;service&lt;/strong&gt; que l&#x27;on souhaite surveiller avec quelques lignes de codes. En réalité, ça ressemble assez à de la programmation classique, puisqu&#x27;on donne une série de test et les actions à faire en fonction des résultats. C&#x27;est d&#x27;ailleurs ce qui rend &lt;em&gt;monit&lt;/em&gt; si puissant.
+
+Vous devez commencer par &lt;strong&gt;activer Monit&lt;/strong&gt; en éditant le fichier /etc/default/monit et en plaçant le paramètre startup à 1.
+
+Ensuite, je vous propose de reprendre mon&lt;strong&gt; fichier de configuration&lt;/strong&gt; et de l&#x27;adapter selon vos besoins.
+
+Ce fichier est découpé en plusieurs blocks, chaque block permet de &lt;strong&gt;surveiller un service&lt;/strong&gt; (sauf le premier qui précise la configuration de Monit). Pour surveiller un service, on doit préciser au moins 3 éléments :
+&lt;ol&gt;
+ 	&lt;li&gt;La commande pour démarrer le service&lt;/li&gt;
+ 	&lt;li&gt;La commande pour le stopper&lt;/li&gt;
+ 	&lt;li&gt;Le chemin du fichier qui contient le PID du processus (en cas de problème, ça vient généralement de ce chemin qui est invalide)&lt;/li&gt;
+&lt;/ol&gt;
+Ensuite on donne une série de test et les actions à effectuer si le test est positif. Une fois que l&#x27;on à compris le fonctionnement d&#x27;un block, c&#x27;est plus ou moins similaire pour les autres.
+
+Pour plus d&#x27;explications, vous trouverez un mini-tutorial dans les commentaires du fichier /etc/monit/monitrc et dans la vidéo.
+
+[pastacode lang=&quot;bash&quot; message=&quot;/etc/monit/conf.d/config&quot; path_id=&quot;codes/monit/config_monit.txt&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+&lt;h3&gt;&lt;img class=&quot;alignright size-medium wp-image-1730&quot; title=&quot;tutoriel_webmin_server_logo&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/09/tutoriel_webmin_server_logo-300x234.jpg&quot; alt=&quot;&quot; width=&quot;130&quot; height=&quot;101&quot; /&gt;Installation de webmin&lt;/h3&gt;
+L&#x27;installation de &lt;strong&gt;webmin&lt;/strong&gt; est plutôt simple, mais comme ce n&#x27;est pas une application &quot;officiel&quot;, il faut ajouter un dépôt en éditant le fichier /etc/apt/sources.list et ajouter ces 2 lignes :
+
+[pastacode lang=&quot;markup&quot; message=&quot;/etc/apt/sources.list&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]deb http://download.webmin.com/download/repository sarge contrib
+deb http://webmin.mirror.somersettechsolutions.co.uk/repository sarge contrib
+[/pastacode]
+
+Ensuite enchaînez avec ces commandes pour authentifier le dépôt, mettre à jour la liste des paquets et installer webmin :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Mise à jour et installation de webmin&quot; provider=&quot;manual&quot;]
+cd /root
+wget http://www.webmin.com/jcameron-key.asc
+apt-key add jcameron-key.asc
+apt-get update
+apt-get install webmin
+[/pastacode]
+
+Ensuite, pour vous connecter sur Webmin, vous devez simplement taper l&#x27;adresse IP de votre serveur (ou son nom de domaine du genre ksXXXXXX.kimsufi.com) sur le port 10000 (il faut juste ajouter :10000 dans l&#x27;adresse). Si ça ne fonctionne pas, vérifiez bien votre Firewall pour débloquer ce port.
+&lt;h3&gt;Installation de LogWatch&lt;/h3&gt;
+Ce logiciel est très pratique puisqu&#x27;il vous envoie un &lt;strong&gt;résumé des différents fichiers de log par email&lt;/strong&gt; tous les jours. En un coup d&#x27;oeil on peut voir si le site subit des tentatives de piratage ou si un service bug.
+
+Pour l&#x27;installer il suffit de faire un &lt;strong&gt;apt-get install logwatch&lt;/strong&gt; et de préciser votre adresse email dans le fichier de configuration /usr/share/logwatch/default.conf/logwatch.conf sur la ligne &quot;Mailto&quot;.
+&lt;h3&gt;Des statistiques avec Munin&lt;/h3&gt;
+Munin est un outil pratique que l&#x27;on retrouve sur certains hébergeurs pour voir l&#x27;état de son serveur ou du réseau. Ça permet d&#x27;avoir une représentation graphique de la charge du serveur, de l&#x27;état de certain services, etc...
+
+Vous pouvez installer munin en tapant la commande &lt;strong&gt;apt-get install munin&lt;/strong&gt;. Ensuite vous devez configurer munin pour avoir accès à l&#x27;interface web. Ouvrez le fichier /etc/munin/munin.conf  pour dé-commenter et modifier ces lignes :
+
+[pastacode lang=&quot;markup&quot; message=&quot;Configuration de munin&quot; provider=&quot;manual&quot;]
+dbdir	/var/lib/munin
+htmldir /var/www/monitoring
+logdir /var/log/munin
+rundir  /var/run/munin
+[/pastacode]
+
+N&#x27;oubliez pas de créer le dossier monitoring et de donner les droits à munin.
+
+[pastacode lang=&quot;markup&quot; message=&quot;Configuration de munin - Lancement&quot; provider=&quot;manual&quot;]
+mkdir /var/www/monitoring
+chown munin:munin /var/www/monitoring
+/etc/init.d/munin-node restart
+[/pastacode]
+
+Patientez entre 5 et 10 minutes pour voir apparaître les premières statistiques sur la page ksXXXXX.kimsufi.com/monitoring. Jusque la ça fonctionne mais c&#x27;est une bonne idée de mettre un htaccess avec un mot de passe dans le dossier monitoring pour bloquer l&#x27;accès. Pour ce faire, commencer par vérifier dans la configuration d&#x27;apache (/etc/apache2/sites-available/default) que vous avez la directive &quot;AllowOverride&quot; sur All pour autoriser les htaccess. Puis vous pouvez placer un fichier htaccess de ce genre dans le dossier monitoring :
+
+[pastacode lang=&quot;apacheconf&quot; message=&quot;Protection par mot de passe&quot; provider=&quot;manual&quot;]
+AuthType Basic
+AuthName &quot;Members Only&quot;
+AuthUserFile /var/www/monitoring/.htpasswd
+ 	&lt;limit GET PUT POST&gt;
+require valid-user
+&lt;/limit&gt;
+[/pastacode]
+
+Et n&#x27;oubliez pas de générer le fichier htpasswd qui contient les utilisateurs/mot de passe avec la commande : htpasswd -c .htpasswd admin (puis ajoutez votre mot de passe pour admin, le -c sert à créer le fichier htpasswd la preière fois).
+
+Le tutoriel est terminé, j&#x27;espère que vous avez réussi à installer cette série de logiciel pour surveiller votre serveur dédié, dans le cas contraire vous pouvez poser vos questions via les commentaires. De même si vous connaissez d&#x27;autres outils du genre, faites le savoir via les commentaires.
+
+Si vous avez apprécié le tutoriel, partager le sur Facebook ou Twitter et n&#x27;oubliez pas de rejoindre la page &lt;a title=&quot;Tutoriels-video.fr sur Facebook&quot; href=&quot;http://www.facebook.com/tutorielvideo&quot;&gt;facebook&lt;/a&gt; du blog :).
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;http://www.publicdomainpictures.net/view-image.php?image=42717&quot;&gt;ekg&lt;/a&gt;)&lt;/em&gt;</pre>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

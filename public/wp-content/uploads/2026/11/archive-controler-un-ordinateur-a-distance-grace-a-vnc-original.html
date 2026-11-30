@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Controler un ordinateur à distance grace à VNC (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Controler un ordinateur à distance grace à VNC », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/controler-un-ordinateur-a-distance-grace-a-vnc/">https://www.tutoriels-video.fr/controler-un-ordinateur-a-distance-grace-a-vnc/</a></li>
+<li>Publié le : 2009-08-13T21:49:36</li>
+<li>Dernière modification avant la mise à jour : 2009-08-20T21:39:57</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos</li>
+<li>Étiquettes : client, controler, distance, 73, 7, 70, 67, 48, 72, 11, 74, 66</li>
+<li>Identifiant WordPress : 95, slug : controler-un-ordinateur-a-distance-grace-a-vnc</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Controler un ordinateur à distance grace à VNC</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Voila, sa commencé à faire longtemps que je n&rsquo;avais pas fait de tutoriel (le prochain tuto que je ferrais sera sur mysql comme promis 🙂 ) donc du coup je vais vous faire partager quelque chose que j&rsquo;ai découvert récemment ! VNC (Virtual Network Computing) est un système qui vous permet de piloter (contrôler) une machine à distance, en prenant le contrôle du clavier et de la souris. Mais ce qui est bien, c&rsquo;est que VNC est indépendant de de la plateforme : par exemple un client VNC installé sur n&rsquo;importe quel système d&rsquo;exploitation peut se connecté à un serveur VNC installé sur un autre système !</p>
+<p>Pour ce tutoriel j&rsquo;ai décidé de prendre ubuntu car il intègre a la fois le client et le serveur. En plus c&rsquo;est relativement simple, contrairement a Windows ou il faut faire des manipulations supplémentaire.</p>
+<p>Première partie : Installation du serveur VNC (sur la machine à contrôler) et configuration de la livebox.</p>
+<div style="text-align:center;"><object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" width="480" height="321" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="allowFullScreen" value="true" /><param name="allowScriptAccess" value="always" /><param name="src" value="http://www.dailymotion.com/swf/xa5lty_controler-un-ordinateur-a-distance_tech&amp;related=0" /><param name="allowfullscreen" value="true" /><embed type="application/x-shockwave-flash" width="480" height="321" src="https://www.dailymotion.com/swf/xa5lty_controler-un-ordinateur-a-distance_tech&amp;related=0" allowscriptaccess="always" allowfullscreen="true"></embed></object><br />
+<strong><a href="https://www.dailymotion.com/video/xa5lty_controler-un-ordinateur-a-distance_tech">Controler un ordinateur a distance grâce a VNC (part 1)</a></strong><br />
+<em>envoyé par <a href="https://www.dailymotion.com/zone-tuto">zone-tuto</a>. &#8211; <a href="https://www.dailymotion.com/fr/channel/tech">Vidéos des dernières découvertes technologiques.</a></em></div>
+<p>Dans cette première partie, vous configurez la machine a contrôler. Il n&rsquo;y a rien de bien compliqué. Ce qui est très important c&rsquo;est la sécurité, donc il faut un mot de passe compliqué, et le changer régulièrement. En plus de cela je vous conseil de laisser cocher la case qui vous prévient lorsque une personne essaye de se connecté. La ou c&rsquo;est un peu plus galère c&rsquo;est pour le firewall et la livebox. Personnellement je n&rsquo;est pas eu de problème avec le firewall sur ubuntu (fraichement installé sur mon ordinateur portable pour l&rsquo;occasion).Pour la livebox, j&rsquo;ai un modèle assez sympathique puisqu&rsquo;il me propose directement de débloqué tout ce qui concerne VNC. Les ports a débloqué par défaut sont :</p>
+<blockquote>
+<ul>
+<li>TCP : 5900</li>
+<li>UDP : 5900</li>
+<li>TCP : 5800</li>
+<li>UDP : 5800</li>
+</ul>
+</blockquote>
+<p>Deuxième partie : Installation et configuration du client</p>
+<div style="text-align:center;"><object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" width="480" height="321" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="allowFullScreen" value="true" /><param name="allowScriptAccess" value="always" /><param name="src" value="http://www.dailymotion.com/swf/xa5lx8_controler-un-ordinateur-a-distance_tech&amp;related=0" /><param name="allowfullscreen" value="true" /><embed type="application/x-shockwave-flash" width="480" height="321" src="https://www.dailymotion.com/swf/xa5lx8_controler-un-ordinateur-a-distance_tech&amp;related=0" allowscriptaccess="always" allowfullscreen="true"></embed></object><br />
+<strong><a href="https://www.dailymotion.com/video/xa5lx8_controler-un-ordinateur-a-distance_tech">Controler un ordinateur a distance grâce a VNC (part 2)</a></strong><br />
+<em>envoyé par <a href="https://www.dailymotion.com/zone-tuto">zone-tuto</a>. &#8211; <a href="https://www.dailymotion.com/fr/channel/tech">Vidéos des dernières découvertes technologiques.</a></em></div>
+<p>La deuxième partie n&rsquo;a vraiment rien de compliqué. Il y a 2 endroits qui peuvent posé des problèmes. Le premiers, c&rsquo;est quand on choisie le protocole a utiliser, par défaut a partir de ubuntu 8.04, le protocole VNC est grisé, il faut installer un paquet a part a l&rsquo;aide d&rsquo;une ligne de commande :</p>
+<blockquote><p>sudo apt-get install xvnc4viewer</p></blockquote>
+<p>Et le second problème, c&rsquo;est pour l&rsquo;adresse ip. Si vous travaillez en local comme moi, vous pouvez faire un « ifconfig » en console sur l&rsquo;ordinateur serveur, vous aurez accés a des informations.</p>
+<p>Si vous voulez vous connecté a partir d&rsquo;internet, sa pose plus de problèmes. Premièrement, les informations ne sont pas crypté, c&rsquo;est à dire qu&rsquo;elle sont diffusé en claire sur le réseaux et que par conséquent vous être vulnérable. Une bonne protection consiste à utiliser un tunnel ssh. (en en-capsulant les protocoles VNC dans un tunnel ssh). Et il est conseillé d&rsquo;installer « fail2ban » qui vous protège contre les attaques bruteforces. Plus d&rsquo;information par ici : <a href="http://doc.ubuntu-fr.org/vnc#connexion_hors_de_son_reseau" target="_blank">documentation</a> . Je vous rassure il n&rsquo;y a rien de bien compliqué la dedans. Pour en revenir a nos histoire d&rsquo;adresse ip, si vous voulez vous connecté à partir d&rsquo;internet il faut votre IP, elle vous sera donnée lorsque vous créé le serveur, mais généralement se sont des adresse IP dynamique, donc sa change à chaque déconnexion du modem. Pour remédié à cela vous pouvez utiliser ce genre de site : <a href="http://www.dyndns.fr/" target="_blank">http://www.dyndns.fr/</a></p>
+<p>Pour plus d&rsquo;informations :</p>
+<ul>
+<li>VNC sur windows : <a href="http://www.siteduzero.com/tutoriel-3-35733-realvnc-pour-windows.html" target="_blank">site du zéro</a> (cela peut être utile pour la configuration des différentes box)</li>
+<li>La documentation sur : <a href="http://doc.ubuntu-fr.org/vnc" target="_blank">ubuntu-fr.org</a></li>
+<li>Et bien sur : <a href="https://fr.wikipedia.org/wiki/Virtual_Network_Computing" target="_blank">wikipedia</a></li>
+</ul>
+<p>Voila, je pense avoir fait le tour du sujet (pour une utilisation sur ubuntu). Je pense faire un tutoriel pour windows aussi ! Comme d&rsquo;habitude si vous avez des questions, ou des remarques laissé des commentaires je me ferrai un joie d&rsquo;y répondre !</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Voila, sa commencé à faire longtemps que je n&#x27;avais pas fait de tutoriel (le prochain tuto que je ferrais sera sur mysql comme promis :) ) donc du coup je vais vous faire partager quelque chose que j&#x27;ai découvert récemment ! VNC (Virtual Network Computing) est un système qui vous permet de piloter (contrôler) une machine à distance, en prenant le contrôle du clavier et de la souris. Mais ce qui est bien, c&#x27;est que VNC est indépendant de de la plateforme : par exemple un client VNC installé sur n&#x27;importe quel système d&#x27;exploitation peut se connecté à un serveur VNC installé sur un autre système !
+
+Pour ce tutoriel j&#x27;ai décidé de prendre ubuntu car il intègre a la fois le client et le serveur. En plus c&#x27;est relativement simple, contrairement a Windows ou il faut faire des manipulations supplémentaire.
+
+Première partie : Installation du serveur VNC (sur la machine à contrôler) et configuration de la livebox.
+&lt;div style=&quot;text-align:center;&quot;&gt;&lt;object classid=&quot;clsid:d27cdb6e-ae6d-11cf-96b8-444553540000&quot; width=&quot;480&quot; height=&quot;321&quot; codebase=&quot;http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0&quot;&gt;&lt;param name=&quot;allowFullScreen&quot; value=&quot;true&quot; /&gt;&lt;param name=&quot;allowScriptAccess&quot; value=&quot;always&quot; /&gt;&lt;param name=&quot;src&quot; value=&quot;http://www.dailymotion.com/swf/xa5lty_controler-un-ordinateur-a-distance_tech&amp;amp;related=0&quot; /&gt;&lt;param name=&quot;allowfullscreen&quot; value=&quot;true&quot; /&gt;&lt;embed type=&quot;application/x-shockwave-flash&quot; width=&quot;480&quot; height=&quot;321&quot; src=&quot;http://www.dailymotion.com/swf/xa5lty_controler-un-ordinateur-a-distance_tech&amp;amp;related=0&quot; allowscriptaccess=&quot;always&quot; allowfullscreen=&quot;true&quot;&gt;&lt;/embed&gt;&lt;/object&gt;
+&lt;strong&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xa5lty_controler-un-ordinateur-a-distance_tech&quot;&gt;Controler un ordinateur a distance grâce a VNC (part 1)&lt;/a&gt;&lt;/strong&gt;
+&lt;em&gt;envoyé par &lt;a href=&quot;http://www.dailymotion.com/zone-tuto&quot;&gt;zone-tuto&lt;/a&gt;. - &lt;a href=&quot;http://www.dailymotion.com/fr/channel/tech&quot;&gt;Vidéos des dernières découvertes technologiques.&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+Dans cette première partie, vous configurez la machine a contrôler. Il n&#x27;y a rien de bien compliqué. Ce qui est très important c&#x27;est la sécurité, donc il faut un mot de passe compliqué, et le changer régulièrement. En plus de cela je vous conseil de laisser cocher la case qui vous prévient lorsque une personne essaye de se connecté. La ou c&#x27;est un peu plus galère c&#x27;est pour le firewall et la livebox. Personnellement je n&#x27;est pas eu de problème avec le firewall sur ubuntu (fraichement installé sur mon ordinateur portable pour l&#x27;occasion).Pour la livebox, j&#x27;ai un modèle assez sympathique puisqu&#x27;il me propose directement de débloqué tout ce qui concerne VNC. Les ports a débloqué par défaut sont :
+&lt;blockquote&gt;
+&lt;ul&gt;
+	&lt;li&gt;TCP : 5900&lt;/li&gt;
+	&lt;li&gt;UDP : 5900&lt;/li&gt;
+	&lt;li&gt;TCP : 5800&lt;/li&gt;
+	&lt;li&gt;UDP : 5800&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+Deuxième partie : Installation et configuration du client
+&lt;div style=&quot;text-align:center;&quot;&gt;&lt;object classid=&quot;clsid:d27cdb6e-ae6d-11cf-96b8-444553540000&quot; width=&quot;480&quot; height=&quot;321&quot; codebase=&quot;http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0&quot;&gt;&lt;param name=&quot;allowFullScreen&quot; value=&quot;true&quot; /&gt;&lt;param name=&quot;allowScriptAccess&quot; value=&quot;always&quot; /&gt;&lt;param name=&quot;src&quot; value=&quot;http://www.dailymotion.com/swf/xa5lx8_controler-un-ordinateur-a-distance_tech&amp;amp;related=0&quot; /&gt;&lt;param name=&quot;allowfullscreen&quot; value=&quot;true&quot; /&gt;&lt;embed type=&quot;application/x-shockwave-flash&quot; width=&quot;480&quot; height=&quot;321&quot; src=&quot;http://www.dailymotion.com/swf/xa5lx8_controler-un-ordinateur-a-distance_tech&amp;amp;related=0&quot; allowscriptaccess=&quot;always&quot; allowfullscreen=&quot;true&quot;&gt;&lt;/embed&gt;&lt;/object&gt;
+&lt;strong&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xa5lx8_controler-un-ordinateur-a-distance_tech&quot;&gt;Controler un ordinateur a distance grâce a VNC (part 2)&lt;/a&gt;&lt;/strong&gt;
+&lt;em&gt;envoyé par &lt;a href=&quot;http://www.dailymotion.com/zone-tuto&quot;&gt;zone-tuto&lt;/a&gt;. - &lt;a href=&quot;http://www.dailymotion.com/fr/channel/tech&quot;&gt;Vidéos des dernières découvertes technologiques.&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+La deuxième partie n&#x27;a vraiment rien de compliqué. Il y a 2 endroits qui peuvent posé des problèmes. Le premiers, c&#x27;est quand on choisie le protocole a utiliser, par défaut a partir de ubuntu 8.04, le protocole VNC est grisé, il faut installer un paquet a part a l&#x27;aide d&#x27;une ligne de commande :
+&lt;blockquote&gt;sudo apt-get install xvnc4viewer&lt;/blockquote&gt;
+Et le second problème, c&#x27;est pour l&#x27;adresse ip. Si vous travaillez en local comme moi, vous pouvez faire un &quot;ifconfig&quot; en console sur l&#x27;ordinateur serveur, vous aurez accés a des informations.
+
+Si vous voulez vous connecté a partir d&#x27;internet, sa pose plus de problèmes. Premièrement, les informations ne sont pas crypté, c&#x27;est à dire qu&#x27;elle sont diffusé en claire sur le réseaux et que par conséquent vous être vulnérable. Une bonne protection consiste à utiliser un tunnel ssh. (en en-capsulant les protocoles VNC dans un tunnel ssh). Et il est conseillé d&#x27;installer &quot;fail2ban&quot; qui vous protège contre les attaques bruteforces. Plus d&#x27;information par ici : &lt;a href=&quot;http://doc.ubuntu-fr.org/vnc#connexion_hors_de_son_reseau&quot; target=&quot;_blank&quot;&gt;documentation&lt;/a&gt; . Je vous rassure il n&#x27;y a rien de bien compliqué la dedans. Pour en revenir a nos histoire d&#x27;adresse ip, si vous voulez vous connecté à partir d&#x27;internet il faut votre IP, elle vous sera donnée lorsque vous créé le serveur, mais généralement se sont des adresse IP dynamique, donc sa change à chaque déconnexion du modem. Pour remédié à cela vous pouvez utiliser ce genre de site : &lt;a href=&quot;http://www.dyndns.fr/&quot; target=&quot;_blank&quot;&gt;http://www.dyndns.fr/&lt;/a&gt;
+
+Pour plus d&#x27;informations :
+&lt;ul&gt;
+	&lt;li&gt;VNC sur windows : &lt;a href=&quot;http://www.siteduzero.com/tutoriel-3-35733-realvnc-pour-windows.html&quot; target=&quot;_blank&quot;&gt;site du zéro&lt;/a&gt; (cela peut être utile pour la configuration des différentes box)&lt;/li&gt;
+	&lt;li&gt;La documentation sur : &lt;a href=&quot;http://doc.ubuntu-fr.org/vnc&quot; target=&quot;_blank&quot;&gt;ubuntu-fr.org&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;Et bien sur : &lt;a href=&quot;http://fr.wikipedia.org/wiki/Virtual_Network_Computing&quot; target=&quot;_blank&quot;&gt;wikipedia&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+Voila, je pense avoir fait le tour du sujet (pour une utilisation sur ubuntu). Je pense faire un tutoriel pour windows aussi ! Comme d&#x27;habitude si vous avez des questions, ou des remarques laissé des commentaires je me ferrai un joie d&#x27;y répondre !</pre>
+</body>
+</html>

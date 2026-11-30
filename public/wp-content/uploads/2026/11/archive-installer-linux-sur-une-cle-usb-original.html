@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Installer linux sur une clé USB (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Installer linux sur une clé USB », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/installer-linux-sur-une-cle-usb/">https://www.tutoriels-video.fr/installer-linux-sur-une-cle-usb/</a></li>
+<li>Publié le : 2009-08-30T09:33:58</li>
+<li>Dernière modification avant la mise à jour : 2009-08-31T08:50:49</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos</li>
+<li>Étiquettes : boot, clé usb bootable, disque externe, 92, 7</li>
+<li>Identifiant WordPress : 135, slug : installer-linux-sur-une-cle-usb</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Installer linux sur une clé USB</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Voila un nouveau tutoriel sur linux (ubuntu) ! Dans ce tutoriel vous allez apprendre à installer linux sur une clé USB (ou sur un disque dur externe) et vous allez pouvoir le faire démarrer sur la plupart des ordinateurs qui possèdent une carte mère récente avec l&rsquo;option « usb boot » de disponible. Généralement cela fonctionne bien sur les ordinateurs portables ! Il y a de nombreux avantages à avoir linux sur une clé USB, le premier étant d&rsquo;économiser un CD, ensuite l&rsquo;avantage par rapport à un CD c&rsquo;est qu&rsquo;on peut encore écrire des données sur une clé tandis que sur un CD c&rsquo;est plus compliqué. Cela permet, par exemple, d&rsquo;installer des paquets supplémentaires et de les garder sur le prochain « boot ». (attention sur la vidéo, la HD passe mal 🙁 )</p>
+<div style="text-align:center;"><object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" width="480" height="291" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="allowFullScreen" value="true" /><param name="allowScriptAccess" value="always" /><param name="src" value="http://www.dailymotion.com/swf/xa8skb_installer-linux-ubuntu-sur-une-clef_tech&amp;related=0" /><param name="allowfullscreen" value="true" /><embed type="application/x-shockwave-flash" width="480" height="291" src="https://www.dailymotion.com/swf/xa8skb_installer-linux-ubuntu-sur-une-clef_tech&amp;related=0" allowscriptaccess="always" allowfullscreen="true"></embed></object><br />
+<strong><a href="https://www.dailymotion.com/video/xa8skb_installer-linux-ubuntu-sur-une-clef_tech">Installer linux (ubuntu) sur une clef USB !</a></strong><br />
+<em>envoyé par <a href="https://www.dailymotion.com/zone-tuto">zone-tuto</a>. &#8211; <a href="https://www.dailymotion.com/fr/channel/tech">Les derniers test hi-tech en vidéo.</a></em></div>
+<p>Comme vous avez pu le constater, il n&rsquo;y a rien de compliqué, un logiciel fait tout le boulot :P. Pour installer le logiciel :</p>
+<blockquote><p>sudo apt-get install unetbootin<br />
+Mot de passe : *******</p></blockquote>
+<p>Ensuite, tout est expliqué dans la vidéo. Le seul problème qu&rsquo;il peut y avoir, c&rsquo;est que votre carte mère ne supporte pas « l&rsquo;usb boot » ou alors que votre clé USB ne peut pas être rendu bootable (sur certaine clé, cela ne fonctionne pas, mais malheuresement je n&rsquo;est pas de « liste clef usb compatible » à vous fournir).</p>
+<p>Une petite remarque, il y a un logiciel qui est installé par défaut sur ubuntu qui permet de faire des clés USB bootable : c&rsquo;est « le créateur de disque de démarrage USB ». Il est accessible en allant dans système/administration. Je ne vous l&rsquo;ai pas montré, car chez moi cela n&rsquo;a pas fonctionné, si vous êtes plus chanceux n&rsquo;hésiter pas à le faire savoir :).</p>
+<p>Deuxième remarque, dans le tutoriel j&rsquo;ai installé ubuntu sur une clé USB, mais toutes sortes de distributions peuvent être installé, comme backtrack par exemple (qui est utile pour faire des audits de sécurité). A ce propos unetbootin peut directement télécharger les images iso tout seul, mais étant donné que j&rsquo;ai toujours des iso qui traine sur mon disque dur, je n&rsquo;est pas eu l&rsquo;occasion de vous le montrer. Il y aura une suite à ce tutoriel, en effet j&rsquo;ai découvert une vidéo de <a title="hak5" href="http://www.hak5.org/" target="_blank">hak5</a> (une superbe émission !) qui explique comment installer plusieurs OS sur une même clé avec GRUB !</p>
+<p>Quelques liens supplémentaires :</p>
+<ul>
+<li>La documentation de ubuntu-fr.org sur unetbootin : <a title="unetbootin" href="http://doc.ubuntu-fr.org/unetbootin" target="_blank">cliquez ici</a></li>
+<li>Installation depuis une clé usb : <a title="clé usb" href="http://doc.ubuntu-fr.org/installation/depuis_une_cle_usb" target="_blank">cliquez ici</a></li>
+<li>Un peu de doc sur gparted : <a title="gparted" href="http://doc.ubuntu-fr.org/gparted" target="_blank">cliquez ici</a></li>
+</ul>
+<p>Voila le tutoriel est fini, j&rsquo;espère qu&rsquo;il vous aura aidé néanmoins si vous avez des questions ou des problèmes, laissé un commentaire sur le blog :).</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Voila un nouveau tutoriel sur linux (ubuntu) ! Dans ce tutoriel vous allez apprendre à installer linux sur une clé USB (ou sur un disque dur externe) et vous allez pouvoir le faire démarrer sur la plupart des ordinateurs qui possèdent une carte mère récente avec l&#x27;option &quot;usb boot&quot; de disponible. Généralement cela fonctionne bien sur les ordinateurs portables ! Il y a de nombreux avantages à avoir linux sur une clé USB, le premier étant d&#x27;économiser un CD, ensuite l&#x27;avantage par rapport à un CD c&#x27;est qu&#x27;on peut encore écrire des données sur une clé tandis que sur un CD c&#x27;est plus compliqué. Cela permet, par exemple, d&#x27;installer des paquets supplémentaires et de les garder sur le prochain &quot;boot&quot;. (attention sur la vidéo, la HD passe mal :( )
+&lt;div style=&quot;text-align:center;&quot;&gt;&lt;object classid=&quot;clsid:d27cdb6e-ae6d-11cf-96b8-444553540000&quot; width=&quot;480&quot; height=&quot;291&quot; codebase=&quot;http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0&quot;&gt;&lt;param name=&quot;allowFullScreen&quot; value=&quot;true&quot; /&gt;&lt;param name=&quot;allowScriptAccess&quot; value=&quot;always&quot; /&gt;&lt;param name=&quot;src&quot; value=&quot;http://www.dailymotion.com/swf/xa8skb_installer-linux-ubuntu-sur-une-clef_tech&amp;amp;related=0&quot; /&gt;&lt;param name=&quot;allowfullscreen&quot; value=&quot;true&quot; /&gt;&lt;embed type=&quot;application/x-shockwave-flash&quot; width=&quot;480&quot; height=&quot;291&quot; src=&quot;http://www.dailymotion.com/swf/xa8skb_installer-linux-ubuntu-sur-une-clef_tech&amp;amp;related=0&quot; allowscriptaccess=&quot;always&quot; allowfullscreen=&quot;true&quot;&gt;&lt;/embed&gt;&lt;/object&gt;
+&lt;strong&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xa8skb_installer-linux-ubuntu-sur-une-clef_tech&quot;&gt;Installer linux (ubuntu) sur une clef USB !&lt;/a&gt;&lt;/strong&gt;
+&lt;em&gt;envoyé par &lt;a href=&quot;http://www.dailymotion.com/zone-tuto&quot;&gt;zone-tuto&lt;/a&gt;. - &lt;a href=&quot;http://www.dailymotion.com/fr/channel/tech&quot;&gt;Les derniers test hi-tech en vidéo.&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+Comme vous avez pu le constater, il n&#x27;y a rien de compliqué, un logiciel fait tout le boulot :P. Pour installer le logiciel :
+&lt;blockquote&gt;sudo apt-get install unetbootin
+Mot de passe : *******&lt;/blockquote&gt;
+Ensuite, tout est expliqué dans la vidéo. Le seul problème qu&#x27;il peut y avoir, c&#x27;est que votre carte mère ne supporte pas &quot;l&#x27;usb boot&quot; ou alors que votre clé USB ne peut pas être rendu bootable (sur certaine clé, cela ne fonctionne pas, mais malheuresement je n&#x27;est pas de &quot;liste clef usb compatible&quot; à vous fournir).
+
+Une petite remarque, il y a un logiciel qui est installé par défaut sur ubuntu qui permet de faire des clés USB bootable : c&#x27;est &quot;le créateur de disque de démarrage USB&quot;. Il est accessible en allant dans système/administration. Je ne vous l&#x27;ai pas montré, car chez moi cela n&#x27;a pas fonctionné, si vous êtes plus chanceux n&#x27;hésiter pas à le faire savoir :).
+
+Deuxième remarque, dans le tutoriel j&#x27;ai installé ubuntu sur une clé USB, mais toutes sortes de distributions peuvent être installé, comme backtrack par exemple (qui est utile pour faire des audits de sécurité). A ce propos unetbootin peut directement télécharger les images iso tout seul, mais étant donné que j&#x27;ai toujours des iso qui traine sur mon disque dur, je n&#x27;est pas eu l&#x27;occasion de vous le montrer. Il y aura une suite à ce tutoriel, en effet j&#x27;ai découvert une vidéo de &lt;a title=&quot;hak5&quot; href=&quot;http://www.hak5.org/&quot; target=&quot;_blank&quot;&gt;hak5&lt;/a&gt; (une superbe émission !) qui explique comment installer plusieurs OS sur une même clé avec GRUB !
+
+Quelques liens supplémentaires :
+&lt;ul&gt;
+	&lt;li&gt;La documentation de ubuntu-fr.org sur unetbootin : &lt;a title=&quot;unetbootin&quot; href=&quot;http://doc.ubuntu-fr.org/unetbootin&quot; target=&quot;_blank&quot;&gt;cliquez ici&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;Installation depuis une clé usb : &lt;a title=&quot;clé usb&quot; href=&quot;http://doc.ubuntu-fr.org/installation/depuis_une_cle_usb&quot; target=&quot;_blank&quot;&gt;cliquez ici&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;Un peu de doc sur gparted : &lt;a title=&quot;gparted&quot; href=&quot;http://doc.ubuntu-fr.org/gparted&quot; target=&quot;_blank&quot;&gt;cliquez ici&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+Voila le tutoriel est fini, j&#x27;espère qu&#x27;il vous aura aidé néanmoins si vous avez des questions ou des problèmes, laissé un commentaire sur le blog :).</pre>
+</body>
+</html>

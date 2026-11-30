@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Installation de apache, php, mysql et phpmyadmin sur un serveur dédié (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Installation de apache, php, mysql et phpmyadmin sur un serveur dédié », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/">https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/</a></li>
+<li>Publié le : 2011-08-13T10:28:30</li>
+<li>Dernière modification avant la mise à jour : 2016-07-09T08:30:57</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : apache, base de données, bdd, 384, 75, 383, 25, 403, 67, 376</li>
+<li>Identifiant WordPress : 1490, slug : installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Installation de apache, php, mysql et phpmyadmin sur un serveur dédié</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/#Installation_dapache" >Installation d&rsquo;apache</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/#Installation_de_PHP" >Installation de PHP</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/#Configuration_de_MySQL" >Configuration de MySQL</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/#Installation_de_phpmyadmin" >Installation de phpmyadmin</a></li></ul></nav></div>
+<p>Dans ce tutoriel vidéo consacré aux serveurs dédiés (<a href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/">sommaire des tutos</a>), nous allons voir ce qu&rsquo;il est nécessaire d&rsquo;installer pour avoir son site en ligne. Nous allons donc installer et configurer :</p>
+<ul>
+<li>Un serveur web <strong>apache2</strong></li>
+<li><strong>PHP</strong> pour avoir des pages dynamiques</li>
+<li>Une base de données <strong>Mysql</strong></li>
+<li>L&rsquo;application Web <strong>phpmyadmin</strong> pour gérer nos bases de données simplement</li>
+</ul>
+<p>Dans la vidéo, vous apprendrez également comment fonctionne apache2, comment activer et désactiver des mods/sites. Voici la vidéo, pensez à activer le mode plein écran avec la HD :</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : installation d&amp;apos;apache, mysql, php et phpmyadmin sur un serveur dédié" width="500" height="375" src="https://www.youtube.com/embed/J7tzhiMvRWM?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<br /><em><a href=""https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_apache_php_mysql.mp4">Télécharger la vidéo</a> &#8211; <a href="https://www.youtube.com/watch?v=J7tzhiMvRWM">Voir sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xkclck_tutoriel-video-installation-d-apache-mysql-php-et-phpmyadmin-sur-un-serveur-dedie_tech">Voir sur Dailmyotion</a></em></div>
+<h3><span class="ez-toc-section" id="Installation_dapache"></span>Installation d&rsquo;apache<span class="ez-toc-section-end"></span></h3>
+<p><strong>Apache</strong> est l&rsquo;un des éléments les plus importants, c&rsquo;est le serveur web qui va<strong> délivrer les pages aux visiteurs</strong>. Vous pouvez l&rsquo;installation via la ligne de commande « <strong>apt-get install apache2 apache2-common</strong>« . La configuration par défaut d&rsquo;apache est pas si mal, mais on peut améliorer quelques éléments. Je vous conseille d&rsquo;ajouter/modifier ces éléments :<br />
+Dans /etc/apache2/apache2.conf</p>
+<span class="pastacode_message">Modification à faire dans /etc/apache2/apache2.conf</span>
+<p>Dans la vidéo, j&rsquo;ai également parlé de quelques commandes. En voici un résumé, néanmoins sachez que j&rsquo;en reparle dans la 3ème vidéo sur les serveurs dédiés :</p>
+<ul>
+<li><strong>a2enmod</strong> : permet d&rsquo;activer un mod pour apache (apache2 enable mod)</li>
+<li><strong>a2dismod</strong> : permet de désactiver un mod (apache2 disable mod)</li>
+<li><strong>a2ensite</strong> : active un site</li>
+<li><strong>a2dissite</strong> : désactive un site</li>
+<li><strong>apache2ctl -t -D DUMP_MODULES</strong> : permet de voir la liste des modules activés</li>
+</ul>
+<p>Une parenthèse au passage, que j&rsquo;explique dans le 3ème tutoriel, tous les mods disponibles sont contenus dans le dossier <strong>/etc/apache2/mods-available</strong> et tous les mods activé sont dans <strong>/etc/apache2/mods-enabled</strong>. C&rsquo;est la même chose avec les sites dans<strong> /etc/apache2/sites-available</strong> (et <strong>enabled</strong>). À chaque fois que vous voulez ajouter un site, vous devez créer un fichier de configuration (appelé un virtual host) dans <strong>/etc/apache2/sites-available</strong> et activer ce site avec la commande <strong>a2ensite</strong>.</p>
+<p>Par défaut, les sites sont dans le répertoire <strong>/var/www</strong> (en y faisant un tour, vous retrouvez le fameux « It Works »). Plus tard, on changera ça pour faire une configuration particulière : un site = un utilisateur sur le système et donc les fichiers du site seront contenu dans /home/username/www. Pour cela on aura besoin du mode <strong>userdir</strong>. (mais c&rsquo;est l&rsquo;objet de la prochaine vidéo)</p>
+<h3><span class="ez-toc-section" id="Installation_de_PHP"></span>Installation de PHP<span class="ez-toc-section-end"></span></h3>
+<p>Avoir un serveur Web c&rsquo;est bien, mais s&rsquo;il est seulement capable de gérer des pages HTML toute simple, on ne va pas aller bien loin ! On a donc besoin d&rsquo;installer <strong>PHP</strong> pour avoir des <strong>pages dynamiques</strong>. Voici la commande (très longue) à taper pour installer PHP et tous ces modules  :</p>
+<span class="pastacode_message">Installation de PHP</span>
+<p>Une fois PHP installé, c&rsquo;est une bonne idée d&rsquo;aller faire un tour dans les fichiers de configuration. Voici ce que je vous propose de modifier/ajouter :<br />
+/etc/php5/apache2/php.ini</p>
+
+<p>Voilà pour le fichier php.ini, qui est très long, je vous recommande de lire la documentation et notamment <a href="http://fr.php.net/manual/en/ini.list.php">cette page</a> qui contient toutes les directives de ce fichier php.ini. N&rsquo;oubliez pas de redémarrer le serveur apache avec un <strong>/etc/init.d/apache reload</strong>.</p>
+<h3><span class="ez-toc-section" id="Configuration_de_MySQL"></span>Configuration de MySQL<span class="ez-toc-section-end"></span></h3>
+<p>Un site dynamique sans base de données n&rsquo;est pas très utile. Pour installer <strong>MySQL</strong>, il suffit de faire un « <strong>apt-get install mysql-server mysql-client mysql-common</strong>« . Lors de l&rsquo;installation on vous demandera des informations, comme le mot de passe Root de MySQL. Au niveau de la configuration, voici les options que le recommande :</p>
+<p>/etc/mysql/my.cnf</p>
+<div class="code-embed-wrapper"> <pre class="language-apacheconf code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-apacheconf code-embed-code"># Mettre la langue en Français<br/>language = /usr/share/mysql/french<br/># Taille du cache des index<br/>key_buffer = 32M<br/># Limite du cache par requête<br/>query_cache_limit = 2M<br/># Limite du cache pour toutes les requêtes<br/>query_cache_size = 32M<br/># Loguer les requêtes lentes<br/>log_slow_queries = /var/log/mysql/mysql-slow.log<br/># Indique le temps à partir du moment ou une requête est considéré comme lente<br/>long_query_time = 2<br/># Activer l&#039;utf-8 par default sur le serveur (dans [mysqld])<br/>default-character-set = utf8<br/>default-collation = utf8_general_ci<br/># dans [client]<br/>default-character-set = utf8</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/apache-mysql/my.cnf" title="Afficher my.cnf" target="_blank" class="code-embed-name">my.cnf</a> </div> </div>
+<p>Après avoir fait des modifications, n&rsquo;oubliez pas de relancer le serveur avec « <strong>/etc/init.d/mysql reload</strong>« . Ensuite je vous recommande très fortement de lancer « <strong>mysql_secure_installation</strong> » pour sécurité votre installation. Répondez « no » à la première question (sauf si vous désirez changer le mot de passe root de mysql) et Yes à toutes les autres (et refaites un reload).</p>
+<h3><span class="ez-toc-section" id="Installation_de_phpmyadmin"></span>Installation de phpmyadmin<span class="ez-toc-section-end"></span></h3>
+<p>Pour gérer vos bases de données, je vous recommande d&rsquo;utiliser <strong>phpmyadmin</strong> qui est bien plus pratique que mysql en ligne de commande. Pour cela rien de plus simple, faites un « <strong>apt-get install phpmyadmin</strong> » et donner le mot de passe root de MySQL et choigissez un mot de passe Root pour phpmyadmin durant l&rsquo;installlation.</p>
+<p>N&rsquo;oubliez pas de cocher la case « <strong>apache2</strong> » durant l&rsquo;installation <strong>avec la touche espace</strong> du clavier (si vous faites « entrer » ça ne cochera pas apache et passera à l&rsquo;étape suivante). Si vous avez fait « entrer » (comme moi au début, forcément), vous pouvez rattraper la boulette avec un <strong>dpkg-reconfigure phpmyadmin.</strong></p>
+<p>Lorsque l&rsquo;installation est terminée, redémarrez apache et allez sur : http://ksXXXXXX.kimsufi.com/phpmyadmin pour vous loguer et créer vos BDD.<strong></strong></p>
+<p>Le tutoriel est terminé, n&rsquo;hésitez pas à approfondir vos connaissances en faisant quelques recherches, bidouiller les fichiers de configurations, poser des questions, c&rsquo;est comme ça qu&rsquo;on apprend ! Au passage, je vous propose de rejoindre la page facebook du blog en <a href="https://www.facebook.com/tutorielvideo">cliquant ici</a> (merci !).</p>
+<p>(Image à la une : <a href="https://www.online.net/fr/a-propos">DC-31 du kit de photo online</a>)</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce tutoriel vidéo consacré aux serveurs dédiés (&lt;a href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/&quot;&gt;sommaire des tutos&lt;/a&gt;), nous allons voir ce qu&#x27;il est nécessaire d&#x27;installer pour avoir son site en ligne. Nous allons donc installer et configurer :
+&lt;ul&gt;
+	&lt;li&gt;Un serveur web &lt;strong&gt;apache2&lt;/strong&gt;&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;PHP&lt;/strong&gt; pour avoir des pages dynamiques&lt;/li&gt;
+	&lt;li&gt;Une base de données &lt;strong&gt;Mysql&lt;/strong&gt;&lt;/li&gt;
+	&lt;li&gt;L&#x27;application Web &lt;strong&gt;phpmyadmin&lt;/strong&gt; pour gérer nos bases de données simplement&lt;/li&gt;
+&lt;/ul&gt;
+Dans la vidéo, vous apprendrez également comment fonctionne apache2, comment activer et désactiver des mods/sites. Voici la vidéo, pensez à activer le mode plein écran avec la HD :
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=J7tzhiMvRWM[/embed]
+&lt;br/&gt;&lt;em&gt;&lt;a href=&quot;&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_apache_php_mysql.mp4&quot;&gt;Télécharger la vidéo&lt;/a&gt; - &lt;a href=&quot;https://www.youtube.com/watch?v=J7tzhiMvRWM&quot;&gt;Voir sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xkclck_tutoriel-video-installation-d-apache-mysql-php-et-phpmyadmin-sur-un-serveur-dedie_tech&quot;&gt;Voir sur Dailmyotion&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+&lt;h3&gt;Installation d&#x27;apache&lt;/h3&gt;
+
+&lt;strong&gt;Apache&lt;/strong&gt; est l&#x27;un des éléments les plus importants, c&#x27;est le serveur web qui va&lt;strong&gt; délivrer les pages aux visiteurs&lt;/strong&gt;. Vous pouvez l&#x27;installation via la ligne de commande &quot;&lt;strong&gt;apt-get install apache2 apache2-common&lt;/strong&gt;&quot;. La configuration par défaut d&#x27;apache est pas si mal, mais on peut améliorer quelques éléments. Je vous conseille d&#x27;ajouter/modifier ces éléments :
+Dans /etc/apache2/apache2.conf
+
+[pastacode lang=&quot;bash&quot; message=&quot;Modification à faire dans /etc/apache2/apache2.conf&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+# Enlever les bandeaux donnant des informations sur le serveur en cas de 404
+ServerSignature Off
+ServerTokens Prod
+# Pour donner un nom à votre serveur
+ServerName ksXXXXXX.kimsufi.com
+[/pastacode]
+
+Dans la vidéo, j&#x27;ai également parlé de quelques commandes. En voici un résumé, néanmoins sachez que j&#x27;en reparle dans la 3ème vidéo sur les serveurs dédiés :
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;a2enmod&lt;/strong&gt; : permet d&#x27;activer un mod pour apache (apache2 enable mod)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;a2dismod&lt;/strong&gt; : permet de désactiver un mod (apache2 disable mod)&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;a2ensite&lt;/strong&gt; : active un site&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;a2dissite&lt;/strong&gt; : désactive un site&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;apache2ctl -t -D DUMP_MODULES&lt;/strong&gt; : permet de voir la liste des modules activés&lt;/li&gt;
+&lt;/ul&gt;
+
+Une parenthèse au passage, que j&#x27;explique dans le 3ème tutoriel, tous les mods disponibles sont contenus dans le dossier &lt;strong&gt;/etc/apache2/mods-available&lt;/strong&gt; et tous les mods activé sont dans &lt;strong&gt;/etc/apache2/mods-enabled&lt;/strong&gt;. C&#x27;est la même chose avec les sites dans&lt;strong&gt; /etc/apache2/sites-available&lt;/strong&gt; (et &lt;strong&gt;enabled&lt;/strong&gt;). À chaque fois que vous voulez ajouter un site, vous devez créer un fichier de configuration (appelé un virtual host) dans &lt;strong&gt;/etc/apache2/sites-available&lt;/strong&gt; et activer ce site avec la commande &lt;strong&gt;a2ensite&lt;/strong&gt;.
+
+Par défaut, les sites sont dans le répertoire &lt;strong&gt;/var/www&lt;/strong&gt; (en y faisant un tour, vous retrouvez le fameux &quot;It Works&quot;). Plus tard, on changera ça pour faire une configuration particulière : un site = un utilisateur sur le système et donc les fichiers du site seront contenu dans /home/username/www. Pour cela on aura besoin du mode &lt;strong&gt;userdir&lt;/strong&gt;. (mais c&#x27;est l&#x27;objet de la prochaine vidéo)
+
+&lt;h3&gt;Installation de PHP&lt;/h3&gt;
+
+Avoir un serveur Web c&#x27;est bien, mais s&#x27;il est seulement capable de gérer des pages HTML toute simple, on ne va pas aller bien loin ! On a donc besoin d&#x27;installer &lt;strong&gt;PHP&lt;/strong&gt; pour avoir des &lt;strong&gt;pages dynamiques&lt;/strong&gt;. Voici la commande (très longue) à taper pour installer PHP et tous ces modules  :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Installation de PHP&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+apt-get install libapache2-mod-php5 php5 php5-common php5-curl php5-dev php5-gd php5-idn php-pear php5-imagick php5-imap php5-json php5-mcrypt php5-memcache php5-mhash php5-ming php5-mysql php5-ps php5-pspell php5-recode php5-snmp php5-sqlite php5-tidy php5-xmlrpc php5-xsl
+[/pastacode]
+
+Une fois PHP installé, c&#x27;est une bonne idée d&#x27;aller faire un tour dans les fichiers de configuration. Voici ce que je vous propose de modifier/ajouter :
+/etc/php5/apache2/php.ini
+
+[pastacode lang=&quot;apacheconf&quot;  path_id=&quot;codes/apache-mysql/php.ini&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Voilà pour le fichier php.ini, qui est très long, je vous recommande de lire la documentation et notamment &lt;a href=&quot;http://fr.php.net/manual/en/ini.list.php&quot;&gt;cette page&lt;/a&gt; qui contient toutes les directives de ce fichier php.ini. N&#x27;oubliez pas de redémarrer le serveur apache avec un &lt;strong&gt;/etc/init.d/apache reload&lt;/strong&gt;.
+
+&lt;h3&gt;Configuration de MySQL&lt;/h3&gt;
+
+Un site dynamique sans base de données n&#x27;est pas très utile. Pour installer &lt;strong&gt;MySQL&lt;/strong&gt;, il suffit de faire un &quot;&lt;strong&gt;apt-get install mysql-server mysql-client mysql-common&lt;/strong&gt;&quot;. Lors de l&#x27;installation on vous demandera des informations, comme le mot de passe Root de MySQL. Au niveau de la configuration, voici les options que le recommande :
+
+/etc/mysql/my.cnf
+
+[pastacode lang=&quot;apacheconf&quot;  path_id=&quot;codes/apache-mysql/my.cnf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Après avoir fait des modifications, n&#x27;oubliez pas de relancer le serveur avec &quot;&lt;strong&gt;/etc/init.d/mysql reload&lt;/strong&gt;&quot;. Ensuite je vous recommande très fortement de lancer &quot;&lt;strong&gt;mysql_secure_installation&lt;/strong&gt;&quot; pour sécurité votre installation. Répondez &quot;no&quot; à la première question (sauf si vous désirez changer le mot de passe root de mysql) et Yes à toutes les autres (et refaites un reload).
+
+&lt;h3&gt;Installation de phpmyadmin&lt;/h3&gt;
+
+Pour gérer vos bases de données, je vous recommande d&#x27;utiliser &lt;strong&gt;phpmyadmin&lt;/strong&gt; qui est bien plus pratique que mysql en ligne de commande. Pour cela rien de plus simple, faites un &quot;&lt;strong&gt;apt-get install phpmyadmin&lt;/strong&gt;&quot; et donner le mot de passe root de MySQL et choigissez un mot de passe Root pour phpmyadmin durant l&#x27;installlation.
+
+N&#x27;oubliez pas de cocher la case &quot;&lt;strong&gt;apache2&lt;/strong&gt;&quot; durant l&#x27;installation &lt;strong&gt;avec la touche espace&lt;/strong&gt; du clavier (si vous faites &quot;entrer&quot; ça ne cochera pas apache et passera à l&#x27;étape suivante). Si vous avez fait &quot;entrer&quot; (comme moi au début, forcément), vous pouvez rattraper la boulette avec un &lt;strong&gt;dpkg-reconfigure phpmyadmin.&lt;/strong&gt;
+
+Lorsque l&#x27;installation est terminée, redémarrez apache et allez sur : http://ksXXXXXX.kimsufi.com/phpmyadmin pour vous loguer et créer vos BDD.&lt;strong&gt;&lt;/strong&gt;
+
+Le tutoriel est terminé, n&#x27;hésitez pas à approfondir vos connaissances en faisant quelques recherches, bidouiller les fichiers de configurations, poser des questions, c&#x27;est comme ça qu&#x27;on apprend ! Au passage, je vous propose de rejoindre la page facebook du blog en &lt;a href=&quot;http://www.facebook.com/tutorielvideo&quot;&gt;cliquant ici&lt;/a&gt; (merci !).
+
+(Image à la une : &lt;a href=&quot;https://www.online.net/fr/a-propos&quot;&gt;DC-31 du kit de photo online&lt;/a&gt;)</pre>
+</body>
+</html>

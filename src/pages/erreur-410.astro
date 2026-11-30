@@ -1,0 +1,20 @@
+---
+// Page servie par Nginx pour les contenus retirés (code 410, deploy/nginx/).
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title={`Contenu retiré - ${SITE.name}`} path={null} noindex>
+  <section class="hero error-page">
+    <div class="wrap narrow">
+      <p class="eyebrow">Erreur 410</p>
+      <h1>Ce tutoriel a été retiré</h1>
+      <p class="hero-lead">En 2026, j’ai fait le tri dans les vieux tutos : ceux qui étaient trop dépassés pour être mis à jour ont été supprimés. Les autres ont été réécrits, avec leur vidéo d’origine.</p>
+      <form class="search-form" action="/recherche/" method="get" role="search">
+        <label class="sr-only" for="q410">Mots-clés</label>
+        <input id="q410" type="search" name="q" placeholder="Rechercher un tutoriel…" />
+        <button type="submit">Rechercher</button>
+      </form>
+      <p><a href="/">Voir les tutoriels à jour</a></p>
+    </div>
+  </section>
+</Base>

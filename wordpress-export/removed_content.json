@@ -1,0 +1,178 @@
+[
+ {
+  "kind": "posts",
+  "id": 17,
+  "title": "Installer linux sur un vieux PC (alternate cd)",
+  "path": "/installer-linux-sur-un-vieux-pc-alternate-cd/",
+  "code": 301,
+  "target": "/installation-basique-dubuntu-2/"
+ },
+ {
+  "kind": "posts",
+  "id": 619,
+  "title": "Installer ubuntu sur un vieux PC en utilisant la version alternative",
+  "path": "/installer-ubuntu-sur-un-vieux-pc-en-utilisant-la-version-alternative/",
+  "code": 301,
+  "target": "/installation-basique-dubuntu-2/"
+ },
+ {
+  "kind": "posts",
+  "id": 29,
+  "title": "Intégration de tinyMCE",
+  "path": "/integration-de-tinymce/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 56,
+  "title": "Comment faire un design extensible (sobre)",
+  "path": "/comment-faire-un-design-extensible-sobre/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 63,
+  "title": "Astuce : Afficher les 5 derniers topic actifs de son forum phpbb3",
+  "path": "/astuce-afficher-les-5-derniers-topic-actifs-de-son-forum-phpbb3/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 74,
+  "title": "Utiliser les sessions d’un forum phpbb3",
+  "path": "/utiliser-les-sessions-dun-forum-phpbb3/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 115,
+  "title": "Améliorer le référencement de votre blog WordPress",
+  "path": "/ameliorer-le-referencement-de-votre-blog-wordpress/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 165,
+  "title": "Découverte et installation de eyeOS",
+  "path": "/decouverte-et-installation-de-eyeos/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 185,
+  "title": "Faire un serveur UpNP avec XBMC sur windows",
+  "path": "/faire-un-serveur-upnp-avec-xbmc-sur-windows/",
+  "code": 301,
+  "target": "/comment-faire-un-serveur-upnp-avec-mediatomb/"
+ },
+ {
+  "kind": "posts",
+  "id": 196,
+  "title": "Créer un avatar qui change aléatoirement en PHP",
+  "path": "/creer-un-avatar-qui-change-aleatoirement-en-php/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 257,
+  "title": "Installer et configurer un blog avec WordPress",
+  "path": "/installer-et-configurer-un-blog-avec-wordpress/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 283,
+  "title": "Ajouter des musiques ou des vidéos sur son site gràce à Dewplayer et JWplayer",
+  "path": "/ajouter-des-musiques-ou-des-videos-sur-son-site-grace-a-dewplayer-et-jw-player/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 358,
+  "title": "Aligner vos formulaires en CSS sans tableaux",
+  "path": "/aligner-vos-formulaires-en-css-sans-utiliser-de-tableaux/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 377,
+  "title": "Utilisation de Firebug",
+  "path": "/utilisation-de-firebug/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 403,
+  "title": "Les bases de photoshop",
+  "path": "/les-bases-de-photoshop/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 424,
+  "title": "Présentation de quelques plugins wordpress",
+  "path": "/presentation-de-quelques-plugins-wordpress/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 433,
+  "title": "Créer un BBCode avec PHP et GeSHi",
+  "path": "/creer-un-bbcode-avec-php-et-geshi/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 461,
+  "title": "Système de news en PHP avec flux RSS",
+  "path": "/systeme-de-news-en-php-avec-flux-rss/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 490,
+  "title": "Formulaire de contact en PHP",
+  "path": "/formulaire-de-contact-en-php/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "pages",
+  "id": 1751,
+  "title": "Sondage",
+  "path": "/sondage/",
+  "code": 410,
+  "target": null
+ },
+ {
+  "kind": "posts",
+  "id": 1360,
+  "title": "Comment utiliser les sprites CSS",
+  "path": "/comment-utiliser-les-sprites-css/",
+  "code": 301,
+  "target": "/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/"
+ },
+ {
+  "kind": "posts",
+  "id": 992,
+  "title": "Hedgewars : un Worms Like libre et multiplateforme",
+  "path": "/hedgewars-un-worms-like-libre-et-multiplateforme/",
+  "code": 410,
+  "target": null
+ }
+]

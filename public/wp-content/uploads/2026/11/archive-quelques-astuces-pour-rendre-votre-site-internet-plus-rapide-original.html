@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Quelques astuces pour rendre votre site internet plus rapide (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Quelques astuces pour rendre votre site internet plus rapide », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/">https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/</a></li>
+<li>Publié le : 2011-05-08T16:09:44</li>
+<li>Dernière modification avant la mise à jour : 2016-07-08T09:28:19</li>
+<li>Catégories : Articles, Développement web</li>
+<li>Étiquettes : apache, config, 120, 171, 73, 370, 372, 371</li>
+<li>Identifiant WordPress : 1374, slug : quelques-astuces-pour-rendre-votre-site-internet-plus-rapide</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Quelques astuces pour rendre votre site internet plus rapide</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#Sommaire" >Sommaire</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#I_Faire_le_point_sur_letat_de_son_site_mesurer_la_vitesse_de_chargement" >I. Faire le point sur l&rsquo;état de son site, mesurer la vitesse de chargement.</a><ul class='ez-toc-list-level-4' ><li class='ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#Pingdom_Tools" >Pingdom Tools :</a></li><li class='ez-toc-page-1 ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#Webpagetest" >Webpagetest</a></li><li class='ez-toc-page-1 ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-5" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#Firebug_Yslow" >Firebug + Yslow</a></li><li class='ez-toc-page-1 ez-toc-heading-level-4'><a class="ez-toc-link ez-toc-heading-6" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#Dautres_outils" >D&rsquo;autres outils</a></li></ul></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-7" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#II_Concatener_ces_fichiers_CSS_et_Javascripts" >II. Concaténer ces fichiers CSS et Javascripts</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-8" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#III_Compresser_vos_fichiers" >III. Compresser vos fichiers</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-9" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#IV_Activer_le_cache" >IV. Activer le cache</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-10" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#V_Concatener_et_compresser_vos_images" >V. Concaténer et compresser vos images</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-11" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#VI_Quelques_bonnes_pratiques" >VI. Quelques bonnes pratiques</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-12" href="https://www.tutoriels-video.fr/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/#VII_Quelques_liens_et_sources" >VII. Quelques liens et sources</a></li></ul></nav></div>
+<p>Depuis peu Google prend en compte la vitesse de chargement des sites internet dans son <strong>algorithme de positionnement</strong>. Concrètement cela veut dire que les sites lent seront pénalisés.<br />
+De plus, des études ont montré que les internautes ne sont pas très patient et que si la page met plus de quelques secondes à charger, ils préféreront chercher ailleurs. Voici quelques chiffres impressionnant qui vous convaincront d&rsquo;<strong>améliorer la vitesse de chargement de votre site</strong> :</p>
+<ul>
+<li><strong>+100 ms</strong> sur le temps de chargement sur Amazon :<strong> -1%</strong> du chiffre d&rsquo;affaire</li>
+<li><strong>500ms</strong> de plus chez Google : <strong>20%</strong> de recherches en moins</li>
+<li><strong>400ms</strong> de plus pour Yahoo et <strong>5%</strong> des gens iront chercher ailleurs</li>
+</ul>
+<p>Comme c&rsquo;est un sujet qui me tient à cœur, je vais vous présenter les différents outils et techniques utilisés pour optimiser la vitesse de chargement de son site.</p>
+<h3><span class="ez-toc-section" id="Sommaire"></span>Sommaire<span class="ez-toc-section-end"></span></h3>
+<ol>
+<li><a title="Serie de mesure" href="#un">Faire le point, faire une série de mesures</a>
+<ul>
+<li><a href="#pingdom" title="Pingdom Tools">Pingdom tools</a></li>
+<li><a href="#webpagetest" title="WebPageTest">Webpagetest</a></li>
+<li><a href="#firebug" title="Firebug et Yslow">Firebug et Yslow</a></li>
+<li><a href="#autres" title="autres outils">D&rsquo;autres outils</a></li>
+</ul>
+</li>
+<li><a href="#deux" title="Concatener ces fichiers CSS et Javascripts">Concaténer ces fichiers CSS et Javascripts</a></li>
+<li><a href="#trois" title="Compresser vos fichiers">Compresser vos fichiers</a></li>
+<li><a href="#quatre" title="Activer le cache">Activer le cache</a></li>
+<li><a href="#cinq" title="Concatener et compresser vos images">Concaténer et compresser vos images</a></li>
+<li><a href="#six" title="Quelques bonnes pratiques">Quelques bonnes pratiques</a></li>
+<li><a href="#sept" title="Quelques liens et sources">Sources</a></li>
+</ol>
+<p><a name="un"></a></p>
+<h3><span class="ez-toc-section" id="I_Faire_le_point_sur_letat_de_son_site_mesurer_la_vitesse_de_chargement"></span>I. Faire le point sur l&rsquo;état de son site, mesurer la vitesse de chargement.<span class="ez-toc-section-end"></span></h3>
+<p>Avant de commencer à modifier son site pour le rendre plus rapide, il faut faire le point, observer ce qui rend le site lent et effectuer une <strong>série de mesures</strong>. Pour cela il existe énormément d&rsquo;outils, certains sont <strong>en ligne</strong> (donc indépendant de notre connexion internet) et d&rsquo;autres se présentent sous forme de <strong>plugins</strong> pour Firefox.<br />
+<a name="pingdom"></a></p>
+<h4><span class="ez-toc-section" id="Pingdom_Tools"></span>Pingdom Tools :<span class="ez-toc-section-end"></span></h4>
+<p>Pingdom tools est un service en ligne qui permet de voir l&rsquo;ensemble des requêtes effectués afin de voir le temps que mets chaque fichier de votre site (css, javascript, image) à se télécharger. Ci-dessous une partie du graphique renvoyé par Pingdom Tools pour tutoriels-video.fr.</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1.png"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1378" title="exemple-pingdomtool1" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1-560x181.png" alt="" width="560" height="181" style="border:none;" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1-560x181.png 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1-300x97.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1.png 951w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a></p>
+<p>Ce graphique est simple à exploiter : il faut observer le nombre de fichiers qui se téléchargent, voir ceux que l&rsquo;on peut <strong>supprimer</strong> ou les fichiers que l&rsquo;on peut réunir (concaténer pour <strong>diminuer le nombre de requêtes</strong>).<br />
+Ensuite, il faut regarder les fichiers qui mettent du temps à se télécharger et voir s&rsquo;ils ne bloquent pas les autres (cas typique des fichiers javascripts).<br />
+<a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/extra-pingdomtool.png"><img loading="lazy" decoding="async" class="alignright size-thumbnail wp-image-1380" title="extra-pingdomtool" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/extra-pingdomtool-150x150.png" alt="" width="100" height="100" /></a><br />
+Cet outil donne également d&rsquo;autres informations intéressantes comme le temps de chargement, le nombre de fichiers ainsi que leurs poids et le nombre de redirections.<br />
+<a name="webpagetest"></a></p>
+<h4 style="clear: both;"><span class="ez-toc-section" id="Webpagetest"></span>Webpagetest<span class="ez-toc-section-end"></span></h4>
+<p>Webpagetest est un autre outil en ligne, similaire à pingdom Tools, mais en plus complet. À la différence de pingdom, il charge le site 2 fois, ceci afin de tester le <strong>système de cache</strong> (le second chargement devrait  prendre moins de temps). De plus, ce système vous attribue des notes à l&rsquo;américaine sur certain critères :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest-note.png"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-1400" title="webpagetest-note" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest-note.png" alt="" width="418" height="120" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest-note.png 418w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest-note-300x86.png 300w" sizes="auto, (max-width: 418px) 100vw, 418px" /></a></p>
+<p>Vous retrouvez le graphique « <strong>Waterfall</strong> » qui permet de voir tous les <strong>fichiers utilisés</strong> sur votre page et vous avez également un second graphique qui indique ce qui peut être optimisé.</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2.png"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1399" title="webpagetest2" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2-560x225.png" alt="" width="560" height="225" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2-560x225.png 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2-300x121.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2.png 917w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a></p>
+<p><a name="firebug"></a></p>
+<h4 style="clear: both;"><span class="ez-toc-section" id="Firebug_Yslow"></span>Firebug + Yslow<span class="ez-toc-section-end"></span></h4>
+<p><strong>Firebug</strong> est un plugin pour Firefox très connu des développeurs web, car il permet de gagner un temps fou, mais il possède aussi un onglet <strong>réseau</strong> qui donne le même type de graphique que le site présenté précédemment (à l’exception que la qualité de votre connexion internet est prise en compte !).<br />
+Quant à <strong>Yslow</strong> (Why slow ?) c&rsquo;est un plugin pour <strong>Firebug</strong> développer par Yahoo qui permet de <strong>diagnostiquer votre site Web</strong>, il donne  un score sur 100 et une note à l’américaine (A -&gt; F). Ce qui est bien avec cet outil, c&rsquo;est qu&rsquo;il précise, point par point, ce qui peut être <strong>optimiser</strong> et fournit des tutoriels.<br />
+Lorsque vous avez installé Firebug, activé l&rsquo;onglet réseau en cliquant sur la flèche et recharger votre page (F5). Vous devez avoir quelque chose similaire à cette capture :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug.png"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1390" title="reseau-firebug" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug-560x139.png" alt="" width="560" height="139" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug-560x139.png 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug-300x74.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug.png 1436w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a></p>
+<p>Ce résultat s&rsquo;interprète de la même manière que pour <strong>Pingdom Tools</strong>, à l’exception qu&rsquo;il dépend de la<strong> qualité de votre connexion internet </strong>(ça reflète plus la réalité, tout le monde n&rsquo;a pas un serveur avec une connexion de 100 Mega).<br />
+Sur la droite de la barre d&rsquo;onglet de Firebug apparaît l&rsquo;extension Yslow qui est bien plus intéressante ! Cliquez sur Yslow puis Run Test (si ça ne fonctionne pas rafraîchissez la page avec F5). Vous devez avoir un écran similaire à ci-dessous (à l’exception du score 😛 ) :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug.png"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1393" title="yslow-firebug" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug-560x125.png" alt="" width="560" height="125" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug-560x125.png 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug-300x67.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug.png 1437w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a></p>
+<p>Si vous avez une mauvaise note c&rsquo;est normal ! (la première fois que j&rsquo;ai lancé le test j&rsquo;ai eu un F). Vous pouvez changer les règles en cliquant sur la liste déroulante « <strong>rulesets</strong>« , vous pouvez choisir « <strong>Small site</strong> » qui est moins exigent.<br />
+Normalement vous devrez voir<strong> plusieurs catégories d&rsquo;erreurs</strong> avec une note de A à F pour chacune d&rsquo;entres elles. Si vous cliquez sur l&rsquo;erreur, vous devez avoir une petite explication et avec un peu de chance de la documentation pour expliquer comment y remédier. Dans le cas contraire, ce billet est fait pour ça ;).<br />
+<a name="autres"></a></p>
+<h4><span class="ez-toc-section" id="Dautres_outils"></span>D&rsquo;autres outils<span class="ez-toc-section-end"></span></h4>
+<p>Comme tous les outils ce ressemble un peu je ne vais pas tous les décrire, mais voici une petite liste non exhaustive :</p>
+<ul>
+<li><a title="page speed" href="https://code.google.com/intl/fr/speed/page-speed/">Page speed</a> : l&rsquo;équivalent de Yslow développé par Google (je vous le recommande)</li>
+<li><a href="http://websiteoptimization.com/services/analyze/">Websiteoptimisation</a> : Même genre que pingdom</li>
+<li><a href="http://webwait.com/">Webwait</a> : Fait une moyenne sur X chargements</li>
+<li><a href="http://www.site-perf.com">Site-Perf </a>: Encore un équivalent de pingdom</li>
+</ul>
+<p><a name="deux"></a></p>
+<h3><span class="ez-toc-section" id="II_Concatener_ces_fichiers_CSS_et_Javascripts"></span>II. Concaténer ces fichiers CSS et Javascripts<span class="ez-toc-section-end"></span></h3>
+<p>Après avoir fait une série de mesures, il est grand temps de commencer à optimiser le site !  Si on se base sur l&rsquo;outils Yslow de Yahoo, le premier point à améliorer c&rsquo;est « <em>Make fewer HTTP requests</em>« . Il faut <strong>réduire</strong> le nombre de <strong>composant</strong> (fichiers) sur une page afin de <strong>réduire le nombre de requêtes</strong> pour créer le rendu de la page. Et <strong>moins il y a de requêtes, plus la page se charge vite </strong>! Ça revient à réduire le nombre de ligne que l&rsquo;on voit sur des outils comme Pingdom Tools ou l&rsquo;onglet réseau de firebug.</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/concatener.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-1404" title="concatener" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/concatener.jpg" alt="" width="525" height="158" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/concatener.jpg 525w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/concatener-300x90.jpg 300w" sizes="auto, (max-width: 525px) 100vw, 525px" /></a></p>
+<p>Un bon moyen de réduire le nombre de requêtes faites au serveur est de<strong> concaténer les fichiers de même type ensemble</strong>. Plutôt que d&rsquo;avoir <strong>5 fichiers javascripts différents</strong>, provoquant 5 requêtes HTTP , il vaut mieux avoir un gros <strong>fichier javascript qui les fusionne tous</strong>. Même choses pour les fichiers CSS et les images (même si avec les images c&rsquo;est plus compliqué, on y reviendra plus tard).</p>
+<p>Vous pouvez le faire manuellement en copiant/collant tous vos scripts dans un seul fichier, mais prenez garde aux éventuelles bugs que ça peut causer (et garder toujours les fichiers JS séparer à porter de main, c&rsquo;est toujours pratique). Si vous utilisez un CMS comme WordPress, il existe des plugins qui gèrent cela tous seul et s&rsquo;occupe de réunir les différents fichiers externes automatiquement : c&rsquo;est <a href="http://wordpress.org/extend/plugins/wp-minify/">WP-Minify</a>.<br />
+<a name="compresser"></a><br />
+<a name="trois"></a></p>
+<h3><span class="ez-toc-section" id="III_Compresser_vos_fichiers"></span>III. Compresser vos fichiers<span class="ez-toc-section-end"></span></h3>
+<p>Il faut également réduire le poids de vos pages web et pour cela compresser vos fichiers. Très souvent, les fichiers javascripts et CSS possèdent des espaces blancs et des commentaires (utile pour la lisibilité du codeur), mais ça prend de la place.</p>
+<p>Une méthode simple pour compresser tous vos fichier html, css et javascript est d&rsquo;utiliser <strong>Gzip</strong>. Gzip est un <strong>logiciel libre de compression</strong> qui est généralement installé sur Apache. Pour l&rsquo;utiliser, il faut créer un fichier <strong>.htaccess</strong> à la racine de votre site web avec ces règles dedans :</p>
+<pre class="brush: plain; title: ; notranslate" title="">
+&lt;filesmatch &quot;.(php|html|css|js)$&quot;&gt;
+SetOutputFilter DEFLATE
+&lt;/filesmatch&gt;
+</pre>
+<p>La première ligne indique quels <strong>types de fichiers doivent être compressés</strong> (surtout les CSS et javascript qui peuvent atteindre des taux de compression de 90% mais attention : pas d&rsquo;images !!). La seconde ligne indique au navigateur que les fichiers devront être décompressés.<br />
+Si vous avez fait les manipulations correctement Yslow devrait vous donner une meilleure note pour « <em>compress components with gzip</em> » et vous devez ressentir la différence sur la bande passante.<br />
+<a name="quatre"></a></p>
+<h3><span class="ez-toc-section" id="IV_Activer_le_cache"></span>IV. Activer le cache<span class="ez-toc-section-end"></span></h3>
+<p>Le cache est une <strong>fonctionnalité</strong> qui évite au navigateur de <strong>télécharger 2 fois le même fichier</strong> afin d&rsquo;accélérer le temps de chargement des pages. Par exemple, si toutes les pages de votre site possède un logo identique, en naviguant de page en page vous n&rsquo;allez pas re-télécharger cette image à chaque fois. Encore une fois on passe par un bout de code que l&rsquo;on place dans un fichier <strong>.htaccess</strong> à la racine du site :</p>
+<pre class="brush: plain; title: ; notranslate" title="">
+&lt;ifmodule mod_expires.c&gt;
+&lt;filesmatch &quot;.(jpg|jpeg|png|gif|js|css|swf|ico)$&quot;&gt;
+ExpiresActive on
+ExpiresDefault &quot;access plus 1 months&quot;
+&lt;/filesmatch&gt;
+&lt;/ifmodule&gt;
+</pre>
+<p>La première ligne test si le <strong>mode expires </strong>est bien activé et disponible. La seconde ligne précise les <strong>fichiers que l&rsquo;on souhaite mettre en cache</strong>, la 3ème active le cache et la 4ème donne une <strong>date d&rsquo;expiration</strong> (les fichiers ayant été téléchargé il y a plus d&rsquo;un mois devront être re-télécharger).<br />
+Encore une fois vous pouvez vérifier vos manipulations en regardant sur Yslow dans la catégorie « <em>Add expires headers</em> » ou sur Webpagetest le « <em>Repeat View</em> » devrait être meilleure.<br />
+<a name="cinq"></a></p>
+<h3><span class="ez-toc-section" id="V_Concatener_et_compresser_vos_images"></span>V. Concaténer et compresser vos images<span class="ez-toc-section-end"></span></h3>
+<p>Il est évident qu&rsquo;il faut correctement <strong>compresser ces images</strong> sur le web et utiliser des formats adaptés comme le <strong>png, jpg</strong> (voir le gif, parfois intéressant). Je ne vais pas revenir là-dessus, mais depuis peu j&rsquo;ai découvert un outils qui permet de <strong>réduire la taille</strong> de vos images <strong>sans en altérer la qualité</strong>. Cet outil c&rsquo;est <a href="http://www.smushit.com/ysmush.it/">Smush.it</a> et c&rsquo;est developpé par Yahoo (donc du solide). Je ne sais pas trop comment ça fonctionne (apparemment en enlevant des méta-données), mais ça permet de réduire la taille de vos images de 10 à 20% en moyenne.<br />
+Ce qui est génial, c&rsquo;est que <strong>Yslow</strong> a intégré Smush.it et vous pouvez réduire la taille de l&rsquo;ensemble des images d&rsquo;une page en un clic ! Ça se passe dans l&rsquo;onglet Tools de Yslow, comme on dit en anglais « A picture is worth a thousand words » :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit.png"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1418" title="yslow-smushit" style="border:none;" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit-560x136.png" alt="" width="560" height="136" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit-560x136.png 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit-300x73.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit.png 1432w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a></p>
+<p>Si vous utilisez un CMS comme WordPress, sachez qu&rsquo;il existe un plugin <a href="http://wordpress.org/extend/plugins/wp-smushit/">wp smush.it</a> qui permet de <strong>compresser vos images automatiquement</strong> lors de l&rsquo;upload. Vous pouvez également compressés les images datant d&rsquo;avant l&rsquo;installation du plugin en allant dans la bibliothèques des médias.</p>
+<p>Compresser c&rsquo;est bien, mais ça ne <strong>suffit pas</strong> ! De la même manière que pour les fichiers Javascript et CSS on peut <strong>concaténer les images</strong> que l&rsquo;on utilise dans les propriétés background en CSS. C&rsquo;est à dire qu&rsquo;à la place d&rsquo;avoir plusieurs images pour plusieurs background, on les réunit toutes en une « super image » (un <strong>sprite</strong>) et on utilise la propriété<strong> background position</strong> pour afficher une partie de ce sprite. Je ne vais pas rentrer dans les détails dans ce billet, je vous renvois sur mon tutoriel : <a href="https://www.tutoriels-video.fr/comment-utiliser-les-sprites-css/">comment utiliser les sprites</a>.<br />
+<a name="six"></a></p>
+<h3><span class="ez-toc-section" id="VI_Quelques_bonnes_pratiques"></span>VI. Quelques bonnes pratiques<span class="ez-toc-section-end"></span></h3>
+<p>J&rsquo;ai bien détaillés les techniques les plus utilisés et performante, cependant pour avoir un site rapide il faut y faire attention tous les jours, voici quelques bonnes habitudes à prendre :</p>
+<ul>
+<li>Placer le code CSS en haut de votre page et éviter de mélanger du code CSS dans le code HTML</li>
+<li>En revanche placer vos fichiers javascripts en bas de page, car ils bloquent le chargement des autres éléments</li>
+<li>Réduisez les dimensions des images publiées, évitez de prendre des images trop grandes que vous réduisez en utilisant du CSS</li>
+<li>Évitez au maximum les inclusions de scripts externes tels que les boutons « Like » de Facebook ou Twitter</li>
+<li>Utilisez un autre domaine pour héberger les images, vous augmenterez le nombre de téléchargement en parallèle sur votre navigateur</li>
+<li>Faites très attention aux erreurs 404 qui coûte cher, faites en la chasse !</li>
+<li>Si vous utilisez WordPress, n&rsquo;oubliez pas d&rsquo;utiliser le plugin <a href="http://wordpress.org/extend/plugins/wp-super-cache/">wp-super-cache</a></li>
+</ul>
+<p><a name="sept"></a></p>
+<h3><span class="ez-toc-section" id="VII_Quelques_liens_et_sources"></span>VII. Quelques liens et sources<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><a href="http://www.phptv.fr/forum-php-2008">Une conférence d&rsquo;Eric Daspet</a> sur les performances web (vidéo)</li>
+<li>Une <a href="https://www.dailymotion.com/video/xguqi5_atelier-performance-web-jean-pierre-vincent_tech">autre conférence</a> (vidéo) de ParisWeb</li>
+<li>Le <a href="http://performance.survol.fr/">blog</a> d&rsquo;eric daspet</li>
+</ul>
+<p>J&rsquo;espère que ce billet vous aura plus, si vous avez des questions ou des nouvelles méthodes n&rsquo;hésitez pas à intervenir en postant un commentaire 🙂 .</p>
+<p>(Image à la une : <a href="http://fr.freeimages.com/photo/speeding-car-1175932">Speeding car</a>)</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Depuis peu Google prend en compte la vitesse de chargement des sites internet dans son &lt;strong&gt;algorithme de positionnement&lt;/strong&gt;. Concrètement cela veut dire que les sites lent seront pénalisés.
+De plus, des études ont montré que les internautes ne sont pas très patient et que si la page met plus de quelques secondes à charger, ils préféreront chercher ailleurs. Voici quelques chiffres impressionnant qui vous convaincront d&#x27;&lt;strong&gt;améliorer la vitesse de chargement de votre site&lt;/strong&gt; :
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;+100 ms&lt;/strong&gt; sur le temps de chargement sur Amazon :&lt;strong&gt; -1%&lt;/strong&gt; du chiffre d&#x27;affaire&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;500ms&lt;/strong&gt; de plus chez Google : &lt;strong&gt;20%&lt;/strong&gt; de recherches en moins&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;400ms&lt;/strong&gt; de plus pour Yahoo et &lt;strong&gt;5%&lt;/strong&gt; des gens iront chercher ailleurs&lt;/li&gt;
+&lt;/ul&gt;
+Comme c&#x27;est un sujet qui me tient à cœur, je vais vous présenter les différents outils et techniques utilisés pour optimiser la vitesse de chargement de son site.
+&lt;h3&gt;Sommaire&lt;/h3&gt;
+&lt;ol&gt;
+	&lt;li&gt;&lt;a title=&quot;Serie de mesure&quot; href=&quot;#un&quot;&gt;Faire le point, faire une série de mesures&lt;/a&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;#pingdom&quot; title=&quot;Pingdom Tools&quot;&gt;Pingdom tools&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#webpagetest&quot; title=&quot;WebPageTest&quot;&gt;Webpagetest&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#firebug&quot; title=&quot;Firebug et Yslow&quot;&gt;Firebug et Yslow&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#autres&quot; title=&quot;autres outils&quot;&gt;D&#x27;autres outils&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#deux&quot; title=&quot;Concatener ces fichiers CSS et Javascripts&quot;&gt;Concaténer ces fichiers CSS et Javascripts&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#trois&quot; title=&quot;Compresser vos fichiers&quot;&gt;Compresser vos fichiers&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#quatre&quot; title=&quot;Activer le cache&quot;&gt;Activer le cache&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#cinq&quot; title=&quot;Concatener et compresser vos images&quot;&gt;Concaténer et compresser vos images&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#six&quot; title=&quot;Quelques bonnes pratiques&quot;&gt;Quelques bonnes pratiques&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#sept&quot; title=&quot;Quelques liens et sources&quot;&gt;Sources&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;a name=&quot;un&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;I. Faire le point sur l&#x27;état de son site, mesurer la vitesse de chargement.&lt;/h3&gt;
+Avant de commencer à modifier son site pour le rendre plus rapide, il faut faire le point, observer ce qui rend le site lent et effectuer une &lt;strong&gt;série de mesures&lt;/strong&gt;. Pour cela il existe énormément d&#x27;outils, certains sont &lt;strong&gt;en ligne&lt;/strong&gt; (donc indépendant de notre connexion internet) et d&#x27;autres se présentent sous forme de &lt;strong&gt;plugins&lt;/strong&gt; pour Firefox.
+&lt;a name=&quot;pingdom&quot;&gt;&lt;/a&gt;
+&lt;h4&gt;Pingdom Tools :&lt;/h4&gt;
+Pingdom tools est un service en ligne qui permet de voir l&#x27;ensemble des requêtes effectués afin de voir le temps que mets chaque fichier de votre site (css, javascript, image) à se télécharger. Ci-dessous une partie du graphique renvoyé par Pingdom Tools pour tutoriels-video.fr.
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1.png&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1378&quot; title=&quot;exemple-pingdomtool1&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/exemple-pingdomtool1-560x181.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;181&quot; style=&quot;border:none;&quot; /&gt;&lt;/a&gt;
+
+Ce graphique est simple à exploiter : il faut observer le nombre de fichiers qui se téléchargent, voir ceux que l&#x27;on peut &lt;strong&gt;supprimer&lt;/strong&gt; ou les fichiers que l&#x27;on peut réunir (concaténer pour &lt;strong&gt;diminuer le nombre de requêtes&lt;/strong&gt;).
+Ensuite, il faut regarder les fichiers qui mettent du temps à se télécharger et voir s&#x27;ils ne bloquent pas les autres (cas typique des fichiers javascripts).
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/extra-pingdomtool.png&quot;&gt;&lt;img class=&quot;alignright size-thumbnail wp-image-1380&quot; title=&quot;extra-pingdomtool&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/extra-pingdomtool-150x150.png&quot; alt=&quot;&quot; width=&quot;100&quot; height=&quot;100&quot; /&gt;&lt;/a&gt;
+Cet outil donne également d&#x27;autres informations intéressantes comme le temps de chargement, le nombre de fichiers ainsi que leurs poids et le nombre de redirections.
+&lt;a name=&quot;webpagetest&quot;&gt;&lt;/a&gt;
+&lt;h4 style=&quot;clear: both;&quot;&gt;Webpagetest&lt;/h4&gt;
+Webpagetest est un autre outil en ligne, similaire à pingdom Tools, mais en plus complet. À la différence de pingdom, il charge le site 2 fois, ceci afin de tester le &lt;strong&gt;système de cache&lt;/strong&gt; (le second chargement devrait  prendre moins de temps). De plus, ce système vous attribue des notes à l&#x27;américaine sur certain critères :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest-note.png&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-1400&quot; title=&quot;webpagetest-note&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest-note.png&quot; alt=&quot;&quot; width=&quot;418&quot; height=&quot;120&quot; /&gt;&lt;/a&gt;
+
+Vous retrouvez le graphique &quot;&lt;strong&gt;Waterfall&lt;/strong&gt;&quot; qui permet de voir tous les &lt;strong&gt;fichiers utilisés&lt;/strong&gt; sur votre page et vous avez également un second graphique qui indique ce qui peut être optimisé.
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2.png&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1399&quot; title=&quot;webpagetest2&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/webpagetest2-560x225.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;225&quot; /&gt;&lt;/a&gt;
+
+&lt;a name=&quot;firebug&quot;&gt;&lt;/a&gt;
+&lt;h4 style=&quot;clear: both;&quot;&gt;Firebug + Yslow&lt;/h4&gt;
+&lt;strong&gt;Firebug&lt;/strong&gt; est un plugin pour Firefox très connu des développeurs web, car il permet de gagner un temps fou, mais il possède aussi un onglet &lt;strong&gt;réseau&lt;/strong&gt; qui donne le même type de graphique que le site présenté précédemment (à l’exception que la qualité de votre connexion internet est prise en compte !).
+Quant à &lt;strong&gt;Yslow&lt;/strong&gt; (Why slow ?) c&#x27;est un plugin pour &lt;strong&gt;Firebug&lt;/strong&gt; développer par Yahoo qui permet de &lt;strong&gt;diagnostiquer votre site Web&lt;/strong&gt;, il donne  un score sur 100 et une note à l’américaine (A -&amp;gt; F). Ce qui est bien avec cet outil, c&#x27;est qu&#x27;il précise, point par point, ce qui peut être &lt;strong&gt;optimiser&lt;/strong&gt; et fournit des tutoriels.
+Lorsque vous avez installé Firebug, activé l&#x27;onglet réseau en cliquant sur la flèche et recharger votre page (F5). Vous devez avoir quelque chose similaire à cette capture :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug.png&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1390&quot; title=&quot;reseau-firebug&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/reseau-firebug-560x139.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;139&quot; /&gt;&lt;/a&gt;
+
+Ce résultat s&#x27;interprète de la même manière que pour &lt;strong&gt;Pingdom Tools&lt;/strong&gt;, à l’exception qu&#x27;il dépend de la&lt;strong&gt; qualité de votre connexion internet &lt;/strong&gt;(ça reflète plus la réalité, tout le monde n&#x27;a pas un serveur avec une connexion de 100 Mega).
+Sur la droite de la barre d&#x27;onglet de Firebug apparaît l&#x27;extension Yslow qui est bien plus intéressante ! Cliquez sur Yslow puis Run Test (si ça ne fonctionne pas rafraîchissez la page avec F5). Vous devez avoir un écran similaire à ci-dessous (à l’exception du score :P ) :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug.png&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1393&quot; title=&quot;yslow-firebug&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-firebug-560x125.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;125&quot; /&gt;&lt;/a&gt;
+
+Si vous avez une mauvaise note c&#x27;est normal ! (la première fois que j&#x27;ai lancé le test j&#x27;ai eu un F). Vous pouvez changer les règles en cliquant sur la liste déroulante &quot;&lt;strong&gt;rulesets&lt;/strong&gt;&quot;, vous pouvez choisir &quot;&lt;strong&gt;Small site&lt;/strong&gt;&quot; qui est moins exigent.
+Normalement vous devrez voir&lt;strong&gt; plusieurs catégories d&#x27;erreurs&lt;/strong&gt; avec une note de A à F pour chacune d&#x27;entres elles. Si vous cliquez sur l&#x27;erreur, vous devez avoir une petite explication et avec un peu de chance de la documentation pour expliquer comment y remédier. Dans le cas contraire, ce billet est fait pour ça ;).
+&lt;a name=&quot;autres&quot;&gt;&lt;/a&gt;
+&lt;h4&gt;D&#x27;autres outils&lt;/h4&gt;
+Comme tous les outils ce ressemble un peu je ne vais pas tous les décrire, mais voici une petite liste non exhaustive :
+&lt;ul&gt;
+	&lt;li&gt;&lt;a title=&quot;page speed&quot; href=&quot;http://code.google.com/intl/fr/speed/page-speed/&quot;&gt;Page speed&lt;/a&gt; : l&#x27;équivalent de Yslow développé par Google (je vous le recommande)&lt;/li&gt;
+	&lt;li&gt;&lt;a href=&quot;http://websiteoptimization.com/services/analyze/&quot;&gt;Websiteoptimisation&lt;/a&gt; : Même genre que pingdom&lt;/li&gt;
+	&lt;li&gt;&lt;a href=&quot;http://webwait.com/&quot;&gt;Webwait&lt;/a&gt; : Fait une moyenne sur X chargements&lt;/li&gt;
+	&lt;li&gt;&lt;a href=&quot;http://www.site-perf.com&quot;&gt;Site-Perf &lt;/a&gt;: Encore un équivalent de pingdom&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a name=&quot;deux&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;II. Concaténer ces fichiers CSS et Javascripts&lt;/h3&gt;
+Après avoir fait une série de mesures, il est grand temps de commencer à optimiser le site !  Si on se base sur l&#x27;outils Yslow de Yahoo, le premier point à améliorer c&#x27;est &quot;&lt;em&gt;Make fewer HTTP requests&lt;/em&gt;&quot;. Il faut &lt;strong&gt;réduire&lt;/strong&gt; le nombre de &lt;strong&gt;composant&lt;/strong&gt; (fichiers) sur une page afin de &lt;strong&gt;réduire le nombre de requêtes&lt;/strong&gt; pour créer le rendu de la page. Et &lt;strong&gt;moins il y a de requêtes, plus la page se charge vite &lt;/strong&gt;! Ça revient à réduire le nombre de ligne que l&#x27;on voit sur des outils comme Pingdom Tools ou l&#x27;onglet réseau de firebug.
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/concatener.jpg&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-1404&quot; title=&quot;concatener&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/concatener.jpg&quot; alt=&quot;&quot; width=&quot;525&quot; height=&quot;158&quot; /&gt;&lt;/a&gt;
+
+Un bon moyen de réduire le nombre de requêtes faites au serveur est de&lt;strong&gt; concaténer les fichiers de même type ensemble&lt;/strong&gt;. Plutôt que d&#x27;avoir &lt;strong&gt;5 fichiers javascripts différents&lt;/strong&gt;, provoquant 5 requêtes HTTP , il vaut mieux avoir un gros &lt;strong&gt;fichier javascript qui les fusionne tous&lt;/strong&gt;. Même choses pour les fichiers CSS et les images (même si avec les images c&#x27;est plus compliqué, on y reviendra plus tard).
+
+Vous pouvez le faire manuellement en copiant/collant tous vos scripts dans un seul fichier, mais prenez garde aux éventuelles bugs que ça peut causer (et garder toujours les fichiers JS séparer à porter de main, c&#x27;est toujours pratique). Si vous utilisez un CMS comme Wordpress, il existe des plugins qui gèrent cela tous seul et s&#x27;occupe de réunir les différents fichiers externes automatiquement : c&#x27;est &lt;a href=&quot;http://wordpress.org/extend/plugins/wp-minify/&quot;&gt;WP-Minify&lt;/a&gt;.
+&lt;a name=&quot;compresser&quot;&gt;&lt;/a&gt;
+&lt;a name=&quot;trois&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;III. Compresser vos fichiers&lt;/h3&gt;
+Il faut également réduire le poids de vos pages web et pour cela compresser vos fichiers. Très souvent, les fichiers javascripts et CSS possèdent des espaces blancs et des commentaires (utile pour la lisibilité du codeur), mais ça prend de la place.
+
+Une méthode simple pour compresser tous vos fichier html, css et javascript est d&#x27;utiliser &lt;strong&gt;Gzip&lt;/strong&gt;. Gzip est un &lt;strong&gt;logiciel libre de compression&lt;/strong&gt; qui est généralement installé sur Apache. Pour l&#x27;utiliser, il faut créer un fichier &lt;strong&gt;.htaccess&lt;/strong&gt; à la racine de votre site web avec ces règles dedans :
+
+[text]
+&amp;lt;filesmatch &amp;quot;.(php|html|css|js)$&amp;quot;&amp;gt;
+SetOutputFilter DEFLATE
+&amp;lt;/filesmatch&amp;gt;
+[/text]
+
+La première ligne indique quels &lt;strong&gt;types de fichiers doivent être compressés&lt;/strong&gt; (surtout les CSS et javascript qui peuvent atteindre des taux de compression de 90% mais attention : pas d&#x27;images !!). La seconde ligne indique au navigateur que les fichiers devront être décompressés.
+Si vous avez fait les manipulations correctement Yslow devrait vous donner une meilleure note pour &quot;&lt;em&gt;compress components with gzip&lt;/em&gt;&quot; et vous devez ressentir la différence sur la bande passante.
+&lt;a name=&quot;quatre&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;IV. Activer le cache&lt;/h3&gt;
+Le cache est une &lt;strong&gt;fonctionnalité&lt;/strong&gt; qui évite au navigateur de &lt;strong&gt;télécharger 2 fois le même fichier&lt;/strong&gt; afin d&#x27;accélérer le temps de chargement des pages. Par exemple, si toutes les pages de votre site possède un logo identique, en naviguant de page en page vous n&#x27;allez pas re-télécharger cette image à chaque fois. Encore une fois on passe par un bout de code que l&#x27;on place dans un fichier &lt;strong&gt;.htaccess&lt;/strong&gt; à la racine du site :
+
+[text]
+&amp;lt;ifmodule mod_expires.c&amp;gt;
+&amp;lt;filesmatch &amp;quot;.(jpg|jpeg|png|gif|js|css|swf|ico)$&amp;quot;&amp;gt;
+ExpiresActive on
+ExpiresDefault &amp;quot;access plus 1 months&amp;quot;
+&amp;lt;/filesmatch&amp;gt;
+&amp;lt;/ifmodule&amp;gt;
+[/text]
+
+La première ligne test si le &lt;strong&gt;mode expires &lt;/strong&gt;est bien activé et disponible. La seconde ligne précise les &lt;strong&gt;fichiers que l&#x27;on souhaite mettre en cache&lt;/strong&gt;, la 3ème active le cache et la 4ème donne une &lt;strong&gt;date d&#x27;expiration&lt;/strong&gt; (les fichiers ayant été téléchargé il y a plus d&#x27;un mois devront être re-télécharger).
+Encore une fois vous pouvez vérifier vos manipulations en regardant sur Yslow dans la catégorie &quot;&lt;em&gt;Add expires headers&lt;/em&gt;&quot; ou sur Webpagetest le &quot;&lt;em&gt;Repeat View&lt;/em&gt;&quot; devrait être meilleure.
+&lt;a name=&quot;cinq&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;V. Concaténer et compresser vos images&lt;/h3&gt;
+Il est évident qu&#x27;il faut correctement &lt;strong&gt;compresser ces images&lt;/strong&gt; sur le web et utiliser des formats adaptés comme le &lt;strong&gt;png, jpg&lt;/strong&gt; (voir le gif, parfois intéressant). Je ne vais pas revenir là-dessus, mais depuis peu j&#x27;ai découvert un outils qui permet de &lt;strong&gt;réduire la taille&lt;/strong&gt; de vos images &lt;strong&gt;sans en altérer la qualité&lt;/strong&gt;. Cet outil c&#x27;est &lt;a href=&quot;http://www.smushit.com/ysmush.it/&quot;&gt;Smush.it&lt;/a&gt; et c&#x27;est developpé par Yahoo (donc du solide). Je ne sais pas trop comment ça fonctionne (apparemment en enlevant des méta-données), mais ça permet de réduire la taille de vos images de 10 à 20% en moyenne.
+Ce qui est génial, c&#x27;est que &lt;strong&gt;Yslow&lt;/strong&gt; a intégré Smush.it et vous pouvez réduire la taille de l&#x27;ensemble des images d&#x27;une page en un clic ! Ça se passe dans l&#x27;onglet Tools de Yslow, comme on dit en anglais &quot;A picture is worth a thousand words&quot; :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit.png&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1418&quot; title=&quot;yslow-smushit&quot; style=&quot;border:none;&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/05/yslow-smushit-560x136.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;136&quot; /&gt;&lt;/a&gt;
+
+Si vous utilisez un CMS comme Wordpress, sachez qu&#x27;il existe un plugin &lt;a href=&quot;http://wordpress.org/extend/plugins/wp-smushit/&quot;&gt;wp smush.it&lt;/a&gt; qui permet de &lt;strong&gt;compresser vos images automatiquement&lt;/strong&gt; lors de l&#x27;upload. Vous pouvez également compressés les images datant d&#x27;avant l&#x27;installation du plugin en allant dans la bibliothèques des médias.
+
+Compresser c&#x27;est bien, mais ça ne &lt;strong&gt;suffit pas&lt;/strong&gt; ! De la même manière que pour les fichiers Javascript et CSS on peut &lt;strong&gt;concaténer les images&lt;/strong&gt; que l&#x27;on utilise dans les propriétés background en CSS. C&#x27;est à dire qu&#x27;à la place d&#x27;avoir plusieurs images pour plusieurs background, on les réunit toutes en une &quot;super image&quot; (un &lt;strong&gt;sprite&lt;/strong&gt;) et on utilise la propriété&lt;strong&gt; background position&lt;/strong&gt; pour afficher une partie de ce sprite. Je ne vais pas rentrer dans les détails dans ce billet, je vous renvois sur mon tutoriel : &lt;a href=&quot;https://www.tutoriels-video.fr/comment-utiliser-les-sprites-css/&quot;&gt;comment utiliser les sprites&lt;/a&gt;.
+&lt;a name=&quot;six&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;VI. Quelques bonnes pratiques&lt;/h3&gt;
+J&#x27;ai bien détaillés les techniques les plus utilisés et performante, cependant pour avoir un site rapide il faut y faire attention tous les jours, voici quelques bonnes habitudes à prendre :
+&lt;ul&gt;
+	&lt;li&gt;Placer le code CSS en haut de votre page et éviter de mélanger du code CSS dans le code HTML&lt;/li&gt;
+	&lt;li&gt;En revanche placer vos fichiers javascripts en bas de page, car ils bloquent le chargement des autres éléments&lt;/li&gt;
+	&lt;li&gt;Réduisez les dimensions des images publiées, évitez de prendre des images trop grandes que vous réduisez en utilisant du CSS&lt;/li&gt;
+	&lt;li&gt;Évitez au maximum les inclusions de scripts externes tels que les boutons &quot;Like&quot; de Facebook ou Twitter&lt;/li&gt;
+	&lt;li&gt;Utilisez un autre domaine pour héberger les images, vous augmenterez le nombre de téléchargement en parallèle sur votre navigateur&lt;/li&gt;
+	&lt;li&gt;Faites très attention aux erreurs 404 qui coûte cher, faites en la chasse !&lt;/li&gt;
+	&lt;li&gt;Si vous utilisez Wordpress, n&#x27;oubliez pas d&#x27;utiliser le plugin &lt;a href=&quot;http://wordpress.org/extend/plugins/wp-super-cache/&quot;&gt;wp-super-cache&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a name=&quot;sept&quot;&gt;&lt;/a&gt;
+&lt;h3&gt;VII. Quelques liens et sources&lt;/h3&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;a href=&quot;http://www.phptv.fr/forum-php-2008&quot;&gt;Une conférence d&#x27;Eric Daspet&lt;/a&gt; sur les performances web (vidéo)&lt;/li&gt;
+	&lt;li&gt;Une &lt;a href=&quot;http://www.dailymotion.com/video/xguqi5_atelier-performance-web-jean-pierre-vincent_tech&quot;&gt;autre conférence&lt;/a&gt; (vidéo) de ParisWeb&lt;/li&gt;
+	&lt;li&gt;Le &lt;a href=&quot;http://performance.survol.fr/&quot;&gt;blog&lt;/a&gt; d&#x27;eric daspet&lt;/li&gt;
+&lt;/ul&gt;
+J&#x27;espère que ce billet vous aura plus, si vous avez des questions ou des nouvelles méthodes n&#x27;hésitez pas à intervenir en postant un commentaire :-) .
+
+(Image à la une : &lt;a href=&quot;http://fr.freeimages.com/photo/speeding-car-1175932&quot;&gt;Speeding car&lt;/a&gt;)</pre>
+</body>
+</html>

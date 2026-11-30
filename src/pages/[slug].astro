@@ -1,0 +1,129 @@
+---
+/*
+ * Articles (/<slug>/) et page À propos (/a-propos/), aux mêmes URL que sur
+ * WordPress.
+ */
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import SeriesNav from '../components/SeriesNav.astro';
+import ReadOnlyNote from '../components/ReadOnlyNote.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import { SITE, AUTHOR, absolute } from '../data/site';
+import { categoryBySlug, categoryUrl, mainCategory, formatDate, readingTime, countWords, type Post } from '../lib/content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const pages = await getCollection('pages');
+  return [
+    ...posts.map(entry => ({ params: { slug: entry.id }, props: { kind: 'post' as const, entry } })),
+    ...pages.map(entry => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry } })),
+  ];
+}
+
+type Props =
+  | { kind: 'post'; entry: Post }
+  | { kind: 'page'; entry: CollectionEntry<'pages'> };
+
+const { kind, entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const path = `/${entry.id}/`;
+const url = absolute(path);
+const data = entry.data;
+const post = kind === 'post' ? (entry as Post) : undefined;
+const image = post?.data.image;
+const main = post ? mainCategory(post) : undefined;
+const cats = post ? post.data.categories.map(s => categoryBySlug.get(s)).filter(c => c?.indexed) : [];
+const title = `${post?.data.seoTitle ?? data.title} - ${SITE.name}`;
+const minutes = readingTime(entry.body);
+
+const website = { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: SITE.name, description: SITE.tagline, publisher: { '@id': AUTHOR.id }, inLanguage: 'fr-FR' };
+const person = { '@type': 'Person', '@id': AUTHOR.id, name: AUTHOR.name, url: AUTHOR.url, description: AUTHOR.description, sameAs: [AUTHOR.url] };
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.origin}/` },
+    ...(main ? [{ '@type': 'ListItem', position: 2, name: main.name, item: absolute(categoryUrl(main)) }] : []),
+    { '@type': 'ListItem', position: main ? 3 : 2, name: data.title },
+  ],
+};
+const webpage = {
+  '@type': kind === 'page' ? 'AboutPage' : 'WebPage',
+  '@id': url, url, name: title, description: data.description,
+  isPartOf: { '@id': `${SITE.origin}/#website` }, breadcrumb: { '@id': `${url}#breadcrumb` },
+  datePublished: data.date.toISOString(), dateModified: data.updated.toISOString(), inLanguage: 'fr-FR',
+  ...(image ? { primaryImageOfPage: { '@id': `${url}#primaryimage` } } : {}),
+};
+const schema: Record<string, unknown>[] = [webpage, breadcrumb, website, person];
+if (post) {
+  schema.unshift({
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    isPartOf: { '@id': url },
+    mainEntityOfPage: { '@id': url },
+    headline: data.title,
+    description: data.description,
+    datePublished: data.date.toISOString(),
+    dateModified: data.updated.toISOString(),
+    author: { '@id': AUTHOR.id },
+    publisher: { '@id': AUTHOR.id },
+    inLanguage: 'fr-FR',
+    articleSection: cats.map(c => c!.name),
+    ...(image ? { image: { '@id': `${url}#primaryimage` } } : {}),
+    timeRequired: `PT${minutes}M`,
+    wordCount: countWords(entry.body),
+  });
+  if (image) schema.push({ '@type': 'ImageObject', '@id': `${url}#primaryimage`, url: absolute(image.src), contentUrl: absolute(image.src), width: image.width, height: image.height });
+}
+---
+<Base
+  title={title}
+  description={data.description}
+  path={path}
+  type={post ? 'article' : 'website'}
+  image={image}
+  published={post ? data.date : undefined}
+  modified={post ? data.updated : undefined}
+  schema={schema}
+>
+  <div class={`wrap article-layout${headings.length > 1 ? ' has-toc' : ''}`}>
+    <article class="article" data-pagefind-body>
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-pagefind-ignore>
+          <a href="/">Accueil</a>
+          {main && <><span aria-hidden="true">/</span><a href={categoryUrl(main)}>{main.name}</a></>}
+        </nav>
+        <h1 data-pagefind-meta="title">{data.title}</h1>
+        <ul class="article-meta" data-pagefind-ignore>
+          <li><span>Publié le</span> <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></li>
+          <li><span>Mis à jour le</span> <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></li>
+          <li>{minutes} min de lecture</li>
+          {cats.length > 0 && <li>{cats.map((c, i) => <>{i > 0 && ', '}<a href={categoryUrl(c!)}>{c!.name}</a></>)}</li>}
+        </ul>
+        {image && (
+          <img class="article-hero" src={image.src} alt={image.alt} width={image.width ?? undefined} height={image.height ?? undefined} decoding="async" fetchpriority="high" data-pagefind-meta="image[src]" />
+        )}
+      </header>
+      <Toc headings={headings} minutes={minutes} variant="inline" />
+      {kind === 'page' && <ReadOnlyNote />}
+      <div class="prose">
+        <Content />
+      </div>
+      {post && <VideoFacade />}
+      {post && <SeriesNav slug={entry.id} />}
+      {post && <AuthorBox />}
+    </article>
+    {headings.length > 1 && (
+      <aside class="article-aside">
+        <div class="aside-sticky">
+          <Toc headings={headings} minutes={minutes} variant="side" />
+          {post && <ConsultingCta />}
+        </div>
+      </aside>
+    )}
+  </div>
+</Base>

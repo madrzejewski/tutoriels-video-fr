@@ -1,0 +1,69 @@
+{
+  "title": "Tutoriels vidéo Linux et serveurs",
+  "intro": "<p>J’ai lancé Tutoriels-Video en 2009 pour apprendre l’informatique en vidéo, gratuitement. Les tutos sur Linux et l’administration de serveurs ont été revus en 2026 : les commandes, les paquets et les versions sont à jour, et chaque article garde sa vidéo d’origine.</p>",
+  "sections": [
+    {
+      "title": "Administrer un serveur dédié sous Debian",
+      "intro": "La série la plus complète du site. On part d’un serveur tout neuf et on va jusqu’aux sauvegardes et à la surveillance, en passant par le web, le mail et la sécurité. Tout est à jour pour Debian 13.",
+      "posts": [
+        "installation-et-configuration-dun-serveur-dedie-debia",
+        "se-connecter-en-ssh-a-un-serveur-dedie-ov",
+        "connexion-ssh-sans-mot-passe-keygen",
+        "apprendre-a-utiliser-lediteur-vi",
+        "installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie",
+        "installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn",
+        "installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier",
+        "securiser-son-serveur-dedie-avec-iptables-fail2ban-et-rkhunter",
+        "securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp",
+        "ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur",
+        "surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc"
+      ],
+      "html": ""
+    },
+    {
+      "title": "Découvrir la console Linux",
+      "intro": "Trois tutos pour ne plus avoir peur du terminal : se repérer dans l’arborescence, les commandes de base, puis les processus, la recherche et les pipes.",
+      "posts": [
+        "decouverte-de-la-console-sous-ubuntu",
+        "quelques-commandes-indispensables-sur-unix",
+        "quelques-commandes-unix-avancees"
+      ],
+      "html": ""
+    },
+    {
+      "title": "Ubuntu pour les débutants",
+      "intro": "Le guide pour passer de Windows à Ubuntu : installation, logiciels, mises à jour et personnalisation. Le sommaire complet est dans le guide.",
+      "posts": [
+        "guide-videos-dubuntu-pour-les-debutants",
+        "installation-basique-dubuntu-2",
+        "installer-ubuntu-tout-en-conservant-windows-dual-boot",
+        "installer-des-logiciels-sur-ubuntu",
+        "mettre-a-jour-ces-logiciels-sur-ubuntu",
+        "lancer-ubuntu-dans-windows-avec-virtualbox",
+        "editer-un-fichier-en-mode-administrateur-sur-ubuntu"
+      ],
+      "html": ""
+    },
+    {
+      "title": "Et aussi",
+      "intro": "",
+      "posts": [
+        "introduction-a-mysql-quelques-requetes-de-base",
+        "quelques-astuces-pour-rendre-votre-site-internet-plus-rapide",
+        "personnaliser-laffichage-son-ftp",
+        "comment-faire-un-serveur-upnp-avec-mediatomb",
+        "installation-et-configuration-dun-serveur-freenas",
+        "controler-un-ordinateur-a-distance-grace-a-vnc",
+        "installer-linux-sur-une-cle-usb"
+      ],
+      "html": ""
+    },
+    {
+      "title": "Qui écrit ces tutos ?",
+      "intro": "",
+      "posts": [],
+      "html": "<p>Je suis Alexis Madrzejewski. J’ai commencé ce site au lycée, et l’administration Linux est devenue mon métier depuis : j’ai passé treize ans chez un hébergeur web, du support technique à l’exploitation de ses plateformes. Mon parcours et mes articles techniques sont sur <a href=\"https://madrzejewski.com/\">madrzejewski.com</a>, avec mes <a href=\"https://madrzejewski.com/consulting/\">prestations d’administration de serveurs Linux, d’automatisation et d’infogérance</a>.</p>"
+    }
+  ],
+  "updated": "2026-11-30T08:53:15Z"
+}

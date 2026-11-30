@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Comment graver une image iso ? (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Comment graver une image iso ? », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/comment-graver-une-image-iso/">https://www.tutoriels-video.fr/comment-graver-une-image-iso/</a></li>
+<li>Publié le : 2010-07-11T19:17:14</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T10:10:47</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : big-tuto, CDBurnerXP, disque, 253, 254, 260, 256, 259, 48, 11</li>
+<li>Identifiant WordPress : 610, slug : comment-graver-une-image-iso</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Comment graver une image iso ?</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce tutoriel vidéo, vous allez apprendre à <strong>graver</strong> une « <strong>image iso</strong> » en utilisant un logiciel sur Windows. Cela va nous permettre de créer un<strong> CD d&rsquo;installation</strong> pour une distribution linux comme Ubuntu.</p>
+<p>Avant de commencer, il semble nécessaire de définir le terme « d&rsquo;image iso » qui peut paraitre compliqué pour les néophytes. Une image disque est un <strong>fichier archive </strong>proposant la copie conforme d&rsquo;un disque optique (CD). Il existe plusieurs formats « d&rsquo;images disques » mais l&rsquo;un des plus connus est l&rsquo;<strong>iso</strong>, d&rsquo;ou le terme d&rsquo;image iso, c&rsquo;est pour cela qu&rsquo;on fait l&rsquo;équivalence entre image disque et image iso.<br />
+Pour créer un <strong>CD d&rsquo;installation d&rsquo;ubuntu</strong>, il faut télécharger l&rsquo;image iso du CD sur le site officiel et la gravé. Mais on ne grave pas une image iso n&rsquo;importe comment, il faut un <strong>logiciel spécial</strong>.<br />
+En effet, une erreur courante est d&rsquo;extraire l&rsquo;image iso (qui est une archive, comparable à un fichier .zip ou .rar) et ensuite de graver les fichiers extraits mais cette méthode ne fonctionne pas.</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Comment graver une image ISO - Tutoriel vidéo" width="500" height="375" src="https://www.youtube.com/embed/64oJ16I9W3o?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="https://www.youtube.com/watch?v=64oJ16I9W3o">Regarder sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xdz2xd_tutoriel-video-comment-graver-une-i_tech">Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Graver-Iso.avi">Télécharger la vidéo</a></em></div>
+<p>Dans la vidéo, je suis partie du principe que vous êtes un utilisateur Windows et que vous souhaitez créer un CD d&rsquo;installation d&rsquo;ubuntu à partir de l&rsquo;image ISO. Dans la vidéo j&rsquo;ai pris l&rsquo;exemple d&rsquo;une distribution Linux mais cela reste valable pour d&rsquo;autres « images iso ».</p>
+<p>En résumé, pour graver une image iso il faut :</p>
+<ol>
+<li><strong>Télécharger l&rsquo;image iso</strong> de ce que vous souhaitez. Dans le cadre de ce tutoriel, on utilise une image d&rsquo;ubuntu donc on va sur le <a title="ubuntu téléchargement" href="http://www.ubuntu-fr.org/telechargement" target="_blank">site officiel</a>. Il faut faire bien attention à prendre la bonne version, c&rsquo;est à dire 32 ou 64 bits. D&rsquo;une manière générale, si votre <strong>ordinateur est récent</strong>, il y a fort à parier qu&rsquo;il possède un processeur <strong>64 bits</strong>. Dans le doute, vous pouvez toujours regarder sur internet en faisant une petite recherche sur google. De toute manière, si vous vous trompez ça devrait vous afficher une erreur lors de l&rsquo;installation d&rsquo;ubuntu.</li>
+<li>Avant de graver l&rsquo;image disque, on peut <strong>vérifier l&rsquo;intégrité</strong> de l&rsquo;image ISO précédemment télécharger en comparant son <strong>empreinte MD5</strong> à celle que propose le site d&rsquo;ubuntu. Pour cela, on peut utiliser un logiciel comme <a title="mst md5" href="http://www.infos-du-net.com/telecharger/mst-md5-checksum,0301-7228.html" target="_blank">MST MD5 disponible ici</a>. C&rsquo;est une étape optionnelle mais ça peut vous éviter de jeter un CD vierge à cause d&rsquo;une image corrompue.</li>
+<li>Ensuite il faut télécharger et installer le logiciel qui permet de graver des images disques, dans notre cas il s&rsquo;agit de <strong>CDBurnerXP</strong> qui est disponible sur le <a href="https://www.clubic.com/telecharger-fiche18424-cdburnerxp-pro.html" target="_blank">site de Clubic</a>. Ce logiciel est gratuit et disponible sur quasiment toutes les versions de windows qui existent.</li>
+<li>Enfin, on lance <strong>CDBurnerXP</strong> et on choisit l&rsquo;option « Graver une image iso » puis on charge l&rsquo;image iso d&rsquo;ubuntu dans le logiciel et on lance la gravure.</li>
+</ol>
+<p>Je pense avoir tout dit, néanmoins si vous avez des questions je vous recommande de faire un tour <a href="https://www.tutoriels-video.fr/forum/" target="_self">sur le forum</a> étant donné que je risque d&rsquo;être débordé avec les commentaires sur le blog 🙂 .</p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+<p><em>(Image à la une : <a href="http://fr.freeimages.com/photo/dvds-1-1427038">DVD 1</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce tutoriel vidéo, vous allez apprendre à &lt;strong&gt;graver&lt;/strong&gt; une &quot;&lt;strong&gt;image iso&lt;/strong&gt;&quot; en utilisant un logiciel sur Windows. Cela va nous permettre de créer un&lt;strong&gt; CD d&#x27;installation&lt;/strong&gt; pour une distribution linux comme Ubuntu.
+
+Avant de commencer, il semble nécessaire de définir le terme &quot;d&#x27;image iso&quot; qui peut paraitre compliqué pour les néophytes. Une image disque est un &lt;strong&gt;fichier archive &lt;/strong&gt;proposant la copie conforme d&#x27;un disque optique (CD). Il existe plusieurs formats &quot;d&#x27;images disques&quot; mais l&#x27;un des plus connus est l&#x27;&lt;strong&gt;iso&lt;/strong&gt;, d&#x27;ou le terme d&#x27;image iso, c&#x27;est pour cela qu&#x27;on fait l&#x27;équivalence entre image disque et image iso.
+Pour créer un &lt;strong&gt;CD d&#x27;installation d&#x27;ubuntu&lt;/strong&gt;, il faut télécharger l&#x27;image iso du CD sur le site officiel et la gravé. Mais on ne grave pas une image iso n&#x27;importe comment, il faut un &lt;strong&gt;logiciel spécial&lt;/strong&gt;.
+En effet, une erreur courante est d&#x27;extraire l&#x27;image iso (qui est une archive, comparable à un fichier .zip ou .rar) et ensuite de graver les fichiers extraits mais cette méthode ne fonctionne pas.
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=64oJ16I9W3o[/embed]
+&lt;em&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=64oJ16I9W3o&quot;&gt;Regarder sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xdz2xd_tutoriel-video-comment-graver-une-i_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Graver-Iso.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+Dans la vidéo, je suis partie du principe que vous êtes un utilisateur Windows et que vous souhaitez créer un CD d&#x27;installation d&#x27;ubuntu à partir de l&#x27;image ISO. Dans la vidéo j&#x27;ai pris l&#x27;exemple d&#x27;une distribution Linux mais cela reste valable pour d&#x27;autres &quot;images iso&quot;.
+
+En résumé, pour graver une image iso il faut :
+&lt;ol&gt;
+	&lt;li&gt;&lt;strong&gt;Télécharger l&#x27;image iso&lt;/strong&gt; de ce que vous souhaitez. Dans le cadre de ce tutoriel, on utilise une image d&#x27;ubuntu donc on va sur le &lt;a title=&quot;ubuntu téléchargement&quot; href=&quot;http://www.ubuntu-fr.org/telechargement&quot; target=&quot;_blank&quot;&gt;site officiel&lt;/a&gt;. Il faut faire bien attention à prendre la bonne version, c&#x27;est à dire 32 ou 64 bits. D&#x27;une manière générale, si votre &lt;strong&gt;ordinateur est récent&lt;/strong&gt;, il y a fort à parier qu&#x27;il possède un processeur &lt;strong&gt;64 bits&lt;/strong&gt;. Dans le doute, vous pouvez toujours regarder sur internet en faisant une petite recherche sur google. De toute manière, si vous vous trompez ça devrait vous afficher une erreur lors de l&#x27;installation d&#x27;ubuntu.&lt;/li&gt;
+	&lt;li&gt;Avant de graver l&#x27;image disque, on peut &lt;strong&gt;vérifier l&#x27;intégrité&lt;/strong&gt; de l&#x27;image ISO précédemment télécharger en comparant son &lt;strong&gt;empreinte MD5&lt;/strong&gt; à celle que propose le site d&#x27;ubuntu. Pour cela, on peut utiliser un logiciel comme &lt;a title=&quot;mst md5&quot; href=&quot;http://www.infos-du-net.com/telecharger/mst-md5-checksum,0301-7228.html&quot; target=&quot;_blank&quot;&gt;MST MD5 disponible ici&lt;/a&gt;. C&#x27;est une étape optionnelle mais ça peut vous éviter de jeter un CD vierge à cause d&#x27;une image corrompue.&lt;/li&gt;
+	&lt;li&gt;Ensuite il faut télécharger et installer le logiciel qui permet de graver des images disques, dans notre cas il s&#x27;agit de &lt;strong&gt;CDBurnerXP&lt;/strong&gt; qui est disponible sur le &lt;a href=&quot;http://www.clubic.com/telecharger-fiche18424-cdburnerxp-pro.html&quot; target=&quot;_blank&quot;&gt;site de Clubic&lt;/a&gt;. Ce logiciel est gratuit et disponible sur quasiment toutes les versions de windows qui existent.&lt;/li&gt;
+	&lt;li&gt;Enfin, on lance &lt;strong&gt;CDBurnerXP&lt;/strong&gt; et on choisit l&#x27;option &quot;Graver une image iso&quot; puis on charge l&#x27;image iso d&#x27;ubuntu dans le logiciel et on lance la gravure.&lt;/li&gt;
+&lt;/ol&gt;
+Je pense avoir tout dit, néanmoins si vous avez des questions je vous recommande de faire un tour &lt;a href=&quot;https://www.tutoriels-video.fr/forum/&quot; target=&quot;_self&quot;&gt;sur le forum&lt;/a&gt; étant donné que je risque d&#x27;être débordé avec les commentaires sur le blog :) .
+
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;http://fr.freeimages.com/photo/dvds-1-1427038&quot;&gt;DVD 1&lt;/a&gt;)&lt;/em&gt;</pre>
+</body>
+</html>

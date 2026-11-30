@@ -1,0 +1,88 @@
+---
+/*
+ * Sommaire généré à partir des titres h2 et h3 de l'article.
+ * - mobile : barre collante en haut de l'écran, qui affiche la section en
+ *   cours et se déplie au toucher ;
+ * - bureau : colonne collante à droite, avec la section en cours surlignée et
+ *   une barre de progression de lecture.
+ * Le composant est placé deux fois (variant inline et side) ; le script n'est
+ * inclus qu'une fois par Astro. Le surlignage (scroll spy) est le seul JavaScript des articles. Sans JS, les
+ * deux sommaires restent de simples listes de liens.
+ */
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[]; minutes: number; variant: 'inline' | 'side' }
+const { headings, minutes, variant } = Astro.props;
+const items = headings.filter(h => h.depth === 2 || h.depth === 3);
+const list = items.map(h => ({ ...h, cls: `toc-d${h.depth}` }));
+---
+{items.length > 1 && variant === 'inline' && (
+    <details class="toc toc-inline" data-toc data-toc-details data-pagefind-ignore>
+      <summary>
+        <span class="toc-label">Sommaire</span>
+        <span class="toc-current" data-toc-current></span>
+        <span class="toc-progress" aria-hidden="true"><span data-toc-progress></span></span>
+      </summary>
+      <ol>{list.map(h => <li class={h.cls}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </details>
+)}
+{items.length > 1 && variant === 'side' && (
+    <nav class="toc toc-side" aria-label="Sommaire" data-toc data-pagefind-ignore>
+      <p class="toc-title">Sommaire <span>{minutes} min de lecture</span></p>
+      <span class="toc-progress" aria-hidden="true"><span data-toc-progress></span></span>
+      <ol data-toc-scroll>{list.map(h => <li class={h.cls}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </nav>
+)}
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a[href^="#"]')];
+  if (links.length) {
+    const ids = [...new Set(links.map(a => decodeURIComponent(a.hash.slice(1))))];
+    const headings = ids.map(id => document.getElementById(id)).filter((h): h is HTMLElement => Boolean(h));
+    const current = document.querySelector<HTMLElement>('[data-toc-current]');
+    const details = document.querySelector<HTMLDetailsElement>('[data-toc-details]');
+    const bars = [...document.querySelectorAll<HTMLElement>('[data-toc-progress]')];
+    const scroller = document.querySelector<HTMLElement>('[data-toc-scroll]');
+    const article = document.querySelector<HTMLElement>('.prose');
+    let active: string | null = null;
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      // Section en cours : le dernier titre passé sous le haut de l'écran
+      // (marge pour la barre collante du mobile).
+      const line = Math.min(140, window.innerHeight * 0.25);
+      let id = '';
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top - line <= 0) id = h.id;
+        else break;
+      }
+      if (id !== active) {
+        active = id;
+        for (const a of links) {
+          const on = decodeURIComponent(a.hash.slice(1)) === id;
+          if (on) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        }
+        if (current) current.textContent = id ? (links.find(a => decodeURIComponent(a.hash.slice(1)) === id)?.textContent ?? '') : '';
+        const side = scroller?.querySelector<HTMLElement>('a[aria-current]');
+        if (side && scroller) {
+          const top = side.offsetTop - scroller.clientHeight / 2;
+          scroller.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+      if (article) {
+        const r = article.getBoundingClientRect();
+        const done = Math.min(1, Math.max(0, (window.innerHeight * 0.5 - r.top) / r.height));
+        for (const bar of bars) bar.style.transform = `scaleX(${done})`;
+      }
+    };
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule, { passive: true });
+    update();
+    // Sur mobile, le sommaire se replie une fois la section choisie.
+    details?.addEventListener('click', event => {
+      if ((event.target as HTMLElement).closest('a')) details.open = false;
+    });
+  }
+</script>

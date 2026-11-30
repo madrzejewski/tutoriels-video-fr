@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Se connecter en SSH à un serveur dédié (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Se connecter en SSH à un serveur dédié », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/">https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/</a></li>
+<li>Publié le : 2011-08-13T10:27:54</li>
+<li>Dernière modification avant la mise à jour : 2016-07-09T09:03:40</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : astuces, connexion, debian, 380, 384, 378, 381, 383, 376, 377</li>
+<li>Identifiant WordPress : 1449, slug : se-connecter-en-ssh-a-un-serveur-dedie-ov</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Se connecter en SSH à un serveur dédié</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/#Choix_du_serveur_dedie_et_de_la_distribution" >Choix du serveur dédié et de la distribution</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/#Premiere_connexion_en_ssh" >Première connexion en ssh</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/#Mise_a_jour_du_serveur" >Mise à jour du serveur</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/#Changer_de_noyau" >Changer de noyau</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-5" href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/#Ajout_dun_utilisateur_et_changement_de_mot_de_passe" >Ajout d&rsquo;un utilisateur et changement de mot de passe</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-6" href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/#Securiser_SSH" >Sécuriser SSH</a></li></ul></nav></div>
+<p>Dans ce premier tutoriel vidéo consacré à l&rsquo;<a title="Sommaire des tutoriels sur les serveurs dédiés" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debian/">installation et la configuration d&rsquo;un serveur dédié</a>, nous allons voir les bases, c&rsquo;est-à-dire :</p>
+<ul>
+<li>Choisir et commander un serveur dédié (exemple d&rsquo;ovh et des offres Kimsufi)</li>
+<li>Se connecter en SSH à son serveur</li>
+<li>Mettre à jour son système</li>
+<li>Ajouter des utilisateurs et changer le mot de passe Root</li>
+<li>Changer de noyau (facultatif)</li>
+<li>Sécuriser SSH (changement de port et blocage du login root)</li>
+<li>Des tas de petites astuces et conseils</li>
+</ul>
+<p>Voici la vidéo, garder en tête que les temps de chargement sont coupés et n&rsquo;hésitez pas à passer en pleine écran avec la HD :</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Connexion en SSH sur un serveur dédié" width="500" height="375" src="https://www.youtube.com/embed/H6rlUMQHlXg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_connexion_ssh.mp4">Télécharger la vidéo</a> &#8211; <a href="https://www.youtube.com/watch?v=H6rlUMQHlXg">Voir sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xkck59_tutoriel-video-connexion-en-ssh-sur-un-serveur-dedie_tech">Voir sur Dailymoton</a></em>
+</div>
+<p>J&rsquo;espère que le tutoriel vidéo vous aura plus, mais un petit résumé avec du texte ne fera pas de mal :</p>
+<h3><span class="ez-toc-section" id="Choix_du_serveur_dedie_et_de_la_distribution"></span>Choix du serveur dédié et de la distribution<span class="ez-toc-section-end"></span></h3>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/debian_server_dedie_tuto.png"><img loading="lazy" decoding="async" class="alignright size-full wp-image-1472" title="debian_server_dedie_tuto" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/debian_server_dedie_tuto.png" alt="" width="100" height="132" /></a>Lorsqu&rsquo;on choisit un serveur dédié, on doit penser à plusieurs choses : quel type de serveur prendre (choix du processeur, ram, disque dur) et quel type de distribution prendre (un windows serveur, Ubuntu server, Debian). Dans mon cas et comme c&rsquo;est mon premier serveur dédié, destiné à héberger tous mes sites avec un traffic assez faible, le choix du serveur était vite fait : le moins cher (un Kimsufi de chez OVH). Ensuite au niveau de la distribution, je connaissais bien Ubuntu puisque je l&rsquo;utilise tous les jours sur mon PC, mais j&rsquo;ai préféré prendre une Debian où j&rsquo;ai plus de liberté que sur Ubuntu et puis c&rsquo;est plus stable (en plus il y a des tonnes de tutoriel sur cette distribution).</p>
+<h3><span class="ez-toc-section" id="Premiere_connexion_en_ssh"></span>Première connexion en ssh<span class="ez-toc-section-end"></span></h3>
+<p>Une des choses les plus importantes c&rsquo;est se connecter à son serveur pour l&rsquo;administrer. Malheureusement, comme vous l&rsquo;avez certainement compris, il n&rsquo;y a pas d&rsquo;interface graphique et on est obligé de passer par des <strong>lignes de commandes</strong> (avec le temps on apprécie de plus en plus 🙂 ). Pour se connecter on utilise un protocole sécurisé (basé sur la <a href="https://fr.wikipedia.org/wiki/Cryptographie_asym%C3%A9trique">cryptographie asymétrique</a> pour ceux que ça intéresse). Sur Linux et sur Mac, <strong>SSH</strong> est installé par défaut dans la console, mais sur Windows vous devez passer par un logiciel comme <a href="https://www.putty.org/">putty</a> (voici un lien pour un <a href="http://www.cent20.net/spip.php?article252">tutoriel</a>).</p>
+<p>Pour une première connexion voici ce qu&rsquo;il faut taper dans la console (ensuite n&rsquo;oubliez pas d&rsquo;entrer votre mot de passe fourni par email) :</p>
+<span class="pastacode_message">Première connexion</span>
+<h3><span class="ez-toc-section" id="Mise_a_jour_du_serveur"></span>Mise à jour du serveur<span class="ez-toc-section-end"></span></h3>
+<p>Une fois connecté à votre machine, la première chose que vous pouvez faire c&rsquo;est mettre à jour votre système. Pour cela, il faut d’abord rechercher les mises à jour disponibles avec <strong>apt-get update</strong> et ensuite les installer avec <strong>apt-get upgrade</strong> . N&rsquo;oubliez pas que c&rsquo;est quelques choses à faire <strong>très régulièrement</strong> si vous voulez conserver un système à jour et donc plus sûr !</p>
+<h3><span class="ez-toc-section" id="Changer_de_noyau"></span>Changer de noyau<span class="ez-toc-section-end"></span></h3>
+<p>Comme je l&rsquo;ai expliqué dans la vidéo, sur les serveurs <strong>Kimsufi</strong> (du moins lorsque j&rsquo;écris ces lignes), la distribution que vous installez possède un noyau qui a été modifié par OVH. Malheureusement ça nous restreint, notamment au niveau du Firewall Iptables. Pour résoudre ce problème, le plus simple est d&rsquo;installer un <strong>noyau non modifié</strong>.</p>
+<span class="pastacode_message">Installation d&#039;un nouveau noyau</span>
+<p>La première ligne permet de savoir quel noyau linux vous possédez actuellement, la 2eme permet d&rsquo;installer un noyau de base, la 3e permet de sauvegarder le fichier de configuration de grub dans le répertoire root, la 4e permet de générer une nouvelle configuration pour grub (avec le nouveau noyau), la 5e permet de dire à grub de démarrer sur le nouveau noyau, la 6e met à jour la configuration de grub et enfin on reboot et vérifie que le nouveau noyau est bien pris en compte.</p>
+<h3><span class="ez-toc-section" id="Ajout_dun_utilisateur_et_changement_de_mot_de_passe"></span>Ajout d&rsquo;un utilisateur et changement de mot de passe<span class="ez-toc-section-end"></span></h3>
+<p>Pour créer un utilisateur on utilise la commande <strong>adduser nom_utilisateur</strong> et on renseigne ces infos comme le mot de passe (le reste importe peu). Pour changer le mot de passe d&rsquo;un utilisateur système, on utilise la commande <strong>passwd nom_utilisateur</strong>. Je vous recommande fortement de changer le mot de passe Root (passwd root).</p>
+<h3><span class="ez-toc-section" id="Securiser_SSH"></span>Sécuriser SSH<span class="ez-toc-section-end"></span></h3>
+<p><img loading="lazy" decoding="async" class="size-medium wp-image-1532 alignleft" title="secure" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/secure-201x300.jpg" alt="" width="135" height="201" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/secure-201x300.jpg 201w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/secure-560x833.jpg 560w" sizes="auto, (max-width: 135px) 100vw, 135px" />Par défaut ssh est un protocole sécurisé, mais comme on le dit l&rsquo;erreur est entre la chaise et le clavier :p. Pour <strong>sécuriser ssh</strong>, vous devez modifier le fichier <strong>/etc/ssh/sshd_config</strong> et <strong>changer le port</strong> (par défaut sur 22), véfifier que vous êtes bien en <strong>protocole 2</strong>, désactiver le login Root avec <strong>PermitRootLogin</strong> placé à « No » et faire une liste des utilisateurs autorisés à se connecter en ssh avec <strong>AllowUsers</strong> (vous pouvez mettre l&rsquo;utilisateur que vous avez créé précédemment).</p>
+<p>Pourquoi faire tout ça ? Tout simplement pour éviter les attaques par <strong>brute force</strong>, la première chose que chercherons les pirates, c&rsquo;est de se connecter en tant que root sur le port 22 de votre machine, en essayant tout les mots de passe possible. On leurs rend la chose plus compliqué en changeant tout ça et même s&rsquo;ils trouvent le mot de passe de votre utilisateur, ils n&rsquo;auront pas les droits de root !</p>
+<p>Plus tard on verra comment bannir les adresses ip qui tente de se connecter 3 fois de suites avec un mot de passe erroné grâce à fail2ban.</p>
+<p>Le tutoriel est terminé, si vous voulez voir la suite je vous conseille la seconde vidéo qui explique comment <a href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/">installer un serveur apache avec php, mysql et phpmyadmin</a>. Si vous avez des remarques ou des questions, vous pouvez toujours laisser un commentaire en bas :-). N&rsquo;oubliez pas de rejoindre la <a href="https://www.facebook.com/tutorielvideo">page facebook</a> et partager cet article si ce n&rsquo;est pas déjà fait !</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce premier tutoriel vidéo consacré à l&#x27;&lt;a title=&quot;Sommaire des tutoriels sur les serveurs dédiés&quot; href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debian/&quot;&gt;installation et la configuration d&#x27;un serveur dédié&lt;/a&gt;, nous allons voir les bases, c&#x27;est-à-dire :
+
+&lt;ul&gt;
+	&lt;li&gt;Choisir et commander un serveur dédié (exemple d&#x27;ovh et des offres Kimsufi)&lt;/li&gt;
+	&lt;li&gt;Se connecter en SSH à son serveur&lt;/li&gt;
+	&lt;li&gt;Mettre à jour son système&lt;/li&gt;
+	&lt;li&gt;Ajouter des utilisateurs et changer le mot de passe Root&lt;/li&gt;
+	&lt;li&gt;Changer de noyau (facultatif)&lt;/li&gt;
+	&lt;li&gt;Sécuriser SSH (changement de port et blocage du login root)&lt;/li&gt;
+	&lt;li&gt;Des tas de petites astuces et conseils&lt;/li&gt;
+&lt;/ul&gt;
+
+Voici la vidéo, garder en tête que les temps de chargement sont coupés et n&#x27;hésitez pas à passer en pleine écran avec la HD :
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=H6rlUMQHlXg[/embed]
+&lt;em&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tutoriel_connexion_ssh.mp4&quot;&gt;Télécharger la vidéo&lt;/a&gt; - &lt;a href=&quot;https://www.youtube.com/watch?v=H6rlUMQHlXg&quot;&gt;Voir sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xkck59_tutoriel-video-connexion-en-ssh-sur-un-serveur-dedie_tech&quot;&gt;Voir sur Dailymoton&lt;/a&gt;&lt;/em&gt;
+&lt;/div&gt;
+J&#x27;espère que le tutoriel vidéo vous aura plus, mais un petit résumé avec du texte ne fera pas de mal :
+
+&lt;h3&gt;Choix du serveur dédié et de la distribution&lt;/h3&gt;
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/debian_server_dedie_tuto.png&quot;&gt;&lt;img class=&quot;alignright size-full wp-image-1472&quot; title=&quot;debian_server_dedie_tuto&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/debian_server_dedie_tuto.png&quot; alt=&quot;&quot; width=&quot;100&quot; height=&quot;132&quot; /&gt;&lt;/a&gt;Lorsqu&#x27;on choisit un serveur dédié, on doit penser à plusieurs choses : quel type de serveur prendre (choix du processeur, ram, disque dur) et quel type de distribution prendre (un windows serveur, Ubuntu server, Debian). Dans mon cas et comme c&#x27;est mon premier serveur dédié, destiné à héberger tous mes sites avec un traffic assez faible, le choix du serveur était vite fait : le moins cher (un Kimsufi de chez OVH). Ensuite au niveau de la distribution, je connaissais bien Ubuntu puisque je l&#x27;utilise tous les jours sur mon PC, mais j&#x27;ai préféré prendre une Debian où j&#x27;ai plus de liberté que sur Ubuntu et puis c&#x27;est plus stable (en plus il y a des tonnes de tutoriel sur cette distribution).
+
+&lt;h3&gt;Première connexion en ssh&lt;/h3&gt;
+
+Une des choses les plus importantes c&#x27;est se connecter à son serveur pour l&#x27;administrer. Malheureusement, comme vous l&#x27;avez certainement compris, il n&#x27;y a pas d&#x27;interface graphique et on est obligé de passer par des &lt;strong&gt;lignes de commandes&lt;/strong&gt; (avec le temps on apprécie de plus en plus :) ). Pour se connecter on utilise un protocole sécurisé (basé sur la &lt;a href=&quot;http://fr.wikipedia.org/wiki/Cryptographie_asym%C3%A9trique&quot;&gt;cryptographie asymétrique&lt;/a&gt; pour ceux que ça intéresse). Sur Linux et sur Mac, &lt;strong&gt;SSH&lt;/strong&gt; est installé par défaut dans la console, mais sur Windows vous devez passer par un logiciel comme &lt;a href=&quot;http://www.putty.org/&quot;&gt;putty&lt;/a&gt; (voici un lien pour un &lt;a href=&quot;http://www.cent20.net/spip.php?article252&quot;&gt;tutoriel&lt;/a&gt;).
+
+Pour une première connexion voici ce qu&#x27;il faut taper dans la console (ensuite n&#x27;oubliez pas d&#x27;entrer votre mot de passe fourni par email) :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Première connexion&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+ssh root@adresse-ip-de-votre-serveur -p 22
+# Exemple
+ssh <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="394b56564d79000d170b0a170b0c0d170d0d">[email&#160;protected]</a> -p 22
+[/pastacode]
+
+&lt;h3&gt;Mise à jour du serveur&lt;/h3&gt;
+
+Une fois connecté à votre machine, la première chose que vous pouvez faire c&#x27;est mettre à jour votre système. Pour cela, il faut d’abord rechercher les mises à jour disponibles avec &lt;strong&gt;apt-get update&lt;/strong&gt; et ensuite les installer avec &lt;strong&gt;apt-get upgrade&lt;/strong&gt; . N&#x27;oubliez pas que c&#x27;est quelques choses à faire &lt;strong&gt;très régulièrement&lt;/strong&gt; si vous voulez conserver un système à jour et donc plus sûr !
+
+&lt;h3&gt;Changer de noyau&lt;/h3&gt;
+
+Comme je l&#x27;ai expliqué dans la vidéo, sur les serveurs &lt;strong&gt;Kimsufi&lt;/strong&gt; (du moins lorsque j&#x27;écris ces lignes), la distribution que vous installez possède un noyau qui a été modifié par OVH. Malheureusement ça nous restreint, notamment au niveau du Firewall Iptables. Pour résoudre ce problème, le plus simple est d&#x27;installer un &lt;strong&gt;noyau non modifié&lt;/strong&gt;.
+
+[pastacode lang=&quot;bash&quot; message=&quot;Installation d&#x27;un nouveau noyau&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+uname -a
+apt-get install linux-image-2.6-amd64
+cp /boot/grub/grub.cfg /root
+grub-mkconfig &gt; /boot/grub/grub.cfg
+vi /etc/default/grub   (remplacer 0 par 1 à default)
+update-grub
+reboot
+uname -a
+[/pastacode]
+
+La première ligne permet de savoir quel noyau linux vous possédez actuellement, la 2eme permet d&#x27;installer un noyau de base, la 3e permet de sauvegarder le fichier de configuration de grub dans le répertoire root, la 4e permet de générer une nouvelle configuration pour grub (avec le nouveau noyau), la 5e permet de dire à grub de démarrer sur le nouveau noyau, la 6e met à jour la configuration de grub et enfin on reboot et vérifie que le nouveau noyau est bien pris en compte.
+
+&lt;h3&gt;Ajout d&#x27;un utilisateur et changement de mot de passe&lt;/h3&gt;
+
+Pour créer un utilisateur on utilise la commande &lt;strong&gt;adduser nom_utilisateur&lt;/strong&gt; et on renseigne ces infos comme le mot de passe (le reste importe peu). Pour changer le mot de passe d&#x27;un utilisateur système, on utilise la commande &lt;strong&gt;passwd nom_utilisateur&lt;/strong&gt;. Je vous recommande fortement de changer le mot de passe Root (passwd root).
+
+&lt;h3&gt;Sécuriser SSH&lt;/h3&gt;
+
+&lt;img class=&quot;size-medium wp-image-1532 alignleft&quot; title=&quot;secure&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/secure-201x300.jpg&quot; alt=&quot;&quot; width=&quot;135&quot; height=&quot;201&quot; /&gt;Par défaut ssh est un protocole sécurisé, mais comme on le dit l&#x27;erreur est entre la chaise et le clavier :p. Pour &lt;strong&gt;sécuriser ssh&lt;/strong&gt;, vous devez modifier le fichier &lt;strong&gt;/etc/ssh/sshd_config&lt;/strong&gt; et &lt;strong&gt;changer le port&lt;/strong&gt; (par défaut sur 22), véfifier que vous êtes bien en &lt;strong&gt;protocole 2&lt;/strong&gt;, désactiver le login Root avec &lt;strong&gt;PermitRootLogin&lt;/strong&gt; placé à &quot;No&quot; et faire une liste des utilisateurs autorisés à se connecter en ssh avec &lt;strong&gt;AllowUsers&lt;/strong&gt; (vous pouvez mettre l&#x27;utilisateur que vous avez créé précédemment).
+
+Pourquoi faire tout ça ? Tout simplement pour éviter les attaques par &lt;strong&gt;brute force&lt;/strong&gt;, la première chose que chercherons les pirates, c&#x27;est de se connecter en tant que root sur le port 22 de votre machine, en essayant tout les mots de passe possible. On leurs rend la chose plus compliqué en changeant tout ça et même s&#x27;ils trouvent le mot de passe de votre utilisateur, ils n&#x27;auront pas les droits de root !
+
+Plus tard on verra comment bannir les adresses ip qui tente de se connecter 3 fois de suites avec un mot de passe erroné grâce à fail2ban.
+
+Le tutoriel est terminé, si vous voulez voir la suite je vous conseille la seconde vidéo qui explique comment &lt;a href=&quot;https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/&quot;&gt;installer un serveur apache avec php, mysql et phpmyadmin&lt;/a&gt;. Si vous avez des remarques ou des questions, vous pouvez toujours laisser un commentaire en bas :-). N&#x27;oubliez pas de rejoindre la &lt;a href=&quot;http://www.facebook.com/tutorielvideo&quot;&gt;page facebook&lt;/a&gt; et partager cet article si ce n&#x27;est pas déjà fait !</pre>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

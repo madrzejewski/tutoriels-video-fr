@@ -1,0 +1,82 @@
+[
+ {
+  "id": 6,
+  "count": 2,
+  "description": "Autres.",
+  "link": "https://www.tutoriels-video.fr/category/autres/",
+  "name": "Articles",
+  "slug": "autres",
+  "taxonomy": "category",
+  "parent": 0
+ },
+ {
+  "id": 329,
+  "count": 1,
+  "description": "Les tutoriels vidéos qui ne sont pas sur Ubuntu/Linux, ni sur le web dev",
+  "link": "https://www.tutoriels-video.fr/category/autrestuto/",
+  "name": "Autres tutoriels",
+  "slug": "autrestuto",
+  "taxonomy": "category",
+  "parent": 0
+ },
+ {
+  "id": 328,
+  "count": 3,
+  "description": "Tutoriel sur le développement web",
+  "link": "https://www.tutoriels-video.fr/category/webdev/",
+  "name": "Développement web",
+  "slug": "webdev",
+  "taxonomy": "category",
+  "parent": 0
+ },
+ {
+  "id": 55,
+  "count": 26,
+  "description": "Tutoriel Ubuntu",
+  "link": "https://www.tutoriels-video.fr/category/ubuntu/",
+  "name": "Linux &amp; Ubuntu",
+  "slug": "ubuntu",
+  "taxonomy": "category",
+  "parent": 0
+ },
+ {
+  "id": 1,
+  "count": 0,
+  "description": "",
+  "link": "https://www.tutoriels-video.fr/category/autres/non-classe/",
+  "name": "Non classé",
+  "slug": "non-classe",
+  "taxonomy": "category",
+  "parent": 6
+ },
+ {
+  "id": 375,
+  "count": 11,
+  "description": "Les tutoriels sur les serveurs dédiés",
+  "link": "https://www.tutoriels-video.fr/category/serveur_dedie/",
+  "name": "Serveur Dédié",
+  "slug": "serveur_dedie",
+  "taxonomy": "category",
+  "parent": 0
+ },
+ {
+  "id": 4,
+  "count": 27,
+  "description": "Les tutoriels vidéos disponibles.",
+  "link": "https://www.tutoriels-video.fr/category/tutoriel-video/",
+  "name": "Tous les tutoriels vidéos",
+  "slug": "tutoriel-video",
+  "taxonomy": "category",
+  "parent": 0
+ },
+ {
+  "id": 284,
+  "count": 18,
+  "description": "La série de vidéo d'ubuntu pour les débutants",
+  "link": "https://www.tutoriels-video.fr/category/ubuntu/ubuntu-tutoriel-video/",
+  "name": "Ubuntu pour les débutants",
+  "slug": "ubuntu-tutoriel-video",
+  "taxonomy": "category",
+  "parent": 55
+ }
+]

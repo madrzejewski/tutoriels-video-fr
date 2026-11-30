@@ -1,0 +1,29 @@
+---
+// Mention de la mesure d'audience et refus en un clic (pied de page).
+// Le bouton n'apparaît qu'avec JavaScript (sans JS, le script de mesure ne
+// se charge pas non plus).
+import { analytics } from '../data/site';
+const enabled = Boolean(analytics.host && analytics.websiteId);
+---
+{enabled && (
+  <p class="optout" data-optout>
+    Mesure d’audience anonyme avec Umami, sans cookie ni publicité.
+    <button type="button" class="optout-button" data-optout-button hidden>Ne plus être compté</button>
+  </p>
+)}
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-optout]');
+  const button = box?.querySelector<HTMLButtonElement>('[data-optout-button]');
+  if (box && button) {
+    const KEY = 'umami.disabled';
+    const read = () => { try { return Boolean(localStorage.getItem(KEY)); } catch { return false; } };
+    const render = () => { button.textContent = read() ? 'Vous n’êtes plus compté (annuler)' : 'Ne plus être compté'; };
+    button.hidden = false;
+    render();
+    button.addEventListener('click', () => {
+      try { if (read()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, '1'); } catch { /* stockage bloqué */ }
+      render();
+    });
+  }
+</script>

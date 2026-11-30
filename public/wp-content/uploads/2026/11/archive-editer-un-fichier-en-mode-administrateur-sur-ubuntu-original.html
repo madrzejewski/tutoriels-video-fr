@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Éditer un fichier en mode Administrateur sur Ubuntu (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Éditer un fichier en mode Administrateur sur Ubuntu », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/editer-un-fichier-en-mode-administrateur-sur-ubuntu/">https://www.tutoriels-video.fr/editer-un-fichier-en-mode-administrateur-sur-ubuntu/</a></li>
+<li>Publié le : 2010-07-24T10:13:12</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T08:58:10</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : administrateur, big-tuto, éditer, 114</li>
+<li>Identifiant WordPress : 898, slug : editer-un-fichier-en-mode-administrateur-sur-ubuntu</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Éditer un fichier en mode Administrateur sur Ubuntu</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce tutoriel vidéo, vous allez apprendre à éditer un fichier en mode administrateur sur Ubuntu. C&rsquo;est utile car très souvent dans la documentation officielle, on nous demande de modifier des fichiers systèmes qui sont protégés. Le seul moyen de les éditer est de passer en mode administrateur.</p>
+<p>Le hic, c&rsquo;est qu&rsquo;on ne peut pas se mettre en mode administrateur graphiquement, on est quasiment obligé de passer par une console (même si dans la vidéo, je vous montre une méthode graphique qui est déconseillé).</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Comment éditer un fichier en mode administrateur sur Ubuntu - Tutoriel vidéo" width="500" height="375" src="https://www.youtube.com/embed/RferofIY9bQ?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="https://www.youtube.com/watch?v=RferofIY9bQ">Regarder sur Youtube</a> &#8211; a href= »http://www.dailymotion.com/video/xe3aqg_tutoriel-video-editer-un-fichier-en_tech »>Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Editer-Fichier.avi">Télécharger la vidéo</a></em></div>
+<p>Un petit résumé des différentes méthodes :</p>
+<p><strong>1ere méthode (déconseillé) </strong>: la première solution est de lancer le logiciel « gedit » qui nous permet de modifier des fichiers (équivalent du bloc note windows) en mode administrateur graphiquement. Cette méthode est déconseillé car, elle est dangereuse dans le sens où on peut rapidement faire des erreurs. Et faire des erreurs en mode administrateur c&rsquo;est pas cool.</p>
+<p>Pour faire simple, il faut appuer simultanément sur « ALT + F2 »  et taper « gksudo gedit » pour lancer gedit avec les privilèges administrateur. Bien évidemment, vous serez obligé d&rsquo;entrer votre mot de passe.</p>
+<p><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-900" title="gksudo-gedit-altf2" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gksudo-gedit-altf2.jpg" alt="" width="512" height="156" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gksudo-gedit-altf2.jpg 512w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gksudo-gedit-altf2-300x91.jpg 300w" sizes="auto, (max-width: 512px) 100vw, 512px" /><br />
+<strong>2eme méthodes (couramment utilisé)</strong> : la deuxième solution est un bon compromis entre sécurité et simplicité. Elle consiste à lancer gedit en mode console en lui précisant le chemin du fichier à ouvrir. Elle est moins dangereuse car, on précise manuellement le chemin du fichier à éditer et généralement on récupère ce chemin sur la documentation officielle (copier/coller). Voici un exemple de commande à taper dans le terminal :</p>
+<blockquote><p>sudo gedit /chemin/fichier<br />
+<em>(mot de passe)</em></p></blockquote>
+<p>Quelques explications :</p>
+<ol>
+<li>sudo veut dire que la commande va être exécutée en mode administrateur.</li>
+<li>gedit est le nom du logiciel pour éditer des fichiers, il en existe d&rsquo;autres mais c&rsquo;est le plus simple à utiliser. Grâce au « sudo » précédemment, gedit est lancé avec les privilèges administrateurs.</li>
+<li>/chemin/fichier correspond au chemin du fichier à éditer. Généralement ce chemin est donné dans la documentation officielle et il ne reste plus qu&rsquo;à faire un copier/coller.</li>
+<li>Après avoir tapé ces commandes, on nous demande notre mot de passe. Lorsque vous taperez celui-ci, il n&rsquo;apparaitra pas : c&rsquo;est normal (c&rsquo;est une sécurité).</li>
+<li>Enfin, si tout se passe bien gedit se lance en ouvrant le bon fichier en mode admin et il ne vous reste plus qu&rsquo;à faire vos modifications.</li>
+</ol>
+<p style="text-align: center;"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-906" title="gedit-grub" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-grub.jpg" alt="" width="560" height="331" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-grub.jpg 566w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-grub-300x177.jpg 300w" sizes="auto, (max-width: 560px) 100vw, 560px" /><em>(gedit qui modifie le fichier /etc/default/grub)</em></p>
+<p><strong>3eme méthodes (la plus compliquée)</strong> : Jusqu&rsquo;ici on a utilisé gedit qui est un logiciel en mode graphique, c&rsquo;est-à-dire qu&rsquo;il possède une interface et qu&rsquo;il se lance dans une fenêtre indépendante. Or, parfois il arrive qu&rsquo;on n&rsquo;est pas accès à ce genre de logiciel et qu&rsquo;on soit obligé de travailler en mode console, via le terminal. C&rsquo;est le cas par exemple, lorsqu&rsquo;on administre des serveurs ou ce genre de choses.</p>
+<p>La dernière méthode utilise un autre logiciel qui s&rsquo;appelle « nano » et qui est légèrement plus compliqué à utiliser puisque tout se lance en mode console, dans le terminal. Les commandes à taper sont identiques sauf qu&rsquo;on remplace « gedit » par « nano ». Un exemple :</p>
+<blockquote><p>sudo nano /chemin/fichier<br />
+<em>(mot de passe)</em></p></blockquote>
+<p>La seule différence, c&rsquo;est qu&rsquo;on utilise un logiciel différent qui se lance dans le terminal. Voila à quoi ça ressemble :</p>
+<p style="text-align: center;"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-907" title="gedit-nano" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-nano.jpg" alt="" width="560" height="424" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-nano.jpg 565w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-nano-300x227.jpg 300w" sizes="auto, (max-width: 560px) 100vw, 560px" /><em>(nano qui modifie le fichier /etc/default/grub)</em></p>
+<p>Ça fait peur, mais ce n&rsquo;est pas très compliqué à utiliser. On se déplace à l&rsquo;aide des flèches directionnelles du clavier et la petite astuce c&rsquo;est de savoir que dans les raccourcis, qui sont indiqués en bas de la console, le « ^ » correspond en réalité à la touche « CTRL » du clavier. Après c&rsquo;est intuitif et au bout de 5min on comprend comment ça marche.</p>
+<p>Le tutoriel touche à sa fin, j&rsquo;espère que vous avez tout compris néanmoins si vous avez des questions vous pouvez faire un tour <a href="https://www.tutoriels-video.fr/forum/">sur le forum.</a></p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce tutoriel vidéo, vous allez apprendre à éditer un fichier en mode administrateur sur Ubuntu. C&#x27;est utile car très souvent dans la documentation officielle, on nous demande de modifier des fichiers systèmes qui sont protégés. Le seul moyen de les éditer est de passer en mode administrateur.
+
+Le hic, c&#x27;est qu&#x27;on ne peut pas se mettre en mode administrateur graphiquement, on est quasiment obligé de passer par une console (même si dans la vidéo, je vous montre une méthode graphique qui est déconseillé).
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=RferofIY9bQ[/embed]
+&lt;em&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=RferofIY9bQ&quot;&gt;Regarder sur Youtube&lt;/a&gt; - a href=&quot;http://www.dailymotion.com/video/xe3aqg_tutoriel-video-editer-un-fichier-en_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Editer-Fichier.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+Un petit résumé des différentes méthodes :
+
+&lt;strong&gt;1ere méthode (déconseillé) &lt;/strong&gt;: la première solution est de lancer le logiciel &quot;gedit&quot; qui nous permet de modifier des fichiers (équivalent du bloc note windows) en mode administrateur graphiquement. Cette méthode est déconseillé car, elle est dangereuse dans le sens où on peut rapidement faire des erreurs. Et faire des erreurs en mode administrateur c&#x27;est pas cool.
+
+Pour faire simple, il faut appuer simultanément sur &quot;ALT + F2&quot;  et taper &quot;gksudo gedit&quot; pour lancer gedit avec les privilèges administrateur. Bien évidemment, vous serez obligé d&#x27;entrer votre mot de passe.
+
+&lt;img class=&quot;aligncenter size-full wp-image-900&quot; title=&quot;gksudo-gedit-altf2&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gksudo-gedit-altf2.jpg&quot; alt=&quot;&quot; width=&quot;512&quot; height=&quot;156&quot; /&gt;
+&lt;strong&gt;2eme méthodes (couramment utilisé)&lt;/strong&gt; : la deuxième solution est un bon compromis entre sécurité et simplicité. Elle consiste à lancer gedit en mode console en lui précisant le chemin du fichier à ouvrir. Elle est moins dangereuse car, on précise manuellement le chemin du fichier à éditer et généralement on récupère ce chemin sur la documentation officielle (copier/coller). Voici un exemple de commande à taper dans le terminal :
+&lt;blockquote&gt;sudo gedit /chemin/fichier
+&lt;em&gt;(mot de passe)&lt;/em&gt;&lt;/blockquote&gt;
+Quelques explications :
+&lt;ol&gt;
+	&lt;li&gt;sudo veut dire que la commande va être exécutée en mode administrateur.&lt;/li&gt;
+	&lt;li&gt;gedit est le nom du logiciel pour éditer des fichiers, il en existe d&#x27;autres mais c&#x27;est le plus simple à utiliser. Grâce au &quot;sudo&quot; précédemment, gedit est lancé avec les privilèges administrateurs.&lt;/li&gt;
+	&lt;li&gt;/chemin/fichier correspond au chemin du fichier à éditer. Généralement ce chemin est donné dans la documentation officielle et il ne reste plus qu&#x27;à faire un copier/coller.&lt;/li&gt;
+	&lt;li&gt;Après avoir tapé ces commandes, on nous demande notre mot de passe. Lorsque vous taperez celui-ci, il n&#x27;apparaitra pas : c&#x27;est normal (c&#x27;est une sécurité).&lt;/li&gt;
+	&lt;li&gt;Enfin, si tout se passe bien gedit se lance en ouvrant le bon fichier en mode admin et il ne vous reste plus qu&#x27;à faire vos modifications.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-906&quot; title=&quot;gedit-grub&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-grub.jpg&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;331&quot; /&gt;&lt;em&gt;(gedit qui modifie le fichier /etc/default/grub)&lt;/em&gt;&lt;/p&gt;
+&lt;strong&gt;3eme méthodes (la plus compliquée)&lt;/strong&gt; : Jusqu&#x27;ici on a utilisé gedit qui est un logiciel en mode graphique, c&#x27;est-à-dire qu&#x27;il possède une interface et qu&#x27;il se lance dans une fenêtre indépendante. Or, parfois il arrive qu&#x27;on n&#x27;est pas accès à ce genre de logiciel et qu&#x27;on soit obligé de travailler en mode console, via le terminal. C&#x27;est le cas par exemple, lorsqu&#x27;on administre des serveurs ou ce genre de choses.
+
+La dernière méthode utilise un autre logiciel qui s&#x27;appelle &quot;nano&quot; et qui est légèrement plus compliqué à utiliser puisque tout se lance en mode console, dans le terminal. Les commandes à taper sont identiques sauf qu&#x27;on remplace &quot;gedit&quot; par &quot;nano&quot;. Un exemple :
+&lt;blockquote&gt;sudo nano /chemin/fichier
+&lt;em&gt;(mot de passe)&lt;/em&gt;&lt;/blockquote&gt;
+La seule différence, c&#x27;est qu&#x27;on utilise un logiciel différent qui se lance dans le terminal. Voila à quoi ça ressemble :
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-907&quot; title=&quot;gedit-nano&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/gedit-nano.jpg&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;424&quot; /&gt;&lt;em&gt;(nano qui modifie le fichier /etc/default/grub)&lt;/em&gt;&lt;/p&gt;
+Ça fait peur, mais ce n&#x27;est pas très compliqué à utiliser. On se déplace à l&#x27;aide des flèches directionnelles du clavier et la petite astuce c&#x27;est de savoir que dans les raccourcis, qui sont indiqués en bas de la console, le &quot;^&quot; correspond en réalité à la touche &quot;CTRL&quot; du clavier. Après c&#x27;est intuitif et au bout de 5min on comprend comment ça marche.
+
+Le tutoriel touche à sa fin, j&#x27;espère que vous avez tout compris néanmoins si vous avez des questions vous pouvez faire un tour &lt;a href=&quot;https://www.tutoriels-video.fr/forum/&quot;&gt;sur le forum.&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Installation et configuration d&#x27;un serveur de mail avec postfix et courier (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Installation et configuration d&#x27;un serveur de mail avec postfix et courier », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/">https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/</a></li>
+<li>Publié le : 2011-08-20T14:20:10</li>
+<li>Dernière modification avant la mise à jour : 2016-07-08T17:06:15</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : apache, courier, courriel, email, 384, 383, 406, 408, 376, 409</li>
+<li>Identifiant WordPress : 1577, slug : installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Installation et configuration d&#x27;un serveur de mail avec postfix et courier</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Installation_de_Postfix" >Installation de Postfix</a><ul class='ez-toc-list-level-3' ><li class='ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Creation_des_tables_SQL_pour_Postfix" >Création des tables SQL pour Postfix</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Configuration_de_Postfix_pour_le_lier_a_la_BDD" >Configuration de Postfix pour le lier à la BDD</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Creation_de_lutilisateur_et_groupe_vmail" >Création de l&rsquo;utilisateur et groupe vmail</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-5" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Configuration_de_Postfix" >Configuration de Postfix</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-6" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Ajout_dadresses_email_virtuelles" >Ajout d&rsquo;adresses email virtuelles</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-7" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Un_petit_test" >Un petit test</a></li></ul></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-8" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Installation_de_Courier_pour_la_gestion_de_limap_et_pop" >Installation de Courier pour la gestion de l&rsquo;imap et pop</a><ul class='ez-toc-list-level-3' ><li class='ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-9" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Configuration" >Configuration</a></li></ul></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-10" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Roundcube" >Roundcube</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-11" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Erreurs_frequentes" >Erreurs fréquentes</a><ul class='ez-toc-list-level-3' ><li class='ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-12" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Jai_une_erreur_500_sur_la_page_Roundcube" >J&rsquo;ai une erreur 500 sur la page Roundcube</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-13" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Je_narrive_pas_me_connecter_avec_Roundcube_Limap_fonctionne_pas" >Je n&rsquo;arrive pas me connecter avec Roundcube / L&rsquo;imap fonctionne pas</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-14" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Je_narrive_pas_me_connecter_en_telnet" >Je n&rsquo;arrive pas me connecter en telnet</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-15" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/#Comment_trouver_une_solution_a_un_probleme" >Comment trouver une solution à un problème</a></li></ul></li></ul></nav></div>
+<p>On continue la série de tutoriel vidéo sur les <strong>serveurs dédiés</strong> (voir <a href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/">le sommaire ici</a>) et cette fois-ci on va voir comment installer un serveur de <strong>mail</strong> avec le duo gagnants<strong> Postfix + Courier</strong>.</p>
+<p>À la fin de ce tutoriel, vous serez en mesure de gérer plusieurs adresses emails virtuelles (au moins une par nom de domaine) de la forme : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5e3d31302a3f3d2a1e3031333a3b3a31333f37303b702a323a">[email&#160;protected]</a>.</p>
+<p>On va en profiter pour installer un <strong>Webmail</strong> pour gérer nos emails (envoie et réception) sur nos différents noms de domaine avec une interface en ligne assez sympa (merci <strong>Roundcube</strong>) :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier.png"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1578" title="roundcube-mail-tutoriel-postfix-courier" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier-560x287.png" alt="" width="560" height="287" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier-560x287.png 560w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier-300x153.png 300w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier.png 1280w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a>En revanche, je ne vous cache pas que c&rsquo;est probablement le tutoriel le plus compliqué de la série et qu&rsquo;il y a énormément de choses qui peuvent planter ce qui ne facilite pas le débogage. Mais si vous suivez la vidéo avec attention, tout devrait bien se passer :</p>
+<div style="text-align: center;">
+<p><iframe loading="lazy" title="Tutoriel vidéo : Installer un serveur de mail avec Postfix et courier" width="500" height="375" src="https://www.youtube.com/embed/pe7x2o0Ys6s?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="https://www.youtube.com/watch?v=pe7x2o0Ys6s">Voir la vidéo sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xklp9l_tutoriel-video-installation-d-un-serveur-de-mail-avec-postfix-sur-un-serveur-dedie_tech">Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Serveur-dedie/tutoriel_serveur_postfix_courier_roundcube.mp4">Télécharger le vidéo</a></em></div>
+<p>Comme d&rsquo;habitude un petit résumé des grandes étapes avec un bonus à la fin des erreurs les plus courantes et quelques astuces en cas de problème !</p>
+<h2><span class="ez-toc-section" id="Installation_de_Postfix"></span>Installation de Postfix<span class="ez-toc-section-end"></span></h2>
+<p><img loading="lazy" decoding="async" class="alignright size-full wp-image-1603" title="postfix_tutoriel_serveur_dedie" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/postfix_tutoriel_serveur_dedie.gif" alt="" width="130" height="91" />L&rsquo;installation de <strong>postfix</strong> en elle-même est très simple, il suffit de taper la ligne de commande « <strong>apt-get install postfix-mysql</strong> » et de choisir « <em>pas de configuration</em> » pendant l&rsquo;installation.</p>
+<p>Les plus curieux d&rsquo;entre vous auront constatés qu&rsquo;on installe un paquet un peu spécial de postfix avec une extension « -mysql ». Cette version nous simplifie les choses, on utilisera une base de données MySQL pour stocker nos différents comptes email et noms de domaine.</p>
+<h3><span class="ez-toc-section" id="Creation_des_tables_SQL_pour_Postfix"></span>Création des tables SQL pour Postfix<span class="ez-toc-section-end"></span></h3>
+<p>On a besoin de créer 3 tables pour Postfix :</p>
+<ol>
+<li>Une table « <strong>domaines</strong> » qui contient la liste des noms de domaine hébergés sur le serveur</li>
+<li>Une table « <strong>comptes</strong> » qui contient toutes les adresses emails virtuelle de la forme « <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a5c6cacbd1c4c6d1e5cbcac8c1c0c1cac8c4cccbc08bd1c9c1">[email&#160;protected]</a> »</li>
+<li>Une table « <strong>alias</strong> » qui contient différents alias email que nous n&rsquo;utiliserons pas.</li>
+</ol>
+<p>Pour créer ces tables, le plus simple reste de copier/coller ce code SQL dans phpmyadmin. En revanche, vous devez d&rsquo;abord créer une base de données « postfix » avec un utilisateur « postfix » ayant tout droits sur cette base.</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code">USE postfix;<br/><br/>CREATE TABLE `domaines` (<br/>  `domaine` varchar(255) NOT NULL default &#039;&#039;,<br/>  `etat` tinyint(1) NOT NULL default &#039;1&#039;,<br/>  PRIMARY KEY  (`domaine`)<br/>) ENGINE=MyISAM;<br/><br/>CREATE TABLE `comptes` (<br/>  `email` varchar(255) NOT NULL default &#039;&#039;,<br/>  `password` varchar(255) NOT NULL default &#039;&#039;,<br/>  `quota` int(10) NOT NULL default &#039;0&#039;,<br/>  `etat` tinyint(1) NOT NULL default &#039;1&#039;,<br/>  `imap` tinyint(1) NOT NULL default &#039;1&#039;,<br/>  `pop3` tinyint(1) NOT NULL default &#039;1&#039;,<br/>  PRIMARY KEY  (`email`)<br/>) ENGINE=MyISAM;<br/><br/>CREATE TABLE `alias` (<br/>  `source` varchar(255) NOT NULL default &#039;&#039;,<br/>  `destination` text NOT NULL,<br/>  `etat` tinyint(1) NOT NULL default &#039;1&#039;,<br/>  PRIMARY KEY  (`source`)<br/>) ENGINE=MyISAM;</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/structure.sql" title="Afficher structure.sql" target="_blank" class="code-embed-name">structure.sql</a> </div> </div>
+<h3><span class="ez-toc-section" id="Configuration_de_Postfix_pour_le_lier_a_la_BDD"></span>Configuration de Postfix pour le lier à la BDD<span class="ez-toc-section-end"></span></h3>
+<p>Maintenant que la base de données est fonctionnelle avec toutes les tables et un utilisateurs valide, nous devons créer 5 fichiers de configurations pour expliquer à Postfix comment utiliser cette base de données. Les fichiers se ressemblent donc faites attention aux erreurs d’inattention :</p>
+<p>/etc/postfix/mysql-virtual_domaines.cf</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code">hosts = 127.0.0.1<br/>user = postfix<br/>password = Mot de passe Mysql Postfix<br/>dbname = postfix<br/>select_field = &#039;virtual&#039;<br/>table = domaines<br/>where_field = domaine<br/>additional_conditions = AND etat=1</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/mysql-virtual_domaines.cf" title="Afficher mysql-virtual_domaines.cf" target="_blank" class="code-embed-name">mysql-virtual_domaines.cf</a> </div> </div>
+<p>/etc/postfix/mysql-virtual_comptes.cf</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code">hosts = 127.0.0.1<br/>user = postfix<br/>password = Mot de passe Mysql Postfix<br/>dbname = postfix<br/>table = comptes<br/>select_field = CONCAT(SUBSTRING_INDEX(email,&#039;@&#039;,-1),&#039;/&#039;,SUBSTRING_INDEX(email,&#039;@&#039;,1),&#039;/&#039;)<br/>where_field = email<br/>additional_conditions = AND etat=1</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/mysql-virtual_comptes.cf" title="Afficher mysql-virtual_comptes.cf" target="_blank" class="code-embed-name">mysql-virtual_comptes.cf</a> </div> </div>
+<p>/etc/postfix/mysql-virtual_aliases.cf</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code">hosts = 127.0.0.1<br/>user = postfix<br/>password = Mot de passe Mysql Postfix<br/>dbname = postfix<br/>table = alias<br/>select_field = destination<br/>where_field = source<br/>additional_conditions = AND etat=1</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/mysql-virtual_aliases.cf" title="Afficher mysql-virtual_aliases.cf" target="_blank" class="code-embed-name">mysql-virtual_aliases.cf</a> </div> </div>
+<p>/etc/postfix/mysql-virtual_aliases_comptes.cf</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code">hosts = 127.0.0.1<br/>user = postfix<br/>password = Mot de passe Mysql Postfix<br/>dbname = postfix<br/>table = comptes<br/>select_field = email<br/>where_field = email<br/>additional_conditions = AND etat=1</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/mysql-virtual_aliases_comptes.cf" title="Afficher mysql-virtual_aliases_comptes.cf" target="_blank" class="code-embed-name">mysql-virtual_aliases_comptes.cf</a> </div> </div>
+<p>/etc/postfix/mysql-virtual_quotas.cf</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code">hosts = 127.0.0.1<br/>user = postfix<br/>password = Mot de passe Mysql Postfix<br/>dbname = postfix<br/>table = comptes<br/>select_field = quota<br/>where_field = email</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/mysql-virtual_quotas.cf" title="Afficher mysql-virtual_quotas.cf" target="_blank" class="code-embed-name">mysql-virtual_quotas.cf</a> </div> </div>
+<p>Une fois terminée, je vous recommande de sécuriser un peu tout cela avec ces lignes de commandes :</p>
+<span class="pastacode_message">Restriction des droits sur les fichiers</span>
+<h3><span class="ez-toc-section" id="Creation_de_lutilisateur_et_groupe_vmail"></span>Création de l&rsquo;utilisateur et groupe vmail<span class="ez-toc-section-end"></span></h3>
+<p>Pour avoir une configuration assez propre et sécurisé, nous pouvons créer un utilisateur et un groupe vmail qui se chargera de gérer/stocker les courriels sur le serveurs. Nous devons préciser des UID et GID précis (5000) car nous en auront besoin plus tard dans un fichier de configuration.</p>
+<span class="pastacode_message">Création de l&#039;utilisateur et groupe</span>
+<h3><span class="ez-toc-section" id="Configuration_de_Postfix"></span>Configuration de Postfix<span class="ez-toc-section-end"></span></h3>
+<p>Maintenant on doit configurer le fichier principal de Postfix. Par défaut le fichier est vide, car nous avons choisi « <em>pas de configuration</em> » pendant l&rsquo;installation. Comme promis dans la vidéo, voici un exemple de fichier de configuration commenter pour vous expliquer les différentes lignes :</p>
+<div class="code-embed-wrapper"> <pre class="language-sql code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-sql code-embed-code"># Bannière afficher lorsqu&#039;on se connecte en SMTP sur le port 25<br/>smtpd_banner = $myhostname ESMTP $mail_name (Debian/GNU)<br/><br/># Service qui envoie des notifications &quot;nouveau message&quot;<br/>biff = no<br/><br/># Desactive la commande SMTP VRFY. Arrête certaine technique pour avoir des adresses email<br/>disable_vrfy_command = yes<br/><br/># Impose au client SMTP de démarrer la session SMTP par une commande Helo (ou ehlo)<br/>smtpd_helo_required = yes<br/><br/># Avec le courier local ça ajoute .NDD aux adresses incomplètes (seulement le nom d&#039;hote)<br/>append_dot_mydomain = no<br/><br/># Le nom de la machine du système de messagerie<br/># Par défaut c&#039;est host.domain.tld mais on peut mettre un reverse dns<br/>myhostname = REVERSE_DNS<br/><br/># Le domaine utilisé par defaut pour poster les message local<br/>myorigin = REVERSE_DNS<br/><br/># Liste des domaines pour lequel le serveur doit accepter le courrier<br/>mydestination = REVERSE_DNS, localhost.localdomain, localhost<br/><br/># Pour effectuer des livraisons de courrier avec un relay (ici non)<br/>relayhost =<br/><br/># Liste des réseaux locaux autorisés<br/>mynetworks = 127.0.0.0/8, IP_PUBLIQUE_SERVEUR<br/><br/># Taille des boîtes au lettre (0 = illimité)<br/>mailbox_size_limit = 0<br/><br/># Séparateur entre le nom d&#039;utilisateur et les extensions d&#039;adresses<br/>recipient_delimiter = +<br/><br/># Interfaces réseaux à écouter (ici toutes)<br/>inet_interfaces = all<br/><br/># Gestion des boites mails virtuelle<br/># Contient les fichiers qui permettent de relier postfix  mysql<br/>virtual_alias_maps = mysql:/etc/postfix/mysql-virtual_aliases.cf,mysql:/etc/postfix/mysql-virtual_aliases_comptes.cf<br/>virtual_mailbox_domains = mysql:/etc/postfix/mysql-virtual_domaines.cf<br/>virtual_mailbox_maps = mysql:/etc/postfix/mysql-virtual_comptes.cf<br/><br/># Le dossier ou seront contenu les mails (=home de l&#039;user vmail)<br/>virtual_mailbox_base = /var/spool/vmail/<br/><br/># L&#039;id du groupe et de l&#039;utilisateur vmail créé précédement<br/>virtual_uid_maps = static:5000<br/>virtual_gid_maps = static:5000<br/><br/># Créer un dossier par comte email<br/>virtual_create_maildirsize = yes<br/><br/># A activer si vous souhaitez ajouter des quotas<br/>virtual_mailbox_extended = yes<br/><br/># Impose les limites au niveau des mails, dans notre cas aucune<br/>virtual_mailbox_limit_maps = mysql:/etc/postfix/mysql-virtual_quotas.cf<br/><br/># Ajouter une limite sur la taille des messages pour les boites virtuelles<br/>virtual_mailbox_limit_override = yes<br/>virtual_maildir_limit_message = &quot;La boite mail de votre destinataire est pleine, merci de reessayez plus tard.&quot;<br/>virtual_overquota_bounce = yes<br/><br/># adresses d&#039;expedition<br/>smtpd_sender_restrictions =<br/>        permit_mynetworks,<br/>        warn_if_reject reject_unverified_sender<br/><br/># adresses de destination<br/>smtpd_recipient_restrictions =<br/>        permit_mynetworks,<br/>        reject_unauth_destination,<br/>        reject_non_fqdn_recipient<br/><br/># client<br/>smtpd_client_restrictions =<br/>        permit_mynetworks</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/main.cf" title="Afficher main.cf" target="_blank" class="code-embed-name">main.cf</a> </div> </div>
+<p>Si vous avez encore des problèmes avec ce fichier, je vous recommande de lire <a href="http://www.postfix.org/postconf.5.html">la documentation</a> qui explique tous les paramètres du fichier main.cf.</p>
+<p>Une fois cette configuration terminée, vous pouvez redémarrer Postfix et vérifier sa configuration :</p>
+<span class="pastacode_message">Lancement de postfix</span>
+<h3><span class="ez-toc-section" id="Ajout_dadresses_email_virtuelles"></span>Ajout d&rsquo;adresses email virtuelles<span class="ez-toc-section-end"></span></h3>
+<p>Tout est bon au niveau de postfix, il ne nous reste plus qu&rsquo;à ajouter un nom de domaine et une adresse email virtuelle dans notre base de données via phpmyadmin. Voilà les codes SQL utilisés dans la vidéo :<br />
+Ajouter un nom de domaine</p>
+<span class="pastacode_message">Ajout d&#039;un domaine</span>
+<p>Ajouter une adresse virtuelle</p>
+<span class="pastacode_message">Ajout d&#039;une adresse</span>
+<h3><span class="ez-toc-section" id="Un_petit_test"></span>Un petit test<span class="ez-toc-section-end"></span></h3>
+<p>Il ne nous reste plus qu&rsquo;à tester notre configuration globale en nous connectant avec telnet sur le port 25 et en envoyant un email. De plus, en envoyant ce premier mail ça va automatiquement créer le dossier pour le nom de domaine dans /var/spool/vmail.</p>
+<span class="pastacode_message">Test en telnet</span>
+<p>Si vous n&rsquo;avez pas d&rsquo;erreurs, c&rsquo;est que tout ce passe bien et vous pouvez le vérifier grâce aux fichiers de logs.<br />
+Si vous n&rsquo;arrivez pas vous connecter en telnet, vous pouvez tenter ces lignes de commandes :</p>
+<span class="pastacode_message">Quick fix si telnet ne fonctionne pas</span>
+<h2><span class="ez-toc-section" id="Installation_de_Courier_pour_la_gestion_de_limap_et_pop"></span>Installation de Courier pour la gestion de l&rsquo;imap et pop<span class="ez-toc-section-end"></span></h2>
+<p>Maintenant que Postfix est installé et configuré, on a besoin d&rsquo;installer courier afin de gérer les protocoles pop et imap, qui nous permettent de récupérer nos email via un client comme Thunderbird ou de mettre en place un Webmin comme Roundcube. Voici la liste des paquets à installer :</p>
+<span class="pastacode_message">Installation de courier</span>
+<h3><span class="ez-toc-section" id="Configuration"></span>Configuration<span class="ez-toc-section-end"></span></h3>
+<p>Nous devons configurer courier afin de préciser qu&rsquo;on utilise une base de données pour les adresses emails virtuelles. Voici les modifications qu&rsquo;il faut faire :</p>
+<span class="pastacode_message">/etc/courier/authdaemonrc</span>
+<p>On doit ensuite fournir les identifiants de connexion à la base de données et le nom des tables :</p>
+<span class="pastacode_message">/etc/courier/authmysqlrc</span>
+<p>Et c&rsquo;est tout pour la configuration de Courier, il ne nous reste plus qu&rsquo;à faire un reboot des différents services :</p>
+<span class="pastacode_message">Lancement des daemons</span>
+<h2><span class="ez-toc-section" id="Roundcube"></span>Roundcube<span class="ez-toc-section-end"></span></h2>
+<p><img loading="lazy" decoding="async" class="alignleft size-full wp-image-1605" title="roundcube_logo_tutoriel_serveur" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube_logo_tutoriel_serveur.png" alt="" width="178" height="47" />Tout est près, on peut d&rsquo;ores et déjà récupérer ces emails avec un client comme le célèbre <strong>Thunderbird</strong>, mais je vous propose d&rsquo;installer un <strong>Webmail</strong> qui présente l&rsquo;avantage d&rsquo;avoir une interface en ligne.<br />
+Commencez par récupérer le lien pour télécharger la dernière version de RoundCube sur <a href="http://roundcube.net/download">cette page</a> (Dans sourcefourge faites un clique droit/copier l&rsquo;adresse du lien sur le « direct link »).<br />
+Ensuite en ligne de commande on télécharge et dé-zippe le fichier avec wget et tar puis on crée un utilisateur pour héberger le code de roundcube :</p>
+<span class="pastacode_message">Récupération de Roundcube</span>
+<p>Désormais le code pour Roundcube est disponible dans le dossier /home/roundcube/www (comme pour les autres sites) et donc nous devons créer un fichier virtual host :</p>
+<p>/etc/apache2/sites-available/roundcube</p>
+<div class="code-embed-wrapper"> <pre class="language-apacheconf code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-apacheconf code-embed-code">&lt;VirtualHost *:80&gt;<br/>ServerAdmin <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b3d243f392e0b2e262a2227653f272f">[email&#160;protected]</a><br/>	ServerName webmail.ks367082.kimsufi.com<br/>	ServerAlias webmail.tutorielvideo.fr<br/>	DocumentRoot /home/roundcube/www<br/>	# SuexecUserGroup roundcube roundcube # on verra ça plus tard<br/>	&lt;Directory /home/roundcube/www&gt;<br/>		Options FollowSymLinks<br/>		AllowOverride All<br/><br/>		Options FollowSymLinks MultiViews<br/>		AllowOverride All<br/>		Order allow,deny<br/>		allow from all<br/>	&lt;/Directory&gt;<br/>	ErrorLog ${APACHE_LOG_DIR}/error.log<br/>	# Possible values include: debug, info, notice, warn, error, crit,<br/>	# alert, emerg.<br/>	LogLevel warn<br/>        CustomLog ${APACHE_LOG_DIR}/access.log combined<br/>&lt;/VirtualHost&gt;</code></pre> <div class="code-embed-infos"> <a href="https://www.tutoriels-video.fr/wp-content/uploads/codes/serveur-mail/roundcube.conf" title="Afficher roundcube.conf" target="_blank" class="code-embed-name">roundcube.conf</a> </div> </div>
+<p>Maintenant on va créer la base de données pour Roundcube. Connectez-vous sur votre phpmyadmin et créez une base de données Roundcube avec un utilisateur Roundcube qui possède tous les droits sur la base.<br />
+Ensuite, on va importer un<strong> fichier SQL</strong> pour créer les tables nécessaires à Roundcube :</p>
+<div class="code-embed-wrapper"> <pre class="language-bash code-embed-pre"  data-start="1" data-line-offset="0"><code class="language-bash code-embed-code">mysql -u root -p roundcubemail &lt; /var/www/webmail/SQL/mysql.initial.sql</code></pre> <div class="code-embed-infos"> <span class="code-embed-name">BDD Roundcube</span> </div> </div>
+<p>Ensuite, vous devez lancer l&rsquo;installateur de roundcube en allant sur la page <em>http://ksXXXXX.kimsufi.com/~roundcube/installer</em>. Les étapes sont simples à suivre, n&rsquo;oubliez pas de configurer la base de données.</p>
+<p>À l&rsquo;étape 2, Roundcube vous donnera 2 fichiers de configuration que vous devez créer avec l&rsquo;éditeur VI par exemple.</p>
+<p>Enfin n&rsquo;oubliez pas de donner les répertoires <strong>~roundcube/www/temp</strong> et logs à apache avec un <strong>chwon www-data:www-data /home/roundcube/www/temp</strong> (et logs).</p>
+<p>Maintenant il ne vous reste plus qu&rsquo;à tester Roundcube en envoyant un email de test et en testant l&rsquo;imap en donnant l&rsquo;adresse email virtuelle que vous avez configuré précédemment avec le mot de passe sur le serveur 127.0.0.1.</p>
+<h2><span class="ez-toc-section" id="Erreurs_frequentes"></span>Erreurs fréquentes<span class="ez-toc-section-end"></span></h2>
+<p><img loading="lazy" decoding="async" class="size-medium wp-image-1607 alignright" title="fail_erreurs_postfix_solution_tutoriel" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/fail_erreurs_postfix_solution_tutoriel-200x300.jpg" alt="" width="150" height="225" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/fail_erreurs_postfix_solution_tutoriel-200x300.jpg 200w, https://www.tutoriels-video.fr/wp-content/uploads/2011/08/fail_erreurs_postfix_solution_tutoriel.jpg 500w" sizes="auto, (max-width: 150px) 100vw, 150px" />Dans l&rsquo;installation et la configuration d&rsquo;un serveur de mail, on peut très facilement se tromper. Pour vous éviter de rechercher des solutions pendant des jours comme je l&rsquo;ai fait, je vous propose une petite liste d&rsquo;erreurs que j&rsquo;ai déjà commise avec leurs solutions. Cette liste pourra éventuellement se mettre à jour en fonction de vos réactions.</p>
+<h3><span class="ez-toc-section" id="Jai_une_erreur_500_sur_la_page_Roundcube"></span>J&rsquo;ai une erreur 500 sur la page Roundcube<span class="ez-toc-section-end"></span></h3>
+<p>Si vous n&rsquo;arrivez pas accéder à la page d&rsquo;installation ou d&rsquo;index de Roundcube et que vous avez une<strong> erreur 500</strong>, le problème vient probablement du fichier .<strong>htaccess</strong>. En effet, Roundcube utilise un fichier .htaccess pour redéfinir des règles pour Apache.</p>
+<p>Cependant, il faut autoriser l&rsquo;utilisation de fichier htaccess en plaçant une directive « AllowOverride All » dans le fichier virtual host du site. Il faut également placer cette directive dans le fichier de configuration de <strong>UserDir</strong> (/etc/apache2/mods-available/userdir.conf).<br />
+De toute manière, en faisant un tour dans les logs, on voit tout de suite si le problème vient des htaccess.</p>
+<h3><span class="ez-toc-section" id="Je_narrive_pas_me_connecter_avec_Roundcube_Limap_fonctionne_pas"></span>Je n&rsquo;arrive pas me connecter avec Roundcube / L&rsquo;imap fonctionne pas<span class="ez-toc-section-end"></span></h3>
+<p>Si le test de l&rsquo;imap à l&rsquo;étape 3 de l&rsquo;installation de Roundcube plante ou si vous n&rsquo;arrivez pas vous connecter avec une adresse email virtuelle, le problème peut venir du fait que le compte email est « vide ».</p>
+<p>En effet, pendant le tutoriel nous utilisons <strong>telnet</strong> pour envoyer un email sur l&rsquo;adresse fraîchement créé via phpmyadmin. Cela permet de vérifier que tout fonctionne bien, mais cela génère également le dossier qui va contenir tous les emails du domaine dans<strong> /var/spool/vmail/</strong>. Si ce dossier n&rsquo;existe pas, vous n&rsquo;arriverez pas à vous connecter sur votre compte avec Roundcube. La solution est donc de refaire l&rsquo;étape du telnet et de vérifier que ça génère bien le dossier.</p>
+<p>Si en regardant les logs, vous avez une erreur du type « authentification failed » ou un message ressemblant, ça vient probablement du fichier /etc/courier/authmysqlrc. Soit vous avez oublié de commenter la ligne « MYSQL_NAME_FIELD », ou alors vous avez oublié le « MYSQL_MAILDIR_FIELD ».</p>
+<h3><span class="ez-toc-section" id="Je_narrive_pas_me_connecter_en_telnet"></span>Je n&rsquo;arrive pas me connecter en telnet<span class="ez-toc-section-end"></span></h3>
+<p>Si vous n&rsquo;arrivez pas vous connecter en telnet (si ça freeze), c&rsquo;est qu&rsquo;un des fichiers de configuration est mal fait. Vous pouvez le vérifier en regardant dans <strong>/var/log/syslog</strong>. Si ça ne fonctionne toujours pas, vous pouvez toujours d&rsquo;arreter postfix et de lancer la commande « <strong>newaliases</strong>« .</p>
+<h3><span class="ez-toc-section" id="Comment_trouver_une_solution_a_un_probleme"></span>Comment trouver une solution à un problème<span class="ez-toc-section-end"></span></h3>
+<p>Si vous avez un problème qui n&rsquo;est pas recensé ici, voici quelques pistes pour le trouver. Premier réflexe, si quelque chose ne fonctionne pas -&gt; aller voir les logs.<br />
+Voici les fichiers de log intéressant dans ce cas :</p>
+<ul>
+<li><strong>/var/log/syslog</strong> : la plupart des erreurs systèmes sont la dedans</li>
+<li><strong>/var/log/mail.log</strong> : pour tout ce qui concerne les email</li>
+<li><strong>/var/log/apache2/error.log</strong> : toutes les erreurs concernant apache</li>
+</ul>
+<p>La plupart du temps vous pouvez identifier le problème et avec une recherche Google (et un peu de logique), on arrive trouver des solutions.</p>
+<p>Le tutoriel est enfin terminé, si vous avez des questions ou un prolbème vous pouvez toujours laisser un commentaire. En revanche donnez moi des informations si vous voulez de l&rsquo;aide (comme les fichiers de logs) car je ne suis pas devin :p.</p>
+<p>Si vous me donner des fichiers de log, utilisez un service comme pastebin. Les commentaires de personnes qui donne directement les logs en brut dans les commentaires ne seront pas validés !<br />
+Enfin, n&rsquo;oubliez pas de partarger cet article sur twitter/facebook et de devenir <a href="https://www.facebook.com/pages/Tutoriels-Videofr/122179406510">fan de la page en cliquant ici</a>.</p>
+<p><em>(Image à la une : <a href="http://fr.freeimages.com/photo/mail-me-1-1418335">Mail me</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>On continue la série de tutoriel vidéo sur les &lt;strong&gt;serveurs dédiés&lt;/strong&gt; (voir &lt;a href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/&quot;&gt;le sommaire ici&lt;/a&gt;) et cette fois-ci on va voir comment installer un serveur de &lt;strong&gt;mail&lt;/strong&gt; avec le duo gagnants&lt;strong&gt; Postfix + Courier&lt;/strong&gt;.
+
+À la fin de ce tutoriel, vous serez en mesure de gérer plusieurs adresses emails virtuelles (au moins une par nom de domaine) de la forme : <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="482b27263c292b3c082627252c2d2c27252921262d663c242c">[email&#160;protected]</a>.
+
+On va en profiter pour installer un &lt;strong&gt;Webmail&lt;/strong&gt; pour gérer nos emails (envoie et réception) sur nos différents noms de domaine avec une interface en ligne assez sympa (merci &lt;strong&gt;Roundcube&lt;/strong&gt;) :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier.png&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1578&quot; title=&quot;roundcube-mail-tutoriel-postfix-courier&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube-mail-tutoriel-postfix-courier-560x287.png&quot; alt=&quot;&quot; width=&quot;560&quot; height=&quot;287&quot; /&gt;&lt;/a&gt;En revanche, je ne vous cache pas que c&#x27;est probablement le tutoriel le plus compliqué de la série et qu&#x27;il y a énormément de choses qui peuvent planter ce qui ne facilite pas le débogage. Mais si vous suivez la vidéo avec attention, tout devrait bien se passer :
+&lt;div style=&quot;text-align: center;&quot;&gt;
+
+[embed]https://www.youtube.com/watch?v=pe7x2o0Ys6s[/embed]
+&lt;em&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=pe7x2o0Ys6s&quot;&gt;Voir la vidéo sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xklp9l_tutoriel-video-installation-d-un-serveur-de-mail-avec-postfix-sur-un-serveur-dedie_tech&quot;&gt;Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Serveur-dedie/tutoriel_serveur_postfix_courier_roundcube.mp4&quot;&gt;Télécharger le vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+Comme d&#x27;habitude un petit résumé des grandes étapes avec un bonus à la fin des erreurs les plus courantes et quelques astuces en cas de problème !
+&lt;h2&gt;Installation de Postfix&lt;/h2&gt;
+&lt;img class=&quot;alignright size-full wp-image-1603&quot; title=&quot;postfix_tutoriel_serveur_dedie&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/postfix_tutoriel_serveur_dedie.gif&quot; alt=&quot;&quot; width=&quot;130&quot; height=&quot;91&quot; /&gt;L&#x27;installation de &lt;strong&gt;postfix&lt;/strong&gt; en elle-même est très simple, il suffit de taper la ligne de commande &quot;&lt;strong&gt;apt-get install postfix-mysql&lt;/strong&gt;&quot; et de choisir &quot;&lt;em&gt;pas de configuration&lt;/em&gt;&quot; pendant l&#x27;installation.
+
+Les plus curieux d&#x27;entre vous auront constatés qu&#x27;on installe un paquet un peu spécial de postfix avec une extension &quot;-mysql&quot;. Cette version nous simplifie les choses, on utilisera une base de données MySQL pour stocker nos différents comptes email et noms de domaine.
+&lt;h3&gt;Création des tables SQL pour Postfix&lt;/h3&gt;
+On a besoin de créer 3 tables pour Postfix :
+&lt;ol&gt;
+ 	&lt;li&gt;Une table &quot;&lt;strong&gt;domaines&lt;/strong&gt;&quot; qui contient la liste des noms de domaine hébergés sur le serveur&lt;/li&gt;
+ 	&lt;li&gt;Une table &quot;&lt;strong&gt;comptes&lt;/strong&gt;&quot; qui contient toutes les adresses emails virtuelle de la forme &quot;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bdded2d3c9dcdec9fdd3d2d0d9d8d9d2d0dcd4d3d893c9d1d9">[email&#160;protected]</a>&quot;&lt;/li&gt;
+ 	&lt;li&gt;Une table &quot;&lt;strong&gt;alias&lt;/strong&gt;&quot; qui contient différents alias email que nous n&#x27;utiliserons pas.&lt;/li&gt;
+&lt;/ol&gt;
+Pour créer ces tables, le plus simple reste de copier/coller ce code SQL dans phpmyadmin. En revanche, vous devez d&#x27;abord créer une base de données &quot;postfix&quot; avec un utilisateur &quot;postfix&quot; ayant tout droits sur cette base.
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/structure.sql&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+&lt;h3&gt;Configuration de Postfix pour le lier à la BDD&lt;/h3&gt;
+Maintenant que la base de données est fonctionnelle avec toutes les tables et un utilisateurs valide, nous devons créer 5 fichiers de configurations pour expliquer à Postfix comment utiliser cette base de données. Les fichiers se ressemblent donc faites attention aux erreurs d’inattention :
+
+/etc/postfix/mysql-virtual_domaines.cf
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/mysql-virtual_domaines.cf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+/etc/postfix/mysql-virtual_comptes.cf
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/mysql-virtual_comptes.cf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+/etc/postfix/mysql-virtual_aliases.cf
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/mysql-virtual_aliases.cf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+/etc/postfix/mysql-virtual_aliases_comptes.cf
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/mysql-virtual_aliases_comptes.cf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+/etc/postfix/mysql-virtual_quotas.cf
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/mysql-virtual_quotas.cf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Une fois terminée, je vous recommande de sécuriser un peu tout cela avec ces lignes de commandes :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Restriction des droits sur les fichiers&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+chmod u=rw,g=r,o= /etc/postfix/mysql-virtual_*.cf
+chgrp postfix /etc/postfix/mysql-virtual_*.cf
+[/pastacode]
+&lt;h3&gt;Création de l&#x27;utilisateur et groupe vmail&lt;/h3&gt;
+Pour avoir une configuration assez propre et sécurisé, nous pouvons créer un utilisateur et un groupe vmail qui se chargera de gérer/stocker les courriels sur le serveurs. Nous devons préciser des UID et GID précis (5000) car nous en auront besoin plus tard dans un fichier de configuration.
+
+[pastacode lang=&quot;bash&quot; message=&quot;Création de l&#x27;utilisateur et groupe&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+# Créer un groupe vmail avec le gid 5000
+groupadd -g 5000 vmail
+# Créer un utilisateur vmail avec un uid 5000 et son répertoire perso dans /var/spool/vmail
+useradd -g vmail -u 5000 vmail -d /var/spool/vmail/ -m
+[/pastacode]
+&lt;h3&gt;Configuration de Postfix&lt;/h3&gt;
+Maintenant on doit configurer le fichier principal de Postfix. Par défaut le fichier est vide, car nous avons choisi &quot;&lt;em&gt;pas de configuration&lt;/em&gt;&quot; pendant l&#x27;installation. Comme promis dans la vidéo, voici un exemple de fichier de configuration commenter pour vous expliquer les différentes lignes :
+
+[pastacode lang=&quot;sql&quot;  path_id=&quot;codes/serveur-mail/main.cf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Si vous avez encore des problèmes avec ce fichier, je vous recommande de lire &lt;a href=&quot;http://www.postfix.org/postconf.5.html&quot;&gt;la documentation&lt;/a&gt; qui explique tous les paramètres du fichier main.cf.
+
+Une fois cette configuration terminée, vous pouvez redémarrer Postfix et vérifier sa configuration :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Lancement de postfix&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+/etc/init.d/postfix restart
+/etc/init.d/postfix check
+# Un petit tour dans les logs aussi
+cat /var/log/syslog
+cat /var/log/mail.log
+[/pastacode]
+&lt;h3&gt;Ajout d&#x27;adresses email virtuelles&lt;/h3&gt;
+Tout est bon au niveau de postfix, il ne nous reste plus qu&#x27;à ajouter un nom de domaine et une adresse email virtuelle dans notre base de données via phpmyadmin. Voilà les codes SQL utilisés dans la vidéo :
+Ajouter un nom de domaine
+
+[pastacode lang=&quot;sql&quot; message=&quot;Ajout d&#x27;un domaine&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+INSERT INTO `domaines` ( `domaine` , `etat` ) VALUES (&#x27;VOTRE_DOMAINE.com&#x27;, &#x27;1&#x27;);
+[/pastacode]
+
+Ajouter une adresse virtuelle
+
+[pastacode lang=&quot;sql&quot; message=&quot;Ajout d&#x27;une adresse&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+INSERT INTO `comptes` ( `email` , `password` , `quota` , `etat` , `imap` , `pop3` ) VALUES
+(&#x27;contact@VOTRE_DOMAINE.com&#x27;, ENCRYPT( &#x27;VOTRE_PASS_MAIL&#x27; ) , &#x27;0&#x27;, &#x27;1&#x27;, &#x27;1&#x27;, &#x27;1&#x27;);
+[/pastacode]
+&lt;h3&gt;Un petit test&lt;/h3&gt;
+Il ne nous reste plus qu&#x27;à tester notre configuration globale en nous connectant avec telnet sur le port 25 et en envoyant un email. De plus, en envoyant ce premier mail ça va automatiquement créer le dossier pour le nom de domaine dans /var/spool/vmail.
+
+[pastacode lang=&quot;bash&quot; message=&quot;Test en telnet&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+telnet 127.0.0.1 25
+ehlo nomdedomaine.tld
+mail from:
+rcpt tp:
+data :
+blabla
+blabla
+.
+[/pastacode]
+
+Si vous n&#x27;avez pas d&#x27;erreurs, c&#x27;est que tout ce passe bien et vous pouvez le vérifier grâce aux fichiers de logs.
+Si vous n&#x27;arrivez pas vous connecter en telnet, vous pouvez tenter ces lignes de commandes :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Quick fix si telnet ne fonctionne pas&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+/etc/init.d/postfix stop
+newaliases
+/etc/init.d/postfix start
+[/pastacode]
+&lt;h2&gt;Installation de Courier pour la gestion de l&#x27;imap et pop&lt;/h2&gt;
+Maintenant que Postfix est installé et configuré, on a besoin d&#x27;installer courier afin de gérer les protocoles pop et imap, qui nous permettent de récupérer nos email via un client comme Thunderbird ou de mettre en place un Webmin comme Roundcube. Voici la liste des paquets à installer :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Installation de courier&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+apt-get install courier-base courier-authdaemon courier-authlib-mysql courier-imap courier-pop
+[/pastacode]
+&lt;h3&gt;Configuration&lt;/h3&gt;
+Nous devons configurer courier afin de préciser qu&#x27;on utilise une base de données pour les adresses emails virtuelles. Voici les modifications qu&#x27;il faut faire :
+
+[pastacode lang=&quot;bash&quot; message=&quot;/etc/courier/authdaemonrc&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+authmodulelist=&quot;authmysql&quot;
+[/pastacode]
+
+On doit ensuite fournir les identifiants de connexion à la base de données et le nom des tables :
+
+[pastacode lang=&quot;bash&quot; message=&quot;/etc/courier/authmysqlrc&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+MYSQL_SERVER            localhost
+MYSQL_USERNAME          postfix
+MYSQL_PASSWORD          Mot de passe de connexion SQL
+MYSQL_DATABASE          postfix
+MYSQL_USER_TABLE        comptes
+MYSQL_CRYPT_PWFIELD     password
+MYSQL_UID_FIELD         5000
+MYSQL_GID_FIELD         5000
+MYSQL_LOGIN_FIELD       email
+MYSQL_HOME_FIELD        &quot;/var/spool/vmail/&quot;
+
+MYSQL_MAILDIR_FIELD     CONCAT(SUBSTRING_INDEX(email,&#x27;@&#x27;,-1),&#x27;/&#x27;,SUBSTRING_INDEX(email,&#x27;@&#x27;,1),&#x27;/&#x27;)
+[/pastacode]
+
+Et c&#x27;est tout pour la configuration de Courier, il ne nous reste plus qu&#x27;à faire un reboot des différents services :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Lancement des daemons&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+/etc/init.d/courier-authdaemon restart
+/etc/init.d/courier-pop restart
+/etc/init.d/courier-imap restart
+[/pastacode]
+&lt;h2&gt;Roundcube&lt;/h2&gt;
+&lt;img class=&quot;alignleft size-full wp-image-1605&quot; title=&quot;roundcube_logo_tutoriel_serveur&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/roundcube_logo_tutoriel_serveur.png&quot; alt=&quot;&quot; width=&quot;178&quot; height=&quot;47&quot; /&gt;Tout est près, on peut d&#x27;ores et déjà récupérer ces emails avec un client comme le célèbre &lt;strong&gt;Thunderbird&lt;/strong&gt;, mais je vous propose d&#x27;installer un &lt;strong&gt;Webmail&lt;/strong&gt; qui présente l&#x27;avantage d&#x27;avoir une interface en ligne.
+Commencez par récupérer le lien pour télécharger la dernière version de RoundCube sur &lt;a href=&quot;http://roundcube.net/download&quot;&gt;cette page&lt;/a&gt; (Dans sourcefourge faites un clique droit/copier l&#x27;adresse du lien sur le &quot;direct link&quot;).
+Ensuite en ligne de commande on télécharge et dé-zippe le fichier avec wget et tar puis on crée un utilisateur pour héberger le code de roundcube :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Récupération de Roundcube&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+wget http://surfnet.dl.sourceforge.net/sourceforge/roundcubemail/roundcubemail-X.X-stable.tar.gz
+tar -zxvf roundcubemail-X.X-stable.tar.gz
+adduser roundcube
+mv roundcubemail-X.X-stable.tar.gz /home/roundcube/www
+chown -R roundcube:roundcube /home/roundcube
+[/pastacode]
+
+Désormais le code pour Roundcube est disponible dans le dossier /home/roundcube/www (comme pour les autres sites) et donc nous devons créer un fichier virtual host :
+
+/etc/apache2/sites-available/roundcube
+
+[pastacode lang=&quot;apacheconf&quot;  path_id=&quot;codes/serveur-mail/roundcube.conf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+Maintenant on va créer la base de données pour Roundcube. Connectez-vous sur votre phpmyadmin et créez une base de données Roundcube avec un utilisateur Roundcube qui possède tous les droits sur la base.
+Ensuite, on va importer un&lt;strong&gt; fichier SQL&lt;/strong&gt; pour créer les tables nécessaires à Roundcube :
+
+[pastacode lang=&quot;bash&quot; manual=&quot;mysql%20-u%20root%20-p%20roundcubemail%20%3C%20%2Fvar%2Fwww%2Fwebmail%2FSQL%2Fmysql.initial.sql&quot; message=&quot;BDD Roundcube&quot; highlight=&quot;&quot; provider=&quot;manual&quot;/]
+
+Ensuite, vous devez lancer l&#x27;installateur de roundcube en allant sur la page &lt;em&gt;http://ksXXXXX.kimsufi.com/~roundcube/installer&lt;/em&gt;. Les étapes sont simples à suivre, n&#x27;oubliez pas de configurer la base de données.
+
+À l&#x27;étape 2, Roundcube vous donnera 2 fichiers de configuration que vous devez créer avec l&#x27;éditeur VI par exemple.
+
+Enfin n&#x27;oubliez pas de donner les répertoires &lt;strong&gt;~roundcube/www/temp&lt;/strong&gt; et logs à apache avec un &lt;strong&gt;chwon www-data:www-data /home/roundcube/www/temp&lt;/strong&gt; (et logs).
+
+Maintenant il ne vous reste plus qu&#x27;à tester Roundcube en envoyant un email de test et en testant l&#x27;imap en donnant l&#x27;adresse email virtuelle que vous avez configuré précédemment avec le mot de passe sur le serveur 127.0.0.1.
+&lt;h2&gt;Erreurs fréquentes&lt;/h2&gt;
+&lt;img class=&quot;size-medium wp-image-1607 alignright&quot; title=&quot;fail_erreurs_postfix_solution_tutoriel&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/fail_erreurs_postfix_solution_tutoriel-200x300.jpg&quot; alt=&quot;&quot; width=&quot;150&quot; height=&quot;225&quot; /&gt;Dans l&#x27;installation et la configuration d&#x27;un serveur de mail, on peut très facilement se tromper. Pour vous éviter de rechercher des solutions pendant des jours comme je l&#x27;ai fait, je vous propose une petite liste d&#x27;erreurs que j&#x27;ai déjà commise avec leurs solutions. Cette liste pourra éventuellement se mettre à jour en fonction de vos réactions.
+&lt;h3&gt;J&#x27;ai une erreur 500 sur la page Roundcube&lt;/h3&gt;
+Si vous n&#x27;arrivez pas accéder à la page d&#x27;installation ou d&#x27;index de Roundcube et que vous avez une&lt;strong&gt; erreur 500&lt;/strong&gt;, le problème vient probablement du fichier .&lt;strong&gt;htaccess&lt;/strong&gt;. En effet, Roundcube utilise un fichier .htaccess pour redéfinir des règles pour Apache.
+
+Cependant, il faut autoriser l&#x27;utilisation de fichier htaccess en plaçant une directive &quot;AllowOverride All&quot; dans le fichier virtual host du site. Il faut également placer cette directive dans le fichier de configuration de &lt;strong&gt;UserDir&lt;/strong&gt; (/etc/apache2/mods-available/userdir.conf).
+De toute manière, en faisant un tour dans les logs, on voit tout de suite si le problème vient des htaccess.
+&lt;h3&gt;Je n&#x27;arrive pas me connecter avec Roundcube / L&#x27;imap fonctionne pas&lt;/h3&gt;
+Si le test de l&#x27;imap à l&#x27;étape 3 de l&#x27;installation de Roundcube plante ou si vous n&#x27;arrivez pas vous connecter avec une adresse email virtuelle, le problème peut venir du fait que le compte email est &quot;vide&quot;.
+
+En effet, pendant le tutoriel nous utilisons &lt;strong&gt;telnet&lt;/strong&gt; pour envoyer un email sur l&#x27;adresse fraîchement créé via phpmyadmin. Cela permet de vérifier que tout fonctionne bien, mais cela génère également le dossier qui va contenir tous les emails du domaine dans&lt;strong&gt; /var/spool/vmail/&lt;/strong&gt;. Si ce dossier n&#x27;existe pas, vous n&#x27;arriverez pas à vous connecter sur votre compte avec Roundcube. La solution est donc de refaire l&#x27;étape du telnet et de vérifier que ça génère bien le dossier.
+
+Si en regardant les logs, vous avez une erreur du type &quot;authentification failed&quot; ou un message ressemblant, ça vient probablement du fichier /etc/courier/authmysqlrc. Soit vous avez oublié de commenter la ligne &quot;MYSQL_NAME_FIELD&quot;, ou alors vous avez oublié le &quot;MYSQL_MAILDIR_FIELD&quot;.
+&lt;h3&gt;Je n&#x27;arrive pas me connecter en telnet&lt;/h3&gt;
+Si vous n&#x27;arrivez pas vous connecter en telnet (si ça freeze), c&#x27;est qu&#x27;un des fichiers de configuration est mal fait. Vous pouvez le vérifier en regardant dans &lt;strong&gt;/var/log/syslog&lt;/strong&gt;. Si ça ne fonctionne toujours pas, vous pouvez toujours d&#x27;arreter postfix et de lancer la commande &quot;&lt;strong&gt;newaliases&lt;/strong&gt;&quot;.
+&lt;h3&gt;Comment trouver une solution à un problème&lt;/h3&gt;
+Si vous avez un problème qui n&#x27;est pas recensé ici, voici quelques pistes pour le trouver. Premier réflexe, si quelque chose ne fonctionne pas -&amp;gt; aller voir les logs.
+Voici les fichiers de log intéressant dans ce cas :
+&lt;ul&gt;
+ 	&lt;li&gt;&lt;strong&gt;/var/log/syslog&lt;/strong&gt; : la plupart des erreurs systèmes sont la dedans&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;/var/log/mail.log&lt;/strong&gt; : pour tout ce qui concerne les email&lt;/li&gt;
+ 	&lt;li&gt;&lt;strong&gt;/var/log/apache2/error.log&lt;/strong&gt; : toutes les erreurs concernant apache&lt;/li&gt;
+&lt;/ul&gt;
+La plupart du temps vous pouvez identifier le problème et avec une recherche Google (et un peu de logique), on arrive trouver des solutions.
+
+Le tutoriel est enfin terminé, si vous avez des questions ou un prolbème vous pouvez toujours laisser un commentaire. En revanche donnez moi des informations si vous voulez de l&#x27;aide (comme les fichiers de logs) car je ne suis pas devin :p.
+
+Si vous me donner des fichiers de log, utilisez un service comme pastebin. Les commentaires de personnes qui donne directement les logs en brut dans les commentaires ne seront pas validés !
+Enfin, n&#x27;oubliez pas de partarger cet article sur twitter/facebook et de devenir &lt;a href=&quot;http://www.facebook.com/pages/Tutoriels-Videofr/122179406510&quot;&gt;fan de la page en cliquant ici&lt;/a&gt;.
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;http://fr.freeimages.com/photo/mail-me-1-1418335&quot;&gt;Mail me&lt;/a&gt;)&lt;/em&gt;</pre>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Mettre à jour ses logiciels sur Ubuntu (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Mettre à jour ses logiciels sur Ubuntu », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/mettre-a-jour-ces-logiciels-sur-ubuntu/">https://www.tutoriels-video.fr/mettre-a-jour-ces-logiciels-sur-ubuntu/</a></li>
+<li>Publié le : 2010-07-11T19:20:48</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T09:14:30</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : apt-get, big-tuto, 7, 273, 272, 271, 274</li>
+<li>Identifiant WordPress : 650, slug : mettre-a-jour-ces-logiciels-sur-ubuntu</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Mettre à jour ses logiciels sur Ubuntu</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce <strong>tutoriel vidéo</strong>, je vous montre <strong>3 méthodes différentes</strong> pour <strong>mettre à jour</strong> facilement <strong>ces logiciels sur Ubuntu</strong> ! En plus, ce qui est pratique sur Ubuntu c&rsquo;est que tous les logiciels installés se <strong>mettent à jour en même temps</strong>. Pour comprendre pourquoi, il faut découvrir comment fonctionne Ubuntu au niveau de l&rsquo;installation/mise à jour des logiciels. En effet, c&rsquo;est <strong>fondamentalement différent de Windows</strong> !</p>
+<p>Pour faire simple, les <strong>dépôts</strong> sont des <strong>serveurs officiels</strong> qui contiennent la <strong>plupart des paquets </strong>(donc <strong>logiciels</strong>). Cela représente plusieurs avantages ! Premièrement c&rsquo;est plus <strong>simple pour installer</strong> des programmes puisqu&rsquo;on a pas besoin d&rsquo;aller chercher les fichiers d&rsquo;installation sur internet.</p>
+<p>Deuxièmement, pour <strong>les mises à jour</strong> c&rsquo;est encore plus simple, il suffit interrogée ces dépôts pour leurs demandé si des nouvelles versions de logiciels existent, si oui ils nous envoient les fichiers nécessaires à la mise à jour. C&rsquo;est d&rsquo;ailleurs pour cela que<strong> tous les logiciels se mettent à jour en même temps </strong>!</p>
+<p>Enfin au niveau de la <strong>sécurité</strong> c&rsquo;est mieux : comme tous les logiciels sont sur des <strong>serveurs officiels</strong>, les fichiers sont <strong>contrôlés</strong> donc <strong>sûr</strong> ! En plus, notre système d&rsquo;exploitation et ces logiciels sont à jour puisque ce système facilite la vie de l&rsquo;utilisateur :).</p>
+<p>Bon, j&rsquo;espère vous avoir donné envie de voir la vidéo :</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Tutoriel vidéo : Mettre à jour ces logiciels sur Ubuntu" frameborder="0" width="800" height="500" src="https://geo.dailymotion.com/player.html?video=xdz7om&#038;" allowfullscreen allow="autoplay; fullscreen; picture-in-picture; web-share"></iframe><br />
+<em><a href="https://www.dailymotion.com/video/xdz7om_tutoriel-video-mettre-a-jour-ces-lo_tech">Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-MiseAJour.avi">Télécharger la vidéo</a></em></div>
+<p>J&rsquo;espère que la vidéo vous aura plu et que vous avez tout compris ! Dans le doute, un petit résumé écrit ne vous fera pas de mal :</p>
+<ol>
+<li><strong>Première méthode</strong> : en passant par le <strong>gestionnaire de mises à jour</strong>. Normalement celui ci se lance automatiquement au démarrage de l&rsquo;ordinateur, vous n&rsquo;avez qu&rsquo;a appuyer sur « installer les mises à jour » et mettre votre mot de passe. S&rsquo;il ne se lance pas automatiquement, on peut le retrouver en allant dans : système/administration/gestionnaire de mises à jour.</li>
+<li><strong>Deuxième méthode</strong>s : en passant par le <strong>gestionnaire de paquets synaptic</strong> qui est disponible dans : système/administration/gestionnaire de paquets synaptic. Lorsqu&rsquo;il se lance, vous entrez votre mot de passe, ensuite vous cliquez sur « recharger » puis « mettre à jour », « appliquer » et de nouveau « appliquer ».</li>
+<li><strong>Troisième méthodes</strong> : avec le <strong>terminal en ligne de commande</strong>. Pour ce faire, vous allez dans applications/accessoires/terminale. Lorsque la console est lancée, vous devez taper une première ligne de commande qui est : « <strong>sudo apt-get update</strong> » qui permet de trouver les mises à jour (il interroge les dépôts en fait). Ensuite il faut taper une seconde lignes : « <strong>sudo apt-get upgrade</strong> » qui permet de télécharger et installer les paquets pour faire les mises à jours. A noté qu&rsquo;ubuntu vous demandera certainement si vous souhaitez continuer avant d&rsquo;installer ces paquets (surtout si ça utilise de l&rsquo;espace !).</li>
+</ol>
+<p>Une petite remarque qui évitera des <strong>problèmes</strong> : <strong>vous ne pouvez pas lancer 2 instances de Synaptic</strong> (le logiciel qui gère les installations/MAJ sur ubuntu) en même temps. Dans le cas contraire il vous renverra une erreur dans ce genre : « Impossible de verrouiller /var/lib/apt/lists/lock &#8211; open (11: Ressource temporairement non disponible) » (ou en anglais).</p>
+<p>Voilà les 3 méthodes les plus connus, je pense avoir tout dit néanmoins si vous avez des questions vous pouvez toujours faire un tour <a href="https://www.tutoriels-video.fr/forum/" target="_self">sur le forum</a> :).</p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce &lt;strong&gt;tutoriel vidéo&lt;/strong&gt;, je vous montre &lt;strong&gt;3 méthodes différentes&lt;/strong&gt; pour &lt;strong&gt;mettre à jour&lt;/strong&gt; facilement &lt;strong&gt;ces logiciels sur Ubuntu&lt;/strong&gt; ! En plus, ce qui est pratique sur Ubuntu c&#x27;est que tous les logiciels installés se &lt;strong&gt;mettent à jour en même temps&lt;/strong&gt;. Pour comprendre pourquoi, il faut découvrir comment fonctionne Ubuntu au niveau de l&#x27;installation/mise à jour des logiciels. En effet, c&#x27;est &lt;strong&gt;fondamentalement différent de Windows&lt;/strong&gt; !
+
+Pour faire simple, les &lt;strong&gt;dépôts&lt;/strong&gt; sont des &lt;strong&gt;serveurs officiels&lt;/strong&gt; qui contiennent la &lt;strong&gt;plupart des paquets &lt;/strong&gt;(donc &lt;strong&gt;logiciels&lt;/strong&gt;). Cela représente plusieurs avantages ! Premièrement c&#x27;est plus &lt;strong&gt;simple pour installer&lt;/strong&gt; des programmes puisqu&#x27;on a pas besoin d&#x27;aller chercher les fichiers d&#x27;installation sur internet.
+
+Deuxièmement, pour &lt;strong&gt;les mises à jour&lt;/strong&gt; c&#x27;est encore plus simple, il suffit interrogée ces dépôts pour leurs demandé si des nouvelles versions de logiciels existent, si oui ils nous envoient les fichiers nécessaires à la mise à jour. C&#x27;est d&#x27;ailleurs pour cela que&lt;strong&gt; tous les logiciels se mettent à jour en même temps &lt;/strong&gt;!
+
+Enfin au niveau de la &lt;strong&gt;sécurité&lt;/strong&gt; c&#x27;est mieux : comme tous les logiciels sont sur des &lt;strong&gt;serveurs officiels&lt;/strong&gt;, les fichiers sont &lt;strong&gt;contrôlés&lt;/strong&gt; donc &lt;strong&gt;sûr&lt;/strong&gt; ! En plus, notre système d&#x27;exploitation et ces logiciels sont à jour puisque ce système facilite la vie de l&#x27;utilisateur :).
+
+Bon, j&#x27;espère vous avoir donné envie de voir la vidéo :
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed width=&quot;800px&quot;]http://www.dailymotion.com/video/xdz7om_tutoriel-video-mettre-a-jour-ces-lo_tech[/embed]
+&lt;em&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xdz7om_tutoriel-video-mettre-a-jour-ces-lo_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-MiseAJour.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+J&#x27;espère que la vidéo vous aura plu et que vous avez tout compris ! Dans le doute, un petit résumé écrit ne vous fera pas de mal :
+&lt;ol&gt;
+	&lt;li&gt;&lt;strong&gt;Première méthode&lt;/strong&gt; : en passant par le &lt;strong&gt;gestionnaire de mises à jour&lt;/strong&gt;. Normalement celui ci se lance automatiquement au démarrage de l&#x27;ordinateur, vous n&#x27;avez qu&#x27;a appuyer sur &quot;installer les mises à jour&quot; et mettre votre mot de passe. S&#x27;il ne se lance pas automatiquement, on peut le retrouver en allant dans : système/administration/gestionnaire de mises à jour.&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;Deuxième méthode&lt;/strong&gt;s : en passant par le &lt;strong&gt;gestionnaire de paquets synaptic&lt;/strong&gt; qui est disponible dans : système/administration/gestionnaire de paquets synaptic. Lorsqu&#x27;il se lance, vous entrez votre mot de passe, ensuite vous cliquez sur &quot;recharger&quot; puis &quot;mettre à jour&quot;, &quot;appliquer&quot; et de nouveau &quot;appliquer&quot;.&lt;/li&gt;
+	&lt;li&gt;&lt;strong&gt;Troisième méthodes&lt;/strong&gt; : avec le &lt;strong&gt;terminal en ligne de commande&lt;/strong&gt;. Pour ce faire, vous allez dans applications/accessoires/terminale. Lorsque la console est lancée, vous devez taper une première ligne de commande qui est : &quot;&lt;strong&gt;sudo apt-get update&lt;/strong&gt;&quot; qui permet de trouver les mises à jour (il interroge les dépôts en fait). Ensuite il faut taper une seconde lignes : &quot;&lt;strong&gt;sudo apt-get upgrade&lt;/strong&gt;&quot; qui permet de télécharger et installer les paquets pour faire les mises à jours. A noté qu&#x27;ubuntu vous demandera certainement si vous souhaitez continuer avant d&#x27;installer ces paquets (surtout si ça utilise de l&#x27;espace !).&lt;/li&gt;
+&lt;/ol&gt;
+Une petite remarque qui évitera des &lt;strong&gt;problèmes&lt;/strong&gt; : &lt;strong&gt;vous ne pouvez pas lancer 2 instances de Synaptic&lt;/strong&gt; (le logiciel qui gère les installations/MAJ sur ubuntu) en même temps. Dans le cas contraire il vous renverra une erreur dans ce genre : &quot;Impossible de verrouiller /var/lib/apt/lists/lock - open (11: Ressource temporairement non disponible)&quot; (ou en anglais).
+
+Voilà les 3 méthodes les plus connus, je pense avoir tout dit néanmoins si vous avez des questions vous pouvez toujours faire un tour &lt;a href=&quot;https://www.tutoriels-video.fr/forum/&quot; target=&quot;_self&quot;&gt;sur le forum&lt;/a&gt; :).
+
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+</body>
+</html>

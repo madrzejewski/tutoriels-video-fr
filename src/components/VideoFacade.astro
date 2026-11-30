@@ -1,0 +1,23 @@
+---
+/*
+ * Vidéos YouTube chargées au clic : l'article n'affiche qu'une vignette locale
+ * (aucune requête vers YouTube avant le clic). Au clic, le lien est remplacé
+ * par le lecteur youtube-nocookie, qui démarre aussitôt. Sans JavaScript, ou
+ * avec Ctrl/⌘ + clic, le lien ouvre la vidéo sur YouTube.
+ */
+---
+<script>
+  document.addEventListener('click', event => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-youtube]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtube ?? '')}?autoplay=1`;
+    iframe.title = link.dataset.title ?? 'Vidéo du tutoriel';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    link.replaceWith(iframe);
+    iframe.focus();
+  });
+</script>

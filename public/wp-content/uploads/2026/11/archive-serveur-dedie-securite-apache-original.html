@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Sécuriser votre serveur Web avec 2 modules apache : suEXEC et suPHP (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Sécuriser votre serveur Web avec 2 modules apache : suEXEC et suPHP », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/">https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/</a></li>
+<li>Publié le : 2011-08-31T16:11:58</li>
+<li>Dernière modification avant la mise à jour : 2016-07-08T16:13:20</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : administration, apache, dédié, 384, 383, 25, 411, 67, 389, 390</li>
+<li>Identifiant WordPress : 1657, slug : securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Sécuriser votre serveur Web avec 2 modules apache : suEXEC et suPHP</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/#Installation_de_suEXEC" >Installation de suEXEC</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/#Installation_de_suPHP" >Installation de suPHP</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-3" href="https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/#Modification_des_virtualhosts" >Modification des virtualhosts</a></li><li class='ez-toc-page-1 ez-toc-heading-level-2'><a class="ez-toc-link ez-toc-heading-4" href="https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/#Problemes_avec_les_htaccess_et_les_erreurs_500" >Problèmes avec les htaccess et les erreurs 500</a></li></ul></nav></div>
+<p><img loading="lazy" decoding="async" class="alignleft size-full wp-image-1681" title="logo_tutoriel_suphp_securite" src="https://www.tutoriels-video.fr/wp-content/uploads/2011/08/logo_tutoriel_suphp_securite.png" alt="" width="170" height="83" />Dans ce tuto vidéo (<a title="Sommaire des tutos sur l'administration d'un serveur" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/">sommaire ici</a>), nous allons voir comment installer et configurer 2 extensions apache, <strong>suEXEC</strong> et <strong>suPHP</strong>, qui permettent d&rsquo;augmenter la sécurité de votre serveur. Par défaut, lorsque apache travaille sur un fichier ou un script php, il le fait en tant qu&rsquo;utilisateur<strong> www-data</strong> (l&rsquo;utilisateur apache du système, qui possède des droits particuliers). Le problème, c&rsquo;est que si un de ces scripts est mal conçu et possède une faille de sécurité, un pirate peut avoir accès à cet utilisateur système qui possède des droits importants.</p>
+<p>Les extensions <strong>suEXEC et suPHP</strong> permettent de remédier à ce problème. En effet, avec ces extensions le serveur web travaille sur ces fichiers avec l’utilisateur propriétaire des fichiers (qui possèdent des droits classiques). Si vous avez suivi depuis le début de mes vidéos sur le serveur dédié, vous devriez déjà avoir une configuration similaire, c&rsquo;est-à-dire : <strong>un site = un utilisateur</strong>. C&rsquo;est maintenant que ça prend tout sont sens, car ça va nous simplifier grandement les choses.</p>
+<p>En plus d&rsquo;améliorer la sécurité, ces 2 modules permettent de régler certains problèmes avec vos scripts et CMS comme WordPress. En effet, sur WordPress pour mettre à jour son blog ou ajouter des extensions, on peut utiliser un script qui le fait de manière automatique. Le problème, c&rsquo;est que ce script doit pouvoir créer des fichiers sur votre serveur, ce qui n&rsquo;est pas possible si l&rsquo;utilisateur qui exécute le script est www-data (puisque le dossier appartient à l&rsquo;utilisateur qui possède le site).</p>
+<div style="text-align: center;">
+<iframe loading="lazy" title="Sécuriser son serveur web avec suEXEC et suPHP" width="500" height="375" src="https://www.youtube.com/embed/nxlw9v7UyxU?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+(Pour la version Dailymotion, <a title="Vidéo sur Dailymotion" href="https://www.dailymotion.com/video/xks1ja_tutoriel-video-securiser-son-serveur-web-avec-2-modules-apache-suexec-et-suphp_tech" target="_blank">cliquez sur ce lien</a>) &#8211; <a href="https://www.tutoriels-video.fr/videos/Serveur-dedie/tuto_dedie_securite_suexec_suphp.mp4">Télécharger la vidéo</a></div>
+<h2><span class="ez-toc-section" id="Installation_de_suEXEC"></span>Installation de suEXEC<span class="ez-toc-section-end"></span></h2>
+<p>Le premier module à installer est suEXEC, c&rsquo;est lui qui permet de lancer les scripts de types CGI avec l&rsquo;utilisateur qui possède le script. L&rsquo;installation se fait en 2 temps :</p>
+<span class="pastacode_message">Installation de suexec</span>
+<p>En ce qui concerne la configuration c&rsquo;est très simple, un fichier à éditer ici /etc/apache2/suexec/www-data. Sur la première ligne vous placer le chemin du dossier qui contient tout vos sites web, dans notre cas « /home ». Sur la seconde ligne, vous placer le dossier qui contient tout les fichiers du site web, par défaut c&rsquo;est « public_html » mais comme nous avons modifié /etc/apache2/mods-available/userdir.conf, c&rsquo;est « www ».</p>
+<h2><span class="ez-toc-section" id="Installation_de_suPHP"></span>Installation de suPHP<span class="ez-toc-section-end"></span></h2>
+<p>On doit ensuite installer suPHP qui permet d&rsquo;exécuter les scripts php avec l&rsquo;utilisateur propriétaire. Il est dépendant de suEXEC, vous devez donc installer et configurer suEXEC d&rsquo;abord.</p>
+<span class="pastacode_message">Installation de suPHP</span>
+<p>Au niveau de la configuration, encore une fois c&rsquo;est très simple, il suffit d&rsquo;éditeur /etc/suphp/suphp.conf.</p>
+
+<h2><span class="ez-toc-section" id="Modification_des_virtualhosts"></span>Modification des virtualhosts<span class="ez-toc-section-end"></span></h2>
+<p>On doit modifier tout les fichiers virtualhosts de nos différents sites pour préciser à suPHP avec quel utilisateur et groupe il doit exécuter les scripts. C&rsquo;est à cette étape que ça devient compliqué si vous n&rsquo;avez pas suivi mes conseils de « 1 site = 1 utilisateur ».</p>
+<p>Avant de faire les modif, vous devez désactiver le module php5 d’apache pour que suPHP prenne la relève. Pour cela un petit <strong>a2dismod php5</strong> fait l&rsquo;affaire.</p>
+<p>Vous devez donc ajouter sur chaque fichier virtualhost de vos sites (sauf default), cette ligne :</p>
+<span class="pastacode_message">Configuration de l&#039;utilisateur sur Apache</span>
+<h2><span class="ez-toc-section" id="Problemes_avec_les_htaccess_et_les_erreurs_500"></span>Problèmes avec les htaccess et les erreurs 500<span class="ez-toc-section-end"></span></h2>
+<p>Lorsqu&rsquo;on installe suEXEC et suPHP on rencontre plusieurs problèmes. Comme on est obligé de désactiver php5 pour que suPHP prenne le relais, on doit refaire tout nos fichiers .htaccess. En effet, toute les directives spécifiques à php (donc celle qui commence par php_flag ou php_value) feront planter le .htaccess et provoquera une erreur 500. Ça vient tout simplement du fait qu&rsquo;apache ne sait pas quoi faire, pour lui php n&rsquo;est pas installé, donc il ne connaît pas ces directives.</p>
+<p>La solution est de créer un fichier php.ini à la racine de votre site avec toutes les configurations pour php et de placer ce bout de code dans votre fichier .htaccess en prenant garde de bien noter le chemin absolue vers la racine de votre site.</p>
+<span class="pastacode_message">Configuration php.ini personnalisé</span>
+<p>Et voici, par exemple, la ligne qu&rsquo;il faut ajouter dans le fichier php.ini pour Roundcube : suhosin.session.encrypt=Off. La syntaxe est légèrement différentes des .htaccess, donc si vous avez du mal à comprendre, je vous renvoie sur <a title="Liste des directives PHP.ini" href="http://fr2.php.net/manual/en/ini.list.php">cette page de la documentation</a> PHP qui explique toutes les directives que l&rsquo;on peut mettre dans un fichier php.ini.</p>
+<p>Voilà, ce tutoriel est terminé, n&rsquo;hésitez pas à faire vos propres recherches pour augmenter la sécurité de votre serveur. Vous pouvez par exemple creuser du côté du module apache pour la sécurité (mod_security), ou bien Chrooter tous les répertoires home des utilisateurs, installer l&rsquo;application « snort », désactiver les services inutiles, surveiller les logs régulièrement et etc&#8230; .</p>
+<p>Si vous avez des questions, n&rsquo;hésitez pas à laisser un commentaire. Si vous avez apprécié le tutoriel, vous pouvez le partager sur Twitter/Facebook et rejoindre la page <a title="Page facebook du blog" href="https://www.facebook.com/tutorielvideo">facebook</a> du blog.</p>
+<p><em>(Image à la une : <a href="http://fr.freeimages.com/photo/barbed-wire-fence-1312514">Barbed wire fence</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>&lt;img class=&quot;alignleft size-full wp-image-1681&quot; title=&quot;logo_tutoriel_suphp_securite&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2011/08/logo_tutoriel_suphp_securite.png&quot; alt=&quot;&quot; width=&quot;170&quot; height=&quot;83&quot; /&gt;Dans ce tuto vidéo (&lt;a title=&quot;Sommaire des tutos sur l&#x27;administration d&#x27;un serveur&quot; href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/&quot;&gt;sommaire ici&lt;/a&gt;), nous allons voir comment installer et configurer 2 extensions apache, &lt;strong&gt;suEXEC&lt;/strong&gt; et &lt;strong&gt;suPHP&lt;/strong&gt;, qui permettent d&#x27;augmenter la sécurité de votre serveur. Par défaut, lorsque apache travaille sur un fichier ou un script php, il le fait en tant qu&#x27;utilisateur&lt;strong&gt; www-data&lt;/strong&gt; (l&#x27;utilisateur apache du système, qui possède des droits particuliers). Le problème, c&#x27;est que si un de ces scripts est mal conçu et possède une faille de sécurité, un pirate peut avoir accès à cet utilisateur système qui possède des droits importants.
+
+Les extensions &lt;strong&gt;suEXEC et suPHP&lt;/strong&gt; permettent de remédier à ce problème. En effet, avec ces extensions le serveur web travaille sur ces fichiers avec l’utilisateur propriétaire des fichiers (qui possèdent des droits classiques). Si vous avez suivi depuis le début de mes vidéos sur le serveur dédié, vous devriez déjà avoir une configuration similaire, c&#x27;est-à-dire : &lt;strong&gt;un site = un utilisateur&lt;/strong&gt;. C&#x27;est maintenant que ça prend tout sont sens, car ça va nous simplifier grandement les choses.
+
+En plus d&#x27;améliorer la sécurité, ces 2 modules permettent de régler certains problèmes avec vos scripts et CMS comme Wordpress. En effet, sur Wordpress pour mettre à jour son blog ou ajouter des extensions, on peut utiliser un script qui le fait de manière automatique. Le problème, c&#x27;est que ce script doit pouvoir créer des fichiers sur votre serveur, ce qui n&#x27;est pas possible si l&#x27;utilisateur qui exécute le script est www-data (puisque le dossier appartient à l&#x27;utilisateur qui possède le site).
+
+&lt;div style=&quot;text-align: center;&quot;&gt;
+[embed]https://www.youtube.com/watch?v=nxlw9v7UyxU[/embed]
+(Pour la version Dailymotion, &lt;a title=&quot;Vidéo sur Dailymotion&quot; href=&quot;http://www.dailymotion.com/video/xks1ja_tutoriel-video-securiser-son-serveur-web-avec-2-modules-apache-suexec-et-suphp_tech&quot; target=&quot;_blank&quot;&gt;cliquez sur ce lien&lt;/a&gt;) - &lt;a href=&quot;https://www.tutoriels-video.fr/videos/Serveur-dedie/tuto_dedie_securite_suexec_suphp.mp4&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/div&gt;
+
+&lt;h2&gt;Installation de suEXEC&lt;/h2&gt;
+
+Le premier module à installer est suEXEC, c&#x27;est lui qui permet de lancer les scripts de types CGI avec l&#x27;utilisateur qui possède le script. L&#x27;installation se fait en 2 temps :
+
+[pastacode lang=&quot;bash&quot; message=&quot;Installation de suexec&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+apt-get install apache2-suexec
+apt-get install apache2-suexec-custom
+[/pastacode]
+
+En ce qui concerne la configuration c&#x27;est très simple, un fichier à éditer ici /etc/apache2/suexec/www-data. Sur la première ligne vous placer le chemin du dossier qui contient tout vos sites web, dans notre cas &quot;/home&quot;. Sur la seconde ligne, vous placer le dossier qui contient tout les fichiers du site web, par défaut c&#x27;est &quot;public_html&quot; mais comme nous avons modifié /etc/apache2/mods-available/userdir.conf, c&#x27;est &quot;www&quot;.
+
+&lt;h2&gt;Installation de suPHP&lt;/h2&gt;
+
+On doit ensuite installer suPHP qui permet d&#x27;exécuter les scripts php avec l&#x27;utilisateur propriétaire. Il est dépendant de suEXEC, vous devez donc installer et configurer suEXEC d&#x27;abord.
+
+[pastacode lang=&quot;bash&quot; message=&quot;Installation de suPHP&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+apt-get install libapache2-mod-suphp
+[/pastacode]
+
+Au niveau de la configuration, encore une fois c&#x27;est très simple, il suffit d&#x27;éditeur /etc/suphp/suphp.conf.
+
+[pastacode lang=&quot;apacheconf&quot; path_id=&quot;codes/suexec-suphp/suphp.conf&quot; highlight=&quot;&quot; lines=&quot;&quot; provider=&quot;file&quot;/]
+
+&lt;h2&gt;Modification des virtualhosts&lt;/h2&gt;
+
+On doit modifier tout les fichiers virtualhosts de nos différents sites pour préciser à suPHP avec quel utilisateur et groupe il doit exécuter les scripts. C&#x27;est à cette étape que ça devient compliqué si vous n&#x27;avez pas suivi mes conseils de &quot;1 site = 1 utilisateur&quot;.
+
+Avant de faire les modif, vous devez désactiver le module php5 d’apache pour que suPHP prenne la relève. Pour cela un petit &lt;strong&gt;a2dismod php5&lt;/strong&gt; fait l&#x27;affaire.
+
+Vous devez donc ajouter sur chaque fichier virtualhost de vos sites (sauf default), cette ligne :
+
+[pastacode lang=&quot;apacheconf&quot; message=&quot;Configuration de l&#x27;utilisateur sur Apache&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+# Nom d&#x27;utilisateur, nom du groupe, généralement identique
+SuexecUserGroup tutorielvideo tutorielvideo
+[/pastacode]
+
+&lt;h2&gt;Problèmes avec les htaccess et les erreurs 500&lt;/h2&gt;
+
+Lorsqu&#x27;on installe suEXEC et suPHP on rencontre plusieurs problèmes. Comme on est obligé de désactiver php5 pour que suPHP prenne le relais, on doit refaire tout nos fichiers .htaccess. En effet, toute les directives spécifiques à php (donc celle qui commence par php_flag ou php_value) feront planter le .htaccess et provoquera une erreur 500. Ça vient tout simplement du fait qu&#x27;apache ne sait pas quoi faire, pour lui php n&#x27;est pas installé, donc il ne connaît pas ces directives.
+
+La solution est de créer un fichier php.ini à la racine de votre site avec toutes les configurations pour php et de placer ce bout de code dans votre fichier .htaccess en prenant garde de bien noter le chemin absolue vers la racine de votre site.
+
+[pastacode lang=&quot;apacheconf&quot; message=&quot;Configuration php.ini personnalisé&quot; highlight=&quot;&quot; provider=&quot;manual&quot;]
+&lt;IfModule mod_suphp.c&gt;
+suPHP_ConfigPath /home/roundcube/www
+&lt;/IfModule&gt;
+[/pastacode]
+
+Et voici, par exemple, la ligne qu&#x27;il faut ajouter dans le fichier php.ini pour Roundcube : suhosin.session.encrypt=Off. La syntaxe est légèrement différentes des .htaccess, donc si vous avez du mal à comprendre, je vous renvoie sur &lt;a title=&quot;Liste des directives PHP.ini&quot; href=&quot;http://fr2.php.net/manual/en/ini.list.php&quot;&gt;cette page de la documentation&lt;/a&gt; PHP qui explique toutes les directives que l&#x27;on peut mettre dans un fichier php.ini.
+
+Voilà, ce tutoriel est terminé, n&#x27;hésitez pas à faire vos propres recherches pour augmenter la sécurité de votre serveur. Vous pouvez par exemple creuser du côté du module apache pour la sécurité (mod_security), ou bien Chrooter tous les répertoires home des utilisateurs, installer l&#x27;application &quot;snort&quot;, désactiver les services inutiles, surveiller les logs régulièrement et etc... .
+
+Si vous avez des questions, n&#x27;hésitez pas à laisser un commentaire. Si vous avez apprécié le tutoriel, vous pouvez le partager sur Twitter/Facebook et rejoindre la page &lt;a title=&quot;Page facebook du blog&quot; href=&quot;http://www.facebook.com/tutorielvideo&quot;&gt;facebook&lt;/a&gt; du blog.
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;http://fr.freeimages.com/photo/barbed-wire-fence-1312514&quot;&gt;Barbed wire fence&lt;/a&gt;)&lt;/em&gt;</pre>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Navigateurs pour le contrôle visuel (scripts/visual-check.mjs) et
+# l'audit d'accessibilité (scripts/a11y-check.mjs).
+FROM mcr.microsoft.com/playwright:v1.58.2-noble
+RUN npm install --prefix /opt/browser --no-audit --no-fund playwright@1.58.2 axe-core@4.10.3
+WORKDIR /app
+CMD ["node", "scripts/visual-check.mjs"]

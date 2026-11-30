@@ -1,0 +1,384 @@
+[
+  {
+    "slug": "site",
+    "theme": "site",
+    "kicker": "Tutoriels vidéo depuis 2009",
+    "label": "Linux et serveurs en vidéo",
+    "visual": {
+      "type": "list",
+      "title": "Les séries",
+      "items": [
+        "Administrer un serveur dédié sous Debian",
+        "Découvrir la console Linux",
+        "Ubuntu pour les débutants",
+        "Et aussi : MySQL, VNC, VirtualBox…"
+      ]
+    }
+  },
+  {
+    "slug": "comment-faire-des-screencasts-sur-windows-ou-linux",
+    "theme": "autres",
+    "kicker": "Vidéo",
+    "label": "Faire des screencasts",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "# enregistrer son écran avec OBS Studio",
+        "$ sudo apt install obs-studio"
+      ]
+    }
+  },
+  {
+    "slug": "comment-faire-un-serveur-upnp-avec-mediatomb",
+    "theme": "autres",
+    "kicker": "Réseau local",
+    "label": "Serveur UPnP / DLNA",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt install gerbera",
+        "$ sudo systemctl enable --now gerbera"
+      ]
+    }
+  },
+  {
+    "slug": "controler-un-ordinateur-a-distance-grace-a-vnc",
+    "theme": "autres",
+    "kicker": "Bureau à distance",
+    "label": "Contrôler un PC avec VNC",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "# l'adresse IP de la machine à contrôler",
+        "$ hostname -I",
+        "$ ip a"
+      ]
+    }
+  },
+  {
+    "slug": "installation-et-configuration-dun-serveur-freenas",
+    "theme": "autres",
+    "kicker": "Stockage",
+    "label": "FreeNAS, devenu TrueNAS",
+    "visual": {
+      "type": "disks",
+      "disks": [
+        "disque 1",
+        "disque 2"
+      ],
+      "caption": "miroir ZFS",
+      "shares": [
+        "SMB",
+        "NFS",
+        "FTP"
+      ]
+    }
+  },
+  {
+    "slug": "installer-linux-sur-un-ordinateur-avec-windows-dual-boot",
+    "theme": "autres",
+    "kicker": "Installation",
+    "label": "Linux à côté de Windows",
+    "visual": {
+      "type": "partitions",
+      "parts": [
+        [
+          "Windows",
+          4,
+          "win"
+        ],
+        [
+          "/",
+          3,
+          "root"
+        ],
+        [
+          "swap",
+          1.5,
+          "swap"
+        ],
+        [
+          "/home",
+          3,
+          "home"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "installer-linux-sur-une-cle-usb",
+    "theme": "autres",
+    "kicker": "Installation",
+    "label": "Linux sur une clé USB",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ lsblk",
+        "$ sudo dd if=ubuntu.iso of=/dev/sdX bs=4M \\",
+        "    status=progress oflag=sync"
+      ]
+    }
+  },
+  {
+    "slug": "introduction-a-mysql-quelques-requetes-de-base",
+    "theme": "web",
+    "kicker": "Bases de données",
+    "label": "Les requêtes SQL de base",
+    "visual": {
+      "type": "terminal",
+      "title": "MariaDB",
+      "lines": [
+        "> SELECT * FROM news WHERE id = 1;",
+        "> SELECT titre, contenu FROM news",
+        "    ORDER BY date_publication DESC",
+        "    LIMIT 10;"
+      ]
+    }
+  },
+  {
+    "slug": "lancer-ubuntu-dans-windows-avec-virtualbox",
+    "theme": "autres",
+    "kicker": "Virtualisation",
+    "label": "Ubuntu dans Windows avec VirtualBox",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "# additions invité, dans la VM",
+        "$ sudo sh /media/$USER/VBox_GAs_*/VBoxLinuxAdditions.run",
+        "$ sudo usermod -aG vboxsf $USER"
+      ]
+    }
+  },
+  {
+    "slug": "lancer-windows-linux-virtualbo",
+    "theme": "autres",
+    "kicker": "Virtualisation",
+    "label": "Windows dans Linux avec VirtualBox",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt install virtualbox"
+      ]
+    }
+  },
+  {
+    "slug": "quelques-effets-graphiques-sur-linux-ubuntu",
+    "theme": "ubuntu",
+    "kicker": "Bureau Linux",
+    "label": "Effets graphiques",
+    "visual": {
+      "type": "desktop",
+      "variant": "effects"
+    }
+  },
+  {
+    "slug": "decouverte-generale-de-linterface-dubuntu",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Découvrir l'interface",
+    "visual": {
+      "type": "desktop",
+      "variant": "plain"
+    }
+  },
+  {
+    "slug": "des-effets-graphiques-de-folie-pour-votre-bureau-ubuntu-avec-compiz-fusion",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Compiz et les effets du bureau",
+    "visual": {
+      "type": "desktop",
+      "variant": "effects"
+    }
+  },
+  {
+    "slug": "editer-un-fichier-en-mode-administrateur-sur-ubuntu",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Éditer en administrateur",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudoedit /etc/default/grub",
+        "$ EDITOR=nano sudoedit /etc/default/grub"
+      ]
+    }
+  },
+  {
+    "slug": "guide-videos-dubuntu-pour-les-debutants",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Le guide vidéo",
+    "visual": {
+      "type": "list",
+      "items": [
+        "Installer Ubuntu",
+        "Le dual boot",
+        "Installer des logiciels",
+        "Les mises à jour",
+        "La console",
+        "Personnaliser le bureau"
+      ]
+    }
+  },
+  {
+    "slug": "installation-basique-dubuntu-2",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Installer Ubuntu",
+    "visual": {
+      "type": "partitions",
+      "parts": [
+        [
+          "/  ext4",
+          4,
+          "root"
+        ],
+        [
+          "swap",
+          1.5,
+          "swap"
+        ],
+        [
+          "/home",
+          5,
+          "home"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "installer-des-logiciels-sur-ubuntu",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Installer des logiciels",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt update",
+        "$ sudo apt install vlc",
+        "$ apt search \"lecteur video\""
+      ]
+    }
+  },
+  {
+    "slug": "installer-ubuntu-tout-en-conservant-windows-dual-boot",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Le dual boot",
+    "visual": {
+      "type": "partitions",
+      "parts": [
+        [
+          "Windows",
+          5,
+          "win"
+        ],
+        [
+          "Ubuntu",
+          5,
+          "root"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "mettre-a-jour-ces-logiciels-sur-ubuntu",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Les mises à jour",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt update",
+        "$ sudo apt upgrade",
+        "$ sudo snap refresh"
+      ]
+    }
+  },
+  {
+    "slug": "multimedia-et-les-codecs-proprietaires-sur-ubuntu",
+    "theme": "ubuntu",
+    "kicker": "Ubuntu pour les débutants",
+    "label": "Multimédia et codecs",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt install ubuntu-restricted-extras",
+        "$ sudo apt install libdvd-pkg",
+        "$ sudo apt install vlc"
+      ]
+    }
+  },
+  {
+    "slug": "personnaliser-lecran-de-connexion-dubuntu-gdm",
+    "theme": "ubuntu",
+    "kicker": "Personnaliser Ubuntu",
+    "label": "L'écran de connexion (GDM)",
+    "visual": {
+      "type": "file",
+      "title": "/etc/gdm3/greeter.dconf-defaults",
+      "lines": [
+        "[org/gnome/login-screen]",
+        "disable-user-list=true"
+      ]
+    }
+  },
+  {
+    "slug": "personnaliser-lecran-de-demarrage-dubuntu",
+    "theme": "ubuntu",
+    "kicker": "Personnaliser Ubuntu",
+    "label": "L'écran de démarrage (Plymouth)",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt install plymouth-themes",
+        "$ sudo update-alternatives --config default.plymouth",
+        "$ sudo update-initramfs -u"
+      ]
+    }
+  },
+  {
+    "slug": "personnaliser-son-environnement-de-travail-ubuntu",
+    "theme": "ubuntu",
+    "kicker": "Personnaliser Ubuntu",
+    "label": "L'environnement de travail",
+    "visual": {
+      "type": "terminal",
+      "lines": [
+        "$ sudo apt install gnome-tweaks \\",
+        "    gnome-shell-extension-manager"
+      ]
+    }
+  },
+  {
+    "slug": "personnaliser-ubuntu-lecran-de-boot",
+    "theme": "ubuntu",
+    "kicker": "Personnaliser Ubuntu",
+    "label": "L'écran de boot (GRUB)",
+    "visual": {
+      "type": "file",
+      "title": "/etc/default/grub",
+      "lines": [
+        "GRUB_TIMEOUT_STYLE=menu",
+        "GRUB_TIMEOUT=5",
+        "GRUB_GFXMODE=1920x1080,auto"
+      ]
+    }
+  },
+  {
+    "slug": "personnaliser-laffichage-son-ftp",
+    "theme": "web",
+    "kicker": "Apache",
+    "label": "Personnaliser un listing de dossier",
+    "visual": {
+      "type": "file",
+      "title": ".htaccess",
+      "lines": [
+        "Options +Indexes",
+        "HeaderName /tutoriel/ftp/header.htm",
+        "IndexOptions FancyIndexing HTMLTable"
+      ]
+    }
+  }
+]

@@ -1,0 +1,111 @@
+# Build du site statique, vérifications, puis déploiement par rsync en SSH vers
+# le compte Linux du serveur (Nginx y sert le dossier). Aucune valeur de
+# connexion dans ce fichier : tout vient des secrets du dépôt (README, « Déploiement »).
+name: Build et déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Dates de mise à jour des articles modifiés
+        run: node scripts/check-updated.mjs
+
+      - name: Vérification TypeScript et Astro
+        run: npm run check
+
+      - name: Build (Astro + index Pagefind)
+        run: npm run build
+        env:
+          # Umami : variables du dépôt (Settings > Secrets and variables >
+          # Actions > Variables). Absentes : site construit sans mesure.
+          PUBLIC_ANALYTICS_URL: ${{ vars.PUBLIC_ANALYTICS_URL }}
+          PUBLIC_ANALYTICS_WEBSITE_ID: ${{ vars.PUBLIC_ANALYTICS_WEBSITE_ID }}
+
+      - name: Config Nginx générée à jour
+        run: |
+          npm run nginx:gen
+          git diff --exit-code -- deploy/nginx/ || { echo "deploy/nginx/ n'est pas à jour : lancer npm run nginx:gen et committer."; exit 1; }
+
+      - name: Nginx avec la config du dépôt
+        run: |
+          docker run -d --name nginx-test -p 127.0.0.1:8088:8080 \
+            -v "$PWD/dist:/srv/tutoriels-video/site:ro" \
+            -v "$PWD/deploy/nginx:/etc/nginx/tutoriels-video:ro" \
+            -v "$PWD/deploy/nginx/test/local.conf:/etc/nginx/conf.d/default.conf:ro" \
+            nginx:1.28-alpine
+          sleep 2
+          docker exec nginx-test nginx -t
+
+      - name: Vérification des URL (build et Nginx)
+        run: npm run verify -- --nginx http://127.0.0.1:8088
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist/
+
+      - name: Clé SSH et empreinte du serveur
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: rsync
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          # --delay-updates : les fichiers sont tous mis en place à la fin, le
+          # site ne sert jamais un mélange d'ancien et de nouveau HTML.
+          rsync -rlz --delete --delay-updates --checksum --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -p ${DEPLOY_PORT:-22} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH%/}/"
+
+      - name: Nettoyage
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

@@ -1,0 +1,90 @@
+---
+/*
+ * Recherche locale (Pagefind). L'index est généré au build dans /pagefind/ et
+ * chargé seulement sur cette page : aucun service externe. Sans JavaScript, le
+ * formulaire reste là mais les résultats ne s'affichent pas (message dédié).
+ * Les anciennes URL WordPress /?s=… sont redirigées ici par Nginx.
+ */
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title={`Recherche - ${SITE.name}`} description="Rechercher dans les tutoriels de Tutoriels-Video." noindex>
+  <section class="hero hero-small">
+    <div class="wrap narrow">
+      <h1>Rechercher un tutoriel</h1>
+      <form class="search-form" action="/recherche/" method="get" role="search" data-search-form>
+        <label class="sr-only" for="q">Mots-clés</label>
+        <input id="q" type="search" name="q" placeholder="ssh, apache, dual boot…" autocomplete="off" enterkeyhint="search" data-search-input />
+        <button type="submit">Rechercher</button>
+      </form>
+    </div>
+  </section>
+  <div class="wrap narrow section-pad">
+    <p class="search-status" role="status" data-search-status>
+      <noscript>La recherche a besoin de JavaScript. Vous pouvez aussi parcourir les rubriques depuis le menu.</noscript>
+    </p>
+    <ol class="search-results" data-search-results></ol>
+  </div>
+  <template data-search-item>
+    <li class="search-result">
+      <a data-link><span class="search-result-title" data-title></span></a>
+      <p class="search-result-excerpt" data-excerpt></p>
+    </li>
+  </template>
+</Base>
+
+<script>
+  interface ResultData { url: string; excerpt: string; meta: Record<string, string | undefined> }
+  interface Pagefind {
+    options(o: Record<string, unknown>): Promise<void>;
+    search(term: string): Promise<{ results: { data(): Promise<ResultData> }[] }>;
+    debouncedSearch(term: string, o?: Record<string, unknown>, timeout?: number): Promise<{ results: { data(): Promise<ResultData> }[] } | null>;
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-search-form]')!;
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const status = document.querySelector<HTMLElement>('[data-search-status]')!;
+  const list = document.querySelector<HTMLOListElement>('[data-search-results]')!;
+  const template = document.querySelector<HTMLTemplateElement>('[data-search-item]')!;
+
+  let engine: Promise<Pagefind | null> | undefined;
+  const bundle = '/pagefind/pagefind.js';
+  const load = () => (engine ??= import(/* @vite-ignore */ bundle)
+    .then(async (pf: Pagefind) => { await pf.options({ excerptLength: 26 }); return pf; })
+    .catch(() => null));
+
+  const plural = (n: number) => (n > 1 ? 's' : '');
+
+  async function run(term: string, immediate = false) {
+    if (!term) { list.replaceChildren(); status.textContent = 'Tapez un ou plusieurs mots : ssh, apache, ubuntu, sauvegarde…'; return; }
+    const pf = await load();
+    if (!pf) { status.textContent = import.meta.env.DEV ? "L'index de recherche n'existe qu'après un build (npm run build)." : "La recherche n'a pas pu se charger."; return; }
+    status.textContent = 'Recherche…';
+    const search = immediate ? await pf.search(term) : await pf.debouncedSearch(term, {}, 150);
+    if (!search || term !== input.value.trim()) return;
+    const results = await Promise.all(search.results.slice(0, 20).map(r => r.data()));
+    if (term !== input.value.trim()) return;
+    list.replaceChildren(...results.map(r => {
+      const item = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      item.querySelector<HTMLAnchorElement>('[data-link]')!.href = r.url;
+      item.querySelector('[data-title]')!.textContent = r.meta.title ?? r.url;
+      item.querySelector('[data-excerpt]')!.innerHTML = r.excerpt; // Pagefind échappe le texte, seul <mark> est du HTML.
+      return item;
+    }));
+    const n = search.results.length;
+    status.textContent = n ? `${n} tutoriel${plural(n)} trouvé${plural(n)} pour « ${term} ».` : `Aucun tutoriel ne correspond à « ${term} ».`;
+  }
+
+  const params = new URLSearchParams(location.search);
+  input.value = params.get('q') ?? '';
+  run(input.value.trim(), true);
+  input.addEventListener('input', () => {
+    const term = input.value.trim();
+    const url = new URL(location.href);
+    if (term) url.searchParams.set('q', term); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    run(term);
+  });
+  form.addEventListener('submit', event => { event.preventDefault(); run(input.value.trim(), true); });
+  if (!input.value) input.focus();
+</script>

@@ -1,0 +1,25 @@
+---
+import type { Post } from '../lib/content';
+import { postUrl, formatMonth, readingTime } from '../lib/content';
+
+interface Props { post: Post; headingLevel?: 'h2' | 'h3' }
+const { post, headingLevel: H = 'h3' } = Astro.props;
+const { title, description, image, date, updated } = post.data;
+const minutes = readingTime(post.body);
+const sameMonth = formatMonth(date) === formatMonth(updated);
+---
+<article class="card">
+  {image && (
+    <img class="card-image" src={image.src} alt="" width={image.width ?? undefined} height={image.height ?? undefined} loading="lazy" decoding="async" />
+  )}
+  <div class="card-body">
+    <H class="card-title"><a href={postUrl(post)}>{title}</a></H>
+    <p class="card-desc">{description}</p>
+    <p class="card-meta">
+      <span>
+        Publié en <time datetime={date.toISOString()}>{formatMonth(date)}</time>{!sameMonth && <>, mis à jour en <time datetime={updated.toISOString()}>{formatMonth(updated)}</time></>}
+      </span>
+      <span class="card-time">{minutes} min de lecture</span>
+    </p>
+  </div>
+</article>

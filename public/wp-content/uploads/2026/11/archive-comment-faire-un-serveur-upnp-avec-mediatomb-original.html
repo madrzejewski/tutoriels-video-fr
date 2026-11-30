@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Comment faire un serveur UpNP avec Mediatomb (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Comment faire un serveur UpNP avec Mediatomb », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/comment-faire-un-serveur-upnp-avec-mediatomb/">https://www.tutoriels-video.fr/comment-faire-un-serveur-upnp-avec-mediatomb/</a></li>
+<li>Publié le : 2009-09-27T21:43:58</li>
+<li>Dernière modification avant la mise à jour : 2010-12-17T16:51:57</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos</li>
+<li>Étiquettes : archos, demonstration, 114, 111, 113, 115, 110, 116</li>
+<li>Identifiant WordPress : 171, slug : comment-faire-un-serveur-upnp-avec-mediatomb</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Comment faire un serveur UpNP avec Mediatomb</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Voici le nouveau tutoriel avec un peu de retard, je m&rsquo;en excuse 😉 . Vous allez apprendre à faire un serveur UpNP dans le but de partager des données sur un réseau (wifi par exemple). Une petite définition plus précise s&rsquo;impose :</p>
+<blockquote><p>Le but de l&rsquo;UPnP est de permettre à des périphériques de se connecter aisément et de simplifier la mise en oeuvre de réseaux à la maison (partages de fichiers, communications, divertissements) ou dans les entreprises. (merci <a href="https://fr.wikipedia.org/wiki/UPNP" target="_blank">wikipedia</a>)</p></blockquote>
+<p>En gros, cela permet à des périphériques comme des MP3 (il y a une petite démonstration avec un archos 5 dans la vidéo), ou encore des consoles de jeux (comme des xbox, ou ps3) d&rsquo;aller cherché des fichiers sur votre ordinateur. Dans la vidéo, je vous montre comment je vais chercher de la musique que j&rsquo;ai partagée sur l&rsquo;ordinateur avec un archos, cela fonctionne un peu comme le streaming.</p>
+<p>Sans plus attendre la vidéo car c&rsquo;est plutôt difficile à expliqué :</p>
+<div style="text-align:center;">
+<div><object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" width="480" height="275" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="allowFullScreen" value="true" /><param name="allowScriptAccess" value="always" /><param name="src" value="http://www.dailymotion.com/swf/xamkn0&amp;related=0" /><param name="allowfullscreen" value="true" /><embed type="application/x-shockwave-flash" width="480" height="275" src="https://www.dailymotion.com/swf/xamkn0&amp;related=0" allowscriptaccess="always" allowfullscreen="true"></embed></object></div>
+<p><strong><a href="https://www.dailymotion.com/video/xamkn0_faire-un-serveur-upnp-avec-mediatom_tech">Faire un serveur UpNP avec mediatomb</a></strong><br />
+<em>envoyé par <a href="https://www.dailymotion.com/zone-tuto">zone-tuto</a>. &#8211; <a href="https://www.dailymotion.com/fr/channel/tech">Regardez plus de vidéos de science.</a></em></div>
+<p>En fait il n&rsquo;y a absolument rien de compliqué dans ce tutoriel. Tous ce dont on a besoin c&rsquo;est d&rsquo;installer mediatomb et ensuite modifier des fichiers de configurations. Si cela ne fonctionne pas, il y a des chances que se soit le firewall qui bloque, dans ce cas il faut ouvrir les ports: 49152 en udp et tcp et 1900 en udp (un peu de doc : <a title="firestarter" href="http://doc.ubuntu-fr.org/firestarter" target="_blank">cliquez ici</a>). Il y a d&rsquo;autres problèmes, j&rsquo;en ai vaguement parlé dans la vidéo : avec les navigateurs konqueror, safari, internet explorer 7 et 8 l&rsquo;utilisation de mediatomb est bugué, avec firefox ça fonctionne mais faites attention, si vous avez le plugin ad-block, désactivé le.</p>
+<p>Quelques liens supplémentaires :</p>
+<ul>
+<li>Mediatomb sur ubuntu-fr.org : <a title="mediatomb" href="http://doc.ubuntu-fr.org/mediatomb" target="_self">cliquez ici</a></li>
+<li>Le site officiel : <a title="mediatomb" href="http://mediatomb.cc/" target="_blank">cliquez ici</a></li>
+<li>Un peu d&rsquo;aide avec nano (l&rsquo;éditeur de texte en ligne de commande que j&rsquo;utilise dans la vidéo) : <a title="nano" href="http://www.siteduzero.com/tutoriel-3-12791-nano-l-editeur-de-texte-du-debutant.html" target="_blank">cliquez ici</a></li>
+</ul>
+<p>Voila, avec ça vous avez de quoi faire, bien entendu si vous avez des questions laissez des commentaires 🙂</p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Voici le nouveau tutoriel avec un peu de retard, je m&#x27;en excuse ;) . Vous allez apprendre à faire un serveur UpNP dans le but de partager des données sur un réseau (wifi par exemple). Une petite définition plus précise s&#x27;impose :
+&lt;blockquote&gt;Le but de l&#x27;UPnP est de permettre à des périphériques de se connecter aisément et de simplifier la mise en oeuvre de réseaux à la maison (partages de fichiers, communications, divertissements) ou dans les entreprises. (merci &lt;a href=&quot;http://fr.wikipedia.org/wiki/UPNP&quot; target=&quot;_blank&quot;&gt;wikipedia&lt;/a&gt;)&lt;/blockquote&gt;
+En gros, cela permet à des périphériques comme des MP3 (il y a une petite démonstration avec un archos 5 dans la vidéo), ou encore des consoles de jeux (comme des xbox, ou ps3) d&#x27;aller cherché des fichiers sur votre ordinateur. Dans la vidéo, je vous montre comment je vais chercher de la musique que j&#x27;ai partagée sur l&#x27;ordinateur avec un archos, cela fonctionne un peu comme le streaming.
+
+Sans plus attendre la vidéo car c&#x27;est plutôt difficile à expliqué :
+&lt;div style=&quot;text-align:center;&quot;&gt;
+&lt;div&gt;&lt;object classid=&quot;clsid:d27cdb6e-ae6d-11cf-96b8-444553540000&quot; width=&quot;480&quot; height=&quot;275&quot; codebase=&quot;http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0&quot;&gt;&lt;param name=&quot;allowFullScreen&quot; value=&quot;true&quot; /&gt;&lt;param name=&quot;allowScriptAccess&quot; value=&quot;always&quot; /&gt;&lt;param name=&quot;src&quot; value=&quot;http://www.dailymotion.com/swf/xamkn0&amp;amp;related=0&quot; /&gt;&lt;param name=&quot;allowfullscreen&quot; value=&quot;true&quot; /&gt;&lt;embed type=&quot;application/x-shockwave-flash&quot; width=&quot;480&quot; height=&quot;275&quot; src=&quot;http://www.dailymotion.com/swf/xamkn0&amp;amp;related=0&quot; allowscriptaccess=&quot;always&quot; allowfullscreen=&quot;true&quot;&gt;&lt;/embed&gt;&lt;/object&gt;&lt;/div&gt;
+&lt;strong&gt;&lt;a href=&quot;http://www.dailymotion.com/video/xamkn0_faire-un-serveur-upnp-avec-mediatom_tech&quot;&gt;Faire un serveur UpNP avec mediatomb&lt;/a&gt;&lt;/strong&gt;
+&lt;em&gt;envoyé par &lt;a href=&quot;http://www.dailymotion.com/zone-tuto&quot;&gt;zone-tuto&lt;/a&gt;. - &lt;a href=&quot;http://www.dailymotion.com/fr/channel/tech&quot;&gt;Regardez plus de vidéos de science.&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+En fait il n&#x27;y a absolument rien de compliqué dans ce tutoriel. Tous ce dont on a besoin c&#x27;est d&#x27;installer mediatomb et ensuite modifier des fichiers de configurations. Si cela ne fonctionne pas, il y a des chances que se soit le firewall qui bloque, dans ce cas il faut ouvrir les ports: 49152 en udp et tcp et 1900 en udp (un peu de doc : &lt;a title=&quot;firestarter&quot; href=&quot;http://doc.ubuntu-fr.org/firestarter&quot; target=&quot;_blank&quot;&gt;cliquez ici&lt;/a&gt;). Il y a d&#x27;autres problèmes, j&#x27;en ai vaguement parlé dans la vidéo : avec les navigateurs konqueror, safari, internet explorer 7 et 8 l&#x27;utilisation de mediatomb est bugué, avec firefox ça fonctionne mais faites attention, si vous avez le plugin ad-block, désactivé le.
+
+Quelques liens supplémentaires :
+&lt;ul&gt;
+	&lt;li&gt;Mediatomb sur ubuntu-fr.org : &lt;a title=&quot;mediatomb&quot; href=&quot;http://doc.ubuntu-fr.org/mediatomb&quot; target=&quot;_self&quot;&gt;cliquez ici&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;Le site officiel : &lt;a title=&quot;mediatomb&quot; href=&quot;http://mediatomb.cc/&quot; target=&quot;_blank&quot;&gt;cliquez ici&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;Un peu d&#x27;aide avec nano (l&#x27;éditeur de texte en ligne de commande que j&#x27;utilise dans la vidéo) : &lt;a title=&quot;nano&quot; href=&quot;http://www.siteduzero.com/tutoriel-3-12791-nano-l-editeur-de-texte-du-debutant.html&quot; target=&quot;_blank&quot;&gt;cliquez ici&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+Voila, avec ça vous avez de quoi faire, bien entendu si vous avez des questions laissez des commentaires :)</pre>
+</body>
+</html>

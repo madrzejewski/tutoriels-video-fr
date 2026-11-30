@@ -1,0 +1,13 @@
+---
+// Encart auteur en bas des articles (texte repris du thème WordPress).
+import { AUTHOR } from '../data/site';
+---
+<aside class="author-box" aria-labelledby="author-box-title" data-pagefind-ignore>
+  <p id="author-box-title" class="author-box-title">À propos de l’auteur</p>
+  <p>
+    Je suis <a href={AUTHOR.url}>Alexis Madrzejewski</a>, ingénieur Linux et DevOps. J’ai créé Tutoriels-Video en
+    2009, puis j’ai passé treize ans chez un hébergeur web, du support technique à l’exploitation de ses plateformes.
+    Aujourd’hui, je propose mes services en administration de serveurs Linux, automatisation et infogérance
+    (<a href={AUTHOR.consulting}>mes prestations</a>).
+  </p>
+</aside>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title={`Page introuvable - ${SITE.name}`} path={null} noindex>
+  <section class="hero error-page">
+    <div class="wrap narrow">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Cette page n’existe pas (ou plus)</h1>
+      <p class="hero-lead">Le lien est peut-être ancien : le site existe depuis 2009 et certains tutos ont été retirés. Essayez la recherche, ou repartez de l’accueil.</p>
+      <form class="search-form" action="/recherche/" method="get" role="search">
+        <label class="sr-only" for="q404">Mots-clés</label>
+        <input id="q404" type="search" name="q" placeholder="Rechercher un tutoriel…" />
+        <button type="submit">Rechercher</button>
+      </form>
+      <p><a href="/">Retour à l’accueil</a></p>
+    </div>
+  </section>
+</Base>

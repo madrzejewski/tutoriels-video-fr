@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Un générateur de données pour remplir vos BDD (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Un générateur de données pour remplir vos BDD », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/un-generateur-de-donnees-pour-remplir-vos-bd/">https://www.tutoriels-video.fr/un-generateur-de-donnees-pour-remplir-vos-bd/</a></li>
+<li>Publié le : 2010-09-03T07:59:52</li>
+<li>Dernière modification avant la mise à jour : 2016-07-08T10:34:40</li>
+<li>Catégories : Articles</li>
+<li>Étiquettes : astuce, données, 323, 321, 220</li>
+<li>Identifiant WordPress : 1034, slug : un-generateur-de-donnees-pour-remplir-vos-bd</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Un générateur de données pour remplir vos BDD</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Si vous êtes un développeur web, vous avez forcément besoin de remplir vos bases de données (BDD) avec du faux texte pour faire des tests en local.</p>
+<p>Lorsqu&rsquo;on a besoin de créer du faux texte, on se tourne immédiatement vers le site <a href="http://www.lipsum.com/" target="_blank">Lorem Ipsum</a> mais quand il s&rsquo;agit de remplir une base de données avec des champs classiques comme : le nom, prénom, numéro de téléphone, adresse email etc&#8230; on est bloqué et la plupart du temps on fait ça manuellement.</p>
+<p>L&rsquo;inconvénient c&rsquo;est que l&rsquo;on perd du temps et qu&rsquo;on ne peut pas générer énormément d&rsquo;entrées (généralement on en fait 5-6 si on est courageux puis on arrête).</p>
+<p>La bonne nouvelle, c&rsquo;est que grâce à un <a href="https://www.korben.info/un-generateur-de-donnees-pour-remplir-vos-bases.html" target="_blank">article de Korben</a>, j&rsquo;ai trouvé le « lorem ipsum pour BDD ». C&rsquo;est un outil qui génère des données pour vos bases. Ce qui est pratique, c&rsquo;est qu&rsquo;il est bien conçu et qu&rsquo;on peut choisir les types de données générées en fonction de vos champs. Un screenshot sera plus parlant :</p>
+<p><a href="https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1.jpg"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1045" style="border: 1px solid black;" title="exemple-donnees" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1-560x172.jpg" alt="exemple-donnees" width="560" height="172" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1-560x172.jpg 560w, https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1-300x92.jpg 300w, https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1.jpg 882w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a></p>
+<p>Sur la capture ci-dessus, je génère 100 entrées différentes de manière intelligente, c&rsquo;est-à-dire que j&rsquo;aurais bien des noms dans mon champs noms et ainsi de suite. Par contre, pour ce qui est des villes et numéro de téléphone, ça sera calqué sur le modèle Américain, mais ça sera « valide ».</p>
+<p>Voila ce que j&rsquo;obtiens en retour, sachant que j&rsquo;ai cocher la case sql (on peut obtenir le résultat sous d&rsquo;autres formes):</p>
+<p style="text-align: center;"><em><a href="https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1.jpg"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-1046" style="border: 1px solid black;" title="donnees" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1-560x263.jpg" alt="donnees" width="560" height="263" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1-560x263.jpg 560w, https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1-300x141.jpg 300w, https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1.jpg 804w" sizes="auto, (max-width: 560px) 100vw, 560px" /></a>(j&rsquo;ai coupé la capture, sinon j&rsquo;avais 100 lignes &#8230;.)</em></p>
+<p>Il ne me reste plus qu&rsquo;à coller ce code dans PhpMyAdmin, pour avoir une table « myTable » avec 100 entrées différentes pour faire mes tests.</p>
+<p>Ce générateur est disponible en ligne sur cette adresse : <a href="http://www.generatedata.com/#generator" target="_blank">GenerateData</a> mais il peut également <a href="http://www.generatedata.com/#download" target="_blank">être téléchargé</a> et installé sur vos serveurs. Pas soucis au niveau des licences puisque le projet est OpenSource 😉</p>
+<p><em>(Image à la une : <a href="http://fr.freeimages.com/photo/shooting-dice-2-1566029">Shooting dice</a>)</em></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Si vous êtes un développeur web, vous avez forcément besoin de remplir vos bases de données (BDD) avec du faux texte pour faire des tests en local.
+
+Lorsqu&#x27;on a besoin de créer du faux texte, on se tourne immédiatement vers le site &lt;a href=&quot;http://www.lipsum.com/&quot; target=&quot;_blank&quot;&gt;Lorem Ipsum&lt;/a&gt; mais quand il s&#x27;agit de remplir une base de données avec des champs classiques comme : le nom, prénom, numéro de téléphone, adresse email etc... on est bloqué et la plupart du temps on fait ça manuellement.
+
+L&#x27;inconvénient c&#x27;est que l&#x27;on perd du temps et qu&#x27;on ne peut pas générer énormément d&#x27;entrées (généralement on en fait 5-6 si on est courageux puis on arrête).
+
+La bonne nouvelle, c&#x27;est que grâce à un &lt;a href=&quot;http://www.korben.info/un-generateur-de-donnees-pour-remplir-vos-bases.html&quot; target=&quot;_blank&quot;&gt;article de Korben&lt;/a&gt;, j&#x27;ai trouvé le &quot;lorem ipsum pour BDD&quot;. C&#x27;est un outil qui génère des données pour vos bases. Ce qui est pratique, c&#x27;est qu&#x27;il est bien conçu et qu&#x27;on peut choisir les types de données générées en fonction de vos champs. Un screenshot sera plus parlant :
+
+&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1.jpg&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1045&quot; style=&quot;border: 1px solid black;&quot; title=&quot;exemple-donnees&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/09/exemple-donnees1-560x172.jpg&quot; alt=&quot;exemple-donnees&quot; width=&quot;560&quot; height=&quot;172&quot; /&gt;&lt;/a&gt;
+
+Sur la capture ci-dessus, je génère 100 entrées différentes de manière intelligente, c&#x27;est-à-dire que j&#x27;aurais bien des noms dans mon champs noms et ainsi de suite. Par contre, pour ce qui est des villes et numéro de téléphone, ça sera calqué sur le modèle Américain, mais ça sera &quot;valide&quot;.
+
+Voila ce que j&#x27;obtiens en retour, sachant que j&#x27;ai cocher la case sql (on peut obtenir le résultat sous d&#x27;autres formes):
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1.jpg&quot;&gt;&lt;img class=&quot;aligncenter size-large wp-image-1046&quot; style=&quot;border: 1px solid black;&quot; title=&quot;donnees&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/09/donnees1-560x263.jpg&quot; alt=&quot;donnees&quot; width=&quot;560&quot; height=&quot;263&quot; /&gt;&lt;/a&gt;(j&#x27;ai coupé la capture, sinon j&#x27;avais 100 lignes ....)&lt;/em&gt;&lt;/p&gt;
+Il ne me reste plus qu&#x27;à coller ce code dans PhpMyAdmin, pour avoir une table &quot;myTable&quot; avec 100 entrées différentes pour faire mes tests.
+
+Ce générateur est disponible en ligne sur cette adresse : &lt;a href=&quot;http://www.generatedata.com/#generator&quot; target=&quot;_blank&quot;&gt;GenerateData&lt;/a&gt; mais il peut également &lt;a href=&quot;http://www.generatedata.com/#download&quot; target=&quot;_blank&quot;&gt;être téléchargé&lt;/a&gt; et installé sur vos serveurs. Pas soucis au niveau des licences puisque le projet est OpenSource ;)
+
+&lt;em&gt;(Image à la une : &lt;a href=&quot;http://fr.freeimages.com/photo/shooting-dice-2-1566029&quot;&gt;Shooting dice&lt;/a&gt;)&lt;/em&gt;</pre>
+</body>
+</html>

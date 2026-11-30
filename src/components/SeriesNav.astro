@@ -1,0 +1,34 @@
+---
+// « Dans la même série » : les autres articles de la section de l'accueil qui
+// contient cet article, avec l'épisode précédent et le suivant.
+import { getCollection } from 'astro:content';
+import { seriesOf } from '../lib/content';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const series = seriesOf(slug);
+const titles = new Map((await getCollection('posts')).map(p => [p.id, p.data.title]));
+const list = series?.posts.filter(s => titles.has(s)) ?? [];
+const i = list.indexOf(slug);
+const prev = i > 0 ? list[i - 1] : undefined;
+const next = i >= 0 && i < list.length - 1 ? list[i + 1] : undefined;
+---
+{series && list.length > 1 && (
+  <nav class="series" aria-labelledby="series-title" data-pagefind-ignore>
+    <p id="series-title" class="series-title">Série : {series.title}</p>
+    {(prev || next) && (
+      <div class="series-pager">
+        {prev ? <a class="pager-prev" href={`/${prev}/`}><span>Épisode précédent</span>{titles.get(prev)}</a> : <span />}
+        {next && <a class="pager-next" href={`/${next}/`}><span>Épisode suivant</span>{titles.get(next)}</a>}
+      </div>
+    )}
+    <details>
+      <summary>Tous les épisodes ({list.length})</summary>
+      <ol>
+        {list.map(s => (
+          <li>{s === slug ? <strong aria-current="page">{titles.get(s)}</strong> : <a href={`/${s}/`}>{titles.get(s)}</a>}</li>
+        ))}
+      </ol>
+    </details>
+  </nav>
+)}

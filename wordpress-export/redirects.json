@@ -1,0 +1,453 @@
+{
+ "items": [
+  {
+   "id": 22,
+   "url": "/hedgewars-un-worms-like-libre-et-multiplateforme/",
+   "match_url": "/hedgewars-un-worms-like-libre-et-multiplateforme",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 992 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 21,
+   "url": "/comment-utiliser-les-sprites-css/",
+   "match_url": "/comment-utiliser-les-sprites-css",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 301,
+   "action_type": "url",
+   "action_data": {
+    "url": "/quelques-astuces-pour-rendre-votre-site-internet-plus-rapide/"
+   },
+   "match_type": "url",
+   "title": "post 1360 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 20,
+   "url": "/sondage/",
+   "match_url": "/sondage",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "page 1751 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 19,
+   "url": "/formulaire-de-contact-en-php/",
+   "match_url": "/formulaire-de-contact-en-php",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 490 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 18,
+   "url": "/systeme-de-news-en-php-avec-flux-rss/",
+   "match_url": "/systeme-de-news-en-php-avec-flux-rss",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 461 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 17,
+   "url": "/creer-un-bbcode-avec-php-et-geshi/",
+   "match_url": "/creer-un-bbcode-avec-php-et-geshi",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 433 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 16,
+   "url": "/presentation-de-quelques-plugins-wordpress/",
+   "match_url": "/presentation-de-quelques-plugins-wordpress",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 424 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 15,
+   "url": "/les-bases-de-photoshop/",
+   "match_url": "/les-bases-de-photoshop",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 403 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 14,
+   "url": "/utilisation-de-firebug/",
+   "match_url": "/utilisation-de-firebug",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 377 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 13,
+   "url": "/aligner-vos-formulaires-en-css-sans-utiliser-de-tableaux/",
+   "match_url": "/aligner-vos-formulaires-en-css-sans-utiliser-de-tableaux",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 358 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 12,
+   "url": "/ajouter-des-musiques-ou-des-videos-sur-son-site-grace-a-dewplayer-et-jw-player/",
+   "match_url": "/ajouter-des-musiques-ou-des-videos-sur-son-site-grace-a-dewplayer-et-jw-player",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 283 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 11,
+   "url": "/installer-et-configurer-un-blog-avec-wordpress/",
+   "match_url": "/installer-et-configurer-un-blog-avec-wordpress",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 257 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 10,
+   "url": "/creer-un-avatar-qui-change-aleatoirement-en-php/",
+   "match_url": "/creer-un-avatar-qui-change-aleatoirement-en-php",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 196 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 9,
+   "url": "/faire-un-serveur-upnp-avec-xbmc-sur-windows/",
+   "match_url": "/faire-un-serveur-upnp-avec-xbmc-sur-windows",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 301,
+   "action_type": "url",
+   "action_data": {
+    "url": "/comment-faire-un-serveur-upnp-avec-mediatomb/"
+   },
+   "match_type": "url",
+   "title": "post 185 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 8,
+   "url": "/decouverte-et-installation-de-eyeos/",
+   "match_url": "/decouverte-et-installation-de-eyeos",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 165 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 7,
+   "url": "/ameliorer-le-referencement-de-votre-blog-wordpress/",
+   "match_url": "/ameliorer-le-referencement-de-votre-blog-wordpress",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 115 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 6,
+   "url": "/utiliser-les-sessions-dun-forum-phpbb3/",
+   "match_url": "/utiliser-les-sessions-dun-forum-phpbb3",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 74 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 5,
+   "url": "/astuce-afficher-les-5-derniers-topic-actifs-de-son-forum-phpbb3/",
+   "match_url": "/astuce-afficher-les-5-derniers-topic-actifs-de-son-forum-phpbb3",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 63 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 4,
+   "url": "/comment-faire-un-design-extensible-sobre/",
+   "match_url": "/comment-faire-un-design-extensible-sobre",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 56 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 3,
+   "url": "/integration-de-tinymce/",
+   "match_url": "/integration-de-tinymce",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 410,
+   "action_type": "error",
+   "action_data": null,
+   "match_type": "url",
+   "title": "post 29 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 2,
+   "url": "/installer-ubuntu-sur-un-vieux-pc-en-utilisant-la-version-alternative/",
+   "match_url": "/installer-ubuntu-sur-un-vieux-pc-en-utilisant-la-version-alternative",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 301,
+   "action_type": "url",
+   "action_data": {
+    "url": "/installation-basique-dubuntu-2/"
+   },
+   "match_type": "url",
+   "title": "post 619 retiré",
+   "regex": false,
+   "enabled": true
+  },
+  {
+   "id": 1,
+   "url": "/installer-linux-sur-un-vieux-pc-alternate-cd/",
+   "match_url": "/installer-linux-sur-un-vieux-pc-alternate-cd",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 301,
+   "action_type": "url",
+   "action_data": {
+    "url": "/installation-basique-dubuntu-2/"
+   },
+   "match_type": "url",
+   "title": "post 17 retiré",
+   "regex": false,
+   "enabled": true
+  }
+ ],
+ "total": 22
+}

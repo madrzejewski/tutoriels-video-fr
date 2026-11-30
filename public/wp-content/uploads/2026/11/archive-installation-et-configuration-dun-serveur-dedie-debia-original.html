@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Installation et configuration d&#x27;un serveur dédié (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Installation et configuration d&#x27;un serveur dédié », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/">https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/</a></li>
+<li>Publié le : 2011-09-25T15:03:12</li>
+<li>Dernière modification avant la mise à jour : 2026-08-05T18:47:26</li>
+<li>Catégories : Serveur Dédié</li>
+<li>Étiquettes : apache, backup, bind, configuration, dns, editeur, 388, 384, 272, 396, 75, 397, 393, 383, 398, 25, 376, 286, 377, 389, 390, 48, 385, 395</li>
+<li>Identifiant WordPress : 1450, slug : installation-et-configuration-dun-serveur-dedie-debia</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Installation et configuration d&#x27;un serveur dédié</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<div id="ez-toc-container" class="ez-toc-v2_0_89 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title" style="cursor:inherit">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class=""><span class="eztoc-hide" style="display:none;">Toggle</span><span class="ez-toc-icon-toggle-span"><svg style="fill: #999;color:#999" xmlns="http://www.w3.org/2000/svg" class="list-377408" width="20px" height="20px" viewBox="0 0 24 24" fill="none"><path d="M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z" fill="currentColor"></path></svg><svg style="fill: #999;color:#999" class="arrow-unsorted-368013" xmlns="http://www.w3.org/2000/svg" width="10px" height="10px" viewBox="0 0 24 24" version="1.2" baseProfile="tiny"><path d="M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z"/></svg></span></span></span></a></span></div>
+<nav><ul class='ez-toc-list ez-toc-list-level-1 ' ><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-1" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/#Installation_et_configuration_du_serveur" >Installation et configuration du serveur</a></li><li class='ez-toc-page-1 ez-toc-heading-level-3'><a class="ez-toc-link ez-toc-heading-2" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-dedie-debia/#Bonus" >Bonus</a></li></ul></nav></div>
+<p>Depuis quelques temps je possède un <strong>serveur dédié</strong> et je voudrais en profiter pour vous faire partager mes découvertes et tout ce que j&rsquo;apprends avec une nouvelle série de vidéos. Les tutoriels vous expliqueront comment configurer de A à Z un serveur dédié pour héberger un ou plusieurs sites internet.</p>
+<p>J&rsquo;ai choisi une distribution <strong>debian</strong> qui est réputé comme étant stable et facile d&rsquo;utilisation. Au niveau de l’hébergeur, je reste fidèle à <strong>OVH</strong> qui pratique des prix correct avec un service de qualité (personnellement je n&rsquo;ai jamais eu de problème avec eux et j&rsquo;en suis très satisfait, mais ce n&rsquo;est pas le cas de tout le monde). Côté serveur, je me suis contenté d&rsquo;une offre <a href="http://www.kimsufi.com/fr/">Kimsufi 2G</a> qui me suffit amplement, mais les tutoriels sont valables pour les autres offres. (Ajout : Maintenant je recommande également <a href="http://online.net">online.net</a> pour des serveurs pas très cher)</p>
+<p>Cette page sert de sommaire pour accéder à tous les articles qui comporte un tutoriel vidéo et un résumé textuelle complet (y en a pour tous les goûts !).</p>
+<h3><span class="ez-toc-section" id="Installation_et_configuration_du_serveur"></span>Installation et configuration du serveur<span class="ez-toc-section-end"></span></h3>
+<ol>
+<li><a href="https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/">Première connexion en SSH et mise à jour du système</a></li>
+<li><a href="https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/">Installation d&rsquo;apache, php, mysql et phpmyadmin</a></li>
+<li><a href="https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/">Installation d&rsquo;un serveur FTP et configuration d&rsquo;un nom de domaine sur le serveur</a> (autrement dit, découvrez la joie de configurer un serveur DNS et apache)</li>
+<li><a title="Installation et configuration d'un serveur de mail" href="https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/">Installation d&rsquo;un serveur de mail </a></li>
+<li><a title="Sécuriser son serveur dédié" href="https://www.tutoriels-video.fr/securiser-son-serveur-dedie-avec-iptables-fail2ban-et-rkhunter/">Sécurisation du serveur (iptables, failf2ban etc..)</a></li>
+<li><a title="Sécuriser son serveur avec suEXEC et suPHP" href="https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/">Sécurisation, suite avec suEXEC et suPHP</a></li>
+<li><a title="Configurer un système de sauvegarde sur son serveur" href="https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/">Ajout d&rsquo;un système de backup</a></li>
+<li><del>Installation d&rsquo;une interface Web (webmin) (à venir)</del> Présent dans le tutoriel du monitoring</li>
+<li><a title="Installer des outils de monitoring pour son serveur" href="https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/">Surveiller l&rsquo;état de son serveur avec Monit, munin, logwatch et Webmin</a></li>
+<li>Amélioration des performances (à venir, dans un futur assez lointain)</li>
+<li>Comment migrer un site vers un serveur dédié  (à venir)</li>
+</ol>
+<h3><span class="ez-toc-section" id="Bonus"></span>Bonus<span class="ez-toc-section-end"></span></h3>
+<ol>
+<li><a href="https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/">Apprendre à utiliser l&rsquo;éditeur VI</a></li>
+</ol>
+<p>Je tiens à préciser que pour le moment le plan est provisoire et risque de changer en fonction des choses que j&rsquo;apprends. Il est également possible que des vidéos viennent avant d&rsquo;autres (par exemple, je suis beaucoup plus inspiré par l&rsquo;installation de Webmin que la configuration du serveur de mail &#8230;).</p>
+<p>N’oubliez pas de lire de la documentation avant de poster des questions via les commentaires. Ça a le don de m&rsquo;énerver et surtout je manque cruellement de temps pour répondre à tous le monde de façon précise.</p>
+<p>Au passage, si des puristes passe par ici et remarque que j&rsquo;ai fait une boulette dans une de mes vidéos, n&rsquo;hésitez pas à me le faire savoir par commentaire ou email. En revanche, évitez de troller sur des sujets du genre « ouais, une RedHat c&rsquo;est mieux qu&rsquo;une Debian » mais vous pouvez critiquer mes choix de façon constructive (après tout, moi aussi je suis la pour apprendre).</p>
+<p><strong>Remerciement et sources :</strong></p>
+<ul>
+<li>Un <strong>énorme</strong> merci à <a href="https://twitter.com/#!/cowreth">Koreth</a> (fondateur de<a href="http://www.drastic-securite.com/"> Drastic securité</a>) qui m&rsquo;a bien aidé et répondu à toutes mes questions</li>
+<li>Je recommande également le <a href="http://www.alsacreations.com/tuto/lire/621-Configuration-d-un-serveur-dedie-de-A-a-Z.html">tutoriel</a> d&rsquo;alsacreation sur les dédiés</li>
+<li>Je remercie Matt pour <a href="https://www.skyminds.net/2011/02/15/serveur-dedie-installation-dapache-php-mysql-et-webmin/">ces articles</a> intéressants</li>
+<li>Le tutoriel de <a href="https://twitter.com/#!/grafikart_fr">Grafikart</a> sur les <a href="http://www.grafikart.fr/tutoriels/serveur-dedie-linux-debian-169">serveurs dédiés</a> (pour ceux qui veulent une version rapide)</li>
+<li>Une petite recommandation pour Debug &amp; Moi qui fait du <a href="https://debugetmoi.fr/">dépannage informatique sur Clermont-Ferrand / Puy-de-dôme </a></li>
+<li>Et plein d&rsquo;autres sites malheureusement trop nombreux pour être cités 🙂</li>
+</ul>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Depuis quelques temps je possède un &lt;strong&gt;serveur dédié&lt;/strong&gt; et je voudrais en profiter pour vous faire partager mes découvertes et tout ce que j&#x27;apprends avec une nouvelle série de vidéos. Les tutoriels vous expliqueront comment configurer de A à Z un serveur dédié pour héberger un ou plusieurs sites internet.
+
+J&#x27;ai choisi une distribution &lt;strong&gt;debian&lt;/strong&gt; qui est réputé comme étant stable et facile d&#x27;utilisation. Au niveau de l’hébergeur, je reste fidèle à &lt;strong&gt;OVH&lt;/strong&gt; qui pratique des prix correct avec un service de qualité (personnellement je n&#x27;ai jamais eu de problème avec eux et j&#x27;en suis très satisfait, mais ce n&#x27;est pas le cas de tout le monde). Côté serveur, je me suis contenté d&#x27;une offre &lt;a href=&quot;http://www.kimsufi.com/fr/&quot;&gt;Kimsufi 2G&lt;/a&gt; qui me suffit amplement, mais les tutoriels sont valables pour les autres offres. (Ajout : Maintenant je recommande également &lt;a href=&quot;http://online.net&quot;&gt;online.net&lt;/a&gt; pour des serveurs pas très cher)
+
+Cette page sert de sommaire pour accéder à tous les articles qui comporte un tutoriel vidéo et un résumé textuelle complet (y en a pour tous les goûts !).
+&lt;h3&gt;Installation et configuration du serveur&lt;/h3&gt;
+&lt;ol&gt;
+ 	&lt;li&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/se-connecter-en-ssh-a-un-serveur-dedie-ov/&quot;&gt;Première connexion en SSH et mise à jour du système&lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/installation-de-apache-php-mysql-et-phpmyadmin-sur-un-serveur-dedie/&quot;&gt;Installation d&#x27;apache, php, mysql et phpmyadmin&lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/installation-dun-serveur-ftp-et-configuration-dun-nom-de-domaine-dn/&quot;&gt;Installation d&#x27;un serveur FTP et configuration d&#x27;un nom de domaine sur le serveur&lt;/a&gt; (autrement dit, découvrez la joie de configurer un serveur DNS et apache)&lt;/li&gt;
+ 	&lt;li&gt;&lt;a title=&quot;Installation et configuration d&#x27;un serveur de mail&quot; href=&quot;https://www.tutoriels-video.fr/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/&quot;&gt;Installation d&#x27;un serveur de mail &lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;&lt;a title=&quot;Sécuriser son serveur dédié&quot; href=&quot;https://www.tutoriels-video.fr/securiser-son-serveur-dedie-avec-iptables-fail2ban-et-rkhunter/&quot;&gt;Sécurisation du serveur (iptables, failf2ban etc..)&lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;&lt;a title=&quot;Sécuriser son serveur avec suEXEC et suPHP&quot; href=&quot;https://www.tutoriels-video.fr/securiser-votre-serveur-web-avec-2-modules-apache-suexec-et-suphp/&quot;&gt;Sécurisation, suite avec suEXEC et suPHP&lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;&lt;a title=&quot;Configurer un système de sauvegarde sur son serveur&quot; href=&quot;https://www.tutoriels-video.fr/ajouter-un-systeme-de-sauvegarde-automatique-sur-son-serveur/&quot;&gt;Ajout d&#x27;un système de backup&lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;&lt;del&gt;Installation d&#x27;une interface Web (webmin) (à venir)&lt;/del&gt; Présent dans le tutoriel du monitoring&lt;/li&gt;
+ 	&lt;li&gt;&lt;a title=&quot;Installer des outils de monitoring pour son serveur&quot; href=&quot;https://www.tutoriels-video.fr/surveiller-letat-de-votre-serveur-avec-monit-webmin-munin-logwatc/&quot;&gt;Surveiller l&#x27;état de son serveur avec Monit, munin, logwatch et Webmin&lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;Amélioration des performances (à venir, dans un futur assez lointain)&lt;/li&gt;
+ 	&lt;li&gt;Comment migrer un site vers un serveur dédié  (à venir)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;Bonus&lt;/h3&gt;
+&lt;ol&gt;
+ 	&lt;li&gt;&lt;a href=&quot;https://www.tutoriels-video.fr/apprendre-a-utiliser-lediteur-vi/&quot;&gt;Apprendre à utiliser l&#x27;éditeur VI&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+Je tiens à préciser que pour le moment le plan est provisoire et risque de changer en fonction des choses que j&#x27;apprends. Il est également possible que des vidéos viennent avant d&#x27;autres (par exemple, je suis beaucoup plus inspiré par l&#x27;installation de Webmin que la configuration du serveur de mail ...).
+
+N’oubliez pas de lire de la documentation avant de poster des questions via les commentaires. Ça a le don de m&#x27;énerver et surtout je manque cruellement de temps pour répondre à tous le monde de façon précise.
+
+Au passage, si des puristes passe par ici et remarque que j&#x27;ai fait une boulette dans une de mes vidéos, n&#x27;hésitez pas à me le faire savoir par commentaire ou email. En revanche, évitez de troller sur des sujets du genre &quot;ouais, une RedHat c&#x27;est mieux qu&#x27;une Debian&quot; mais vous pouvez critiquer mes choix de façon constructive (après tout, moi aussi je suis la pour apprendre).
+
+&lt;strong&gt;Remerciement et sources :&lt;/strong&gt;
+&lt;ul&gt;
+ 	&lt;li&gt;Un &lt;strong&gt;énorme&lt;/strong&gt; merci à &lt;a href=&quot;http://twitter.com/#!/cowreth&quot;&gt;Koreth&lt;/a&gt; (fondateur de&lt;a href=&quot;http://www.drastic-securite.com/&quot;&gt; Drastic securité&lt;/a&gt;) qui m&#x27;a bien aidé et répondu à toutes mes questions&lt;/li&gt;
+ 	&lt;li&gt;Je recommande également le &lt;a href=&quot;http://www.alsacreations.com/tuto/lire/621-Configuration-d-un-serveur-dedie-de-A-a-Z.html&quot;&gt;tutoriel&lt;/a&gt; d&#x27;alsacreation sur les dédiés&lt;/li&gt;
+ 	&lt;li&gt;Je remercie Matt pour &lt;a href=&quot;http://www.skyminds.net/2011/02/15/serveur-dedie-installation-dapache-php-mysql-et-webmin/&quot;&gt;ces articles&lt;/a&gt; intéressants&lt;/li&gt;
+ 	&lt;li&gt;Le tutoriel de &lt;a href=&quot;http://twitter.com/#!/grafikart_fr&quot;&gt;Grafikart&lt;/a&gt; sur les &lt;a href=&quot;http://www.grafikart.fr/tutoriels/serveur-dedie-linux-debian-169&quot;&gt;serveurs dédiés&lt;/a&gt; (pour ceux qui veulent une version rapide)&lt;/li&gt;
+ 	&lt;li&gt;Une petite recommandation pour Debug &amp;amp; Moi qui fait du &lt;a href=&quot;https://debugetmoi.fr/&quot;&gt;dépannage informatique sur Clermont-Ferrand / Puy-de-dôme &lt;/a&gt;&lt;/li&gt;
+ 	&lt;li&gt;Et plein d&#x27;autres sites malheureusement trop nombreux pour être cités :)&lt;/li&gt;
+&lt;/ul&gt;</pre>
+</body>
+</html>

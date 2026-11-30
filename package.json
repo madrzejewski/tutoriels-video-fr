@@ -1,0 +1,36 @@
+{
+  "name": "tutoriels-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check",
+    "import": "node scripts/import-wordpress.mjs",
+    "uploads": "node scripts/fetch-uploads.mjs",
+    "nginx:gen": "node scripts/gen-nginx.mjs",
+    "verify": "node scripts/verify-urls.mjs",
+    "ci": "npm run check && npm run build && npm run verify",
+    "touch": "node scripts/touch-updated.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.19",
+    "astro": "7.3.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.6",
+    "hast-util-to-html": "9.0.5",
+    "hast-util-to-text": "4.0.2",
+    "pagefind": "1.5.2",
+    "rehype-parse": "9.0.1",
+    "rehype-remark": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-stringify": "11.0.0",
+    "sharp": "0.35.6",
+    "typescript": "5.9.2",
+    "unified": "11.0.5",
+    "unist-util-visit": "5.0.0"
+  }
+}

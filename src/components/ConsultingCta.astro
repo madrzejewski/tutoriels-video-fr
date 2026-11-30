@@ -1,0 +1,13 @@
+---
+// Encart « besoin d'aide ? » sous le sommaire (colonne de droite des articles).
+import { AUTHOR } from '../data/site';
+---
+<aside class="cta" aria-labelledby="cta-title" data-pagefind-ignore>
+  <p id="cta-title" class="cta-title">Besoin d’un coup de main ?</p>
+  <p>
+    Un serveur à installer, à sécuriser ou à surveiller ? C’est mon métier : administration de serveurs Linux,
+    automatisation et infogérance.
+  </p>
+  <a class="cta-button" href={AUTHOR.consulting} data-umami-event="cta-prestations">Voir mes prestations</a>
+  <a class="cta-link" href={AUTHOR.url} data-umami-event="cta-site">madrzejewski.com</a>
+</aside>

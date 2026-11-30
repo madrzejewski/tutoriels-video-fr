@@ -1,0 +1,36 @@
+---
+import { AUTHOR, SITE } from '../data/site';
+import AnalyticsOptOut from './AnalyticsOptOut.astro';
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <p>
+        <strong>Tutoriels-Video</strong>, tutos gratuits sur Linux et les serveurs depuis {SITE.founded}.
+        Écrits par Alexis Madrzejewski.
+      </p>
+      <p class="footer-readonly">
+        Le site est en lecture seule depuis 2026 : les tutos restent en ligne, la suite se passe sur mes
+        autres sites. <a href="/#lecture-seule">Pourquoi ?</a>
+      </p>
+      <AnalyticsOptOut />
+    </div>
+    <div class="footer-cols">
+      <nav aria-labelledby="footer-site">
+        <p id="footer-site" class="footer-title">Le site</p>
+        <ul class="footer-links">
+          <li><a href="/a-propos/">À propos</a></li>
+          <li><a href="/recherche/">Recherche</a></li>
+          <li><a href="/feed/">Flux RSS</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-blogroll">
+        <p id="footer-blogroll" class="footer-title">Blogroll</p>
+        <ul class="footer-links">
+          <li><a href={AUTHOR.url}>Alexis Madrzejewski</a></li>
+          <li><a href="https://debugetmoi.fr/" title="Dépannage, assistance informatique pour particuliers et TPE/PME dans le Puy-de-Dôme">Debug &amp; Moi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

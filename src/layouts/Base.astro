@@ -1,0 +1,74 @@
+---
+/*
+ * Gabarit commun : <head> SEO complet, en-tête, pied de page.
+ * `title` est le titre complet de la page (avec « - Tutoriels-Video »).
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { SITE, absolute } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Chemin canonique ; par défaut, celui de la page. null : pas de canonical (pages d'erreur). */
+  path?: string | null;
+  type?: 'website' | 'article';
+  image?: { src: string; width: number | null; height: number | null; alt?: string };
+  published?: Date;
+  modified?: Date;
+  noindex?: boolean;
+  /** Objets schema.org ajoutés au @graph JSON-LD. */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, path = Astro.url.pathname, type = 'website', published, modified, noindex = false, schema = [] } = Astro.props;
+const image = Astro.props.image ?? SITE.defaultImage;
+const canonical = path === null ? null : absolute(path);
+const jsonld = schema.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c') : null;
+const imageType = image?.src.endsWith('.png') ? 'image/png' : image?.src.match(/\.jpe?g$/) ? 'image/jpeg' : undefined;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={SITE.name} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    {image && <meta property="og:image" content={absolute(image.src)} />}
+    {image?.width && <meta property="og:image:width" content={String(image.width)} />}
+    {image?.height && <meta property="og:image:height" content={String(image.height)} />}
+    {imageType && <meta property="og:image:type" content={imageType} />}
+    {type === 'article' && <meta name="author" content="Alexis Madrzejewski" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Tutoriels-Video" href={absolute('/feed/')} />
+    <link rel="sitemap" type="application/xml" href="/sitemap_index.xml" />
+    {jsonld && <script type="application/ld+json" set:html={jsonld} />}
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

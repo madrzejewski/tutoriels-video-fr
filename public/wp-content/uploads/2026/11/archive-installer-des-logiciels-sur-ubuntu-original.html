@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive : Installer des logiciels sur Ubuntu (version originale)</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5}pre{white-space:pre-wrap;word-wrap:break-word;background:#f4f4f4;padding:1em;border:1px solid #ddd}.meta{background:#fff8e6;border:1px solid #e8c77a;padding:1em}img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="meta">
+<p><strong>Archive de la version originale de l'article</strong> « Installer des logiciels sur Ubuntu », publié sur tutoriels-video.fr.</p>
+<ul>
+<li>Article actuel : <a href="https://www.tutoriels-video.fr/installer-des-logiciels-sur-ubuntu/">https://www.tutoriels-video.fr/installer-des-logiciels-sur-ubuntu/</a></li>
+<li>Publié le : 2010-07-10T19:51:02</li>
+<li>Dernière modification avant la mise à jour : 2016-07-15T10:31:32</li>
+<li>Catégories : Linux &amp;amp; Ubuntu, Tous les tutoriels vidéos, Ubuntu pour les débutants</li>
+<li>Étiquettes : apt-get, apturl, big-tuto, 261, 268</li>
+<li>Identifiant WordPress : 652, slug : installer-des-logiciels-sur-ubuntu</li>
+</ul>
+<p>Ce fichier conserve le texte tel qu'il était avant la mise à jour de novembre 2026. Les commandes qu'il contient peuvent être obsolètes.</p>
+</div>
+<h1>Installer des logiciels sur Ubuntu</h1>
+<h2>Extrait</h2>
+<pre></pre>
+<h2>Contenu tel qu'il était affiché</h2>
+<div class="rendered">
+<p>Dans ce <strong>tutoriel vidéo</strong>, vous allez apprendre à <strong>installer des logiciels sur ubuntu</strong>. Il existe <strong>plusieurs méthodes</strong> et je vous en présente 3, de la plus simple à la plus compliqué !</p>
+<p>Avant de commencer la pratique, un peu de <strong>théorie</strong> s&rsquo;impose. En fait, la <strong>gestion des logiciel</strong>s sur Ubuntu est <strong>totalement différente</strong> de <strong>Windows</strong>. Sur Windows, dès qu&rsquo;on veut installer un logiciel, on fait une recherche sur google, on télécharge un fichier exe sur un site, on l&rsquo;exécute puis on clique comme un bourrin sur suivant. Sur ubuntu, la plupart des <strong>logiciels</strong> sont<strong> centralisés sur des dépôts officiel</strong>.</p>
+<p>Pour faire simple, un <strong>dépôt c&rsquo;est un serveur</strong> qui contient des <strong>fichiers d&rsquo;installations</strong> pour des logiciels. Pour installer un logiciel sur ubuntu, il faut donc <strong>passer par ces dépôts</strong> et plusieurs applications le permettent. Cela <strong>simplifie</strong> grandement les choses (par exemple, on peut mettre à jour tous les logiciels d&rsquo;un coup) et c&rsquo;est mieux au niveau de la <strong>sécurité</strong> (dépôts officiel = fichier sûr).</p>
+<div style="text-align: center;"><iframe loading="lazy" title="Comment installer un logiciel sur Ubuntu - Tutoriel vidéo" width="500" height="375" src="https://www.youtube.com/embed/ZNMf0JIK2Uk?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br />
+<em><a href="https://www.youtube.com/watch?v=ZNMf0JIK2Uk">Regarder sur Youtube</a> &#8211; <a href="https://www.dailymotion.com/video/xdz4fa_tutoriel-video-installer-des-logici_tech">Regarder sur Dailymotion</a> &#8211; <a href="http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Installer-Logiciel.avi">Télécharger la vidéo</a></em></div>
+<p>Je pense que j&rsquo;ai été complet dans la vidéo néanmoins un petit résumé ne fait pas de mal :</p>
+<ol>
+<li>La première méthode mais aussi la plus simple, c&rsquo;est de passer par la « <strong>logithèque ubuntu</strong> » qui est disponible dans Applications/Logithèque Ubuntu. Ce logiciel est <strong>idéal</strong> pour les <strong>débutants</strong> car l&rsquo;interface est<strong> très simple</strong> avec des grosses icônes, c&rsquo;est très « user friendly ». Ce logiciel est <strong>bien</strong> lorsqu&rsquo;on <strong>recherche</strong> une application dont on ne connait pas le nom. Par exemple je recherche un logiciel de 3D, suffit que j&rsquo;aille faire un tour dans la catégorie graphisme, puis 3D. Néanmoins, ce <strong>logiciel</strong> ne <strong>regroupe pas</strong> tous les<strong> logiciels disponibles </strong>pour Ubuntu, on va dire qu&rsquo;il regroupe les <strong>plus connus et utilisé</strong>.</li>
+<li>Deuxième méthode, légèrement plus compliqué, c&rsquo;est en passant par le « <strong>gestionnaire de paquets synaptic</strong> » disponible dans Système/Administration/Gestionnaire de paquets Synaptic. Ce logiciel permet d&rsquo;installer <strong>tous les logiciels disponibles dans les dépôts</strong>, il fonctionne un peu de la même manière que la logithèque à l&rsquo;exception qu&rsquo;il est <strong>moins beau visuellement</strong>. Les logiciels sont triés par catégorie et même par dépôts. Pour <strong>installer un programme</strong>, il suffit de cocher une case et de validé. On peut aussi utiliser ce <strong>gestionnaire de paquet </strong>pour <a href="https://www.tutoriels-video.fr/mettre-a-jour-ces-logiciels-sur-ubuntu/" target="_self">mettre à jour son système</a>, mais c&rsquo;est l&rsquo;objet d&rsquo;une autre vidéo :).</li>
+<li>Et enfin la dernière méthode qui est la plus compliquée, c&rsquo;est en passant par le <strong>terminal</strong> (Applications/Accessoires/Terminal) et en tapant une <strong>ligne de commande</strong>. Pour installer un logiciel de cette manière, il faut taper « <strong>sudo apt-get intall nom_paquet</strong>« . Cela implique qu&rsquo;il faut connaitre le nom du paquet mais généralement en faisant un tour sur la doc on trouve ! Éventuellement vous pouvez faire un « sudo apt-get update » au préalable pour mettre à jour sa liste de logiciels.</li>
+<li>Méthode bonus : en passant par le <strong>navigateur</strong>. La plupart du temps, sur la documentation officielle, il y a des <strong>liens un peu spéciale</strong> qui permettent de <strong>lancer automatiquement l&rsquo;installation</strong> d&rsquo;un logiciel en cliquant dessus. Si cela ne fonctionne pas de votre coté, il faut regarder du côté des « <a href="http://doc.ubuntu-fr.org/apturl" target="_blank">apturl</a>« .</li>
+</ol>
+<p>Le tutoriel est terminé mais si vous avez des questions vous pouvez toujours faire un tour <a href="https://www.tutoriels-video.fr/forum/">sur le forum</a> :).</p>
+<p style="text-align: center;"><em>(cliquez sur l&rsquo;image pour revenir sur le sommaire)</em><br />
+<a href="https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-727" title="sommaine-tuto-ubuntu" src="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg" alt="" width="500" height="150" srcset="https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg 500w, https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu-300x90.jpg 300w" sizes="auto, (max-width: 500px) 100vw, 500px" /></a></p>
+
+</div>
+<h2>Source brute (éditeur WordPress)</h2>
+<pre>Dans ce &lt;strong&gt;tutoriel vidéo&lt;/strong&gt;, vous allez apprendre à &lt;strong&gt;installer des logiciels sur ubuntu&lt;/strong&gt;. Il existe &lt;strong&gt;plusieurs méthodes&lt;/strong&gt; et je vous en présente 3, de la plus simple à la plus compliqué !
+
+Avant de commencer la pratique, un peu de &lt;strong&gt;théorie&lt;/strong&gt; s&#x27;impose. En fait, la &lt;strong&gt;gestion des logiciel&lt;/strong&gt;s sur Ubuntu est &lt;strong&gt;totalement différente&lt;/strong&gt; de &lt;strong&gt;Windows&lt;/strong&gt;. Sur Windows, dès qu&#x27;on veut installer un logiciel, on fait une recherche sur google, on télécharge un fichier exe sur un site, on l&#x27;exécute puis on clique comme un bourrin sur suivant. Sur ubuntu, la plupart des &lt;strong&gt;logiciels&lt;/strong&gt; sont&lt;strong&gt; centralisés sur des dépôts officiel&lt;/strong&gt;.
+
+Pour faire simple, un &lt;strong&gt;dépôt c&#x27;est un serveur&lt;/strong&gt; qui contient des &lt;strong&gt;fichiers d&#x27;installations&lt;/strong&gt; pour des logiciels. Pour installer un logiciel sur ubuntu, il faut donc &lt;strong&gt;passer par ces dépôts&lt;/strong&gt; et plusieurs applications le permettent. Cela &lt;strong&gt;simplifie&lt;/strong&gt; grandement les choses (par exemple, on peut mettre à jour tous les logiciels d&#x27;un coup) et c&#x27;est mieux au niveau de la &lt;strong&gt;sécurité&lt;/strong&gt; (dépôts officiel = fichier sûr).
+
+&lt;div style=&quot;text-align: center;&quot;&gt;[embed]https://www.youtube.com/watch?v=ZNMf0JIK2Uk[/embed]
+&lt;em&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=ZNMf0JIK2Uk&quot;&gt;Regarder sur Youtube&lt;/a&gt; - &lt;a href=&quot;http://www.dailymotion.com/video/xdz4fa_tutoriel-video-installer-des-logici_tech&quot;&gt;Regarder sur Dailymotion&lt;/a&gt; - &lt;a href=&quot;http://ressources.tutoriels-video.fr/Ubuntu/Ubuntu-pour-les-debutants/Tuto-Installer-Logiciel.avi&quot;&gt;Télécharger la vidéo&lt;/a&gt;&lt;/em&gt;&lt;/div&gt;
+
+Je pense que j&#x27;ai été complet dans la vidéo néanmoins un petit résumé ne fait pas de mal :
+&lt;ol&gt;
+	&lt;li&gt;La première méthode mais aussi la plus simple, c&#x27;est de passer par la &quot;&lt;strong&gt;logithèque ubuntu&lt;/strong&gt;&quot; qui est disponible dans Applications/Logithèque Ubuntu. Ce logiciel est &lt;strong&gt;idéal&lt;/strong&gt; pour les &lt;strong&gt;débutants&lt;/strong&gt; car l&#x27;interface est&lt;strong&gt; très simple&lt;/strong&gt; avec des grosses icônes, c&#x27;est très &quot;user friendly&quot;. Ce logiciel est &lt;strong&gt;bien&lt;/strong&gt; lorsqu&#x27;on &lt;strong&gt;recherche&lt;/strong&gt; une application dont on ne connait pas le nom. Par exemple je recherche un logiciel de 3D, suffit que j&#x27;aille faire un tour dans la catégorie graphisme, puis 3D. Néanmoins, ce &lt;strong&gt;logiciel&lt;/strong&gt; ne &lt;strong&gt;regroupe pas&lt;/strong&gt; tous les&lt;strong&gt; logiciels disponibles &lt;/strong&gt;pour Ubuntu, on va dire qu&#x27;il regroupe les &lt;strong&gt;plus connus et utilisé&lt;/strong&gt;.&lt;/li&gt;
+	&lt;li&gt;Deuxième méthode, légèrement plus compliqué, c&#x27;est en passant par le &quot;&lt;strong&gt;gestionnaire de paquets synaptic&lt;/strong&gt;&quot; disponible dans Système/Administration/Gestionnaire de paquets Synaptic. Ce logiciel permet d&#x27;installer &lt;strong&gt;tous les logiciels disponibles dans les dépôts&lt;/strong&gt;, il fonctionne un peu de la même manière que la logithèque à l&#x27;exception qu&#x27;il est &lt;strong&gt;moins beau visuellement&lt;/strong&gt;. Les logiciels sont triés par catégorie et même par dépôts. Pour &lt;strong&gt;installer un programme&lt;/strong&gt;, il suffit de cocher une case et de validé. On peut aussi utiliser ce &lt;strong&gt;gestionnaire de paquet &lt;/strong&gt;pour &lt;a href=&quot;https://www.tutoriels-video.fr/mettre-a-jour-ces-logiciels-sur-ubuntu/&quot; target=&quot;_self&quot;&gt;mettre à jour son système&lt;/a&gt;, mais c&#x27;est l&#x27;objet d&#x27;une autre vidéo :).&lt;/li&gt;
+	&lt;li&gt;Et enfin la dernière méthode qui est la plus compliquée, c&#x27;est en passant par le &lt;strong&gt;terminal&lt;/strong&gt; (Applications/Accessoires/Terminal) et en tapant une &lt;strong&gt;ligne de commande&lt;/strong&gt;. Pour installer un logiciel de cette manière, il faut taper &quot;&lt;strong&gt;sudo apt-get intall nom_paquet&lt;/strong&gt;&quot;. Cela implique qu&#x27;il faut connaitre le nom du paquet mais généralement en faisant un tour sur la doc on trouve ! Éventuellement vous pouvez faire un &quot;sudo apt-get update&quot; au préalable pour mettre à jour sa liste de logiciels.&lt;/li&gt;
+	&lt;li&gt;Méthode bonus : en passant par le &lt;strong&gt;navigateur&lt;/strong&gt;. La plupart du temps, sur la documentation officielle, il y a des &lt;strong&gt;liens un peu spéciale&lt;/strong&gt; qui permettent de &lt;strong&gt;lancer automatiquement l&#x27;installation&lt;/strong&gt; d&#x27;un logiciel en cliquant dessus. Si cela ne fonctionne pas de votre coté, il faut regarder du côté des &quot;&lt;a href=&quot;http://doc.ubuntu-fr.org/apturl&quot; target=&quot;_blank&quot;&gt;apturl&lt;/a&gt;&quot;.&lt;/li&gt;
+&lt;/ol&gt;
+Le tutoriel est terminé mais si vous avez des questions vous pouvez toujours faire un tour &lt;a href=&quot;https://www.tutoriels-video.fr/forum/&quot;&gt;sur le forum&lt;/a&gt; :).
+
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;(cliquez sur l&#x27;image pour revenir sur le sommaire)&lt;/em&gt;
+&lt;a href=&quot;https://www.tutoriels-video.fr/guide-videos-dubuntu-pour-les-debutants&quot;&gt;&lt;img class=&quot;aligncenter size-full wp-image-727&quot; title=&quot;sommaine-tuto-ubuntu&quot; src=&quot;https://www.tutoriels-video.fr/wp-content/uploads/2010/07/sommaine-tuto-ubuntu.jpg&quot; alt=&quot;&quot; width=&quot;500&quot; height=&quot;150&quot; /&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+</body>
+</html>

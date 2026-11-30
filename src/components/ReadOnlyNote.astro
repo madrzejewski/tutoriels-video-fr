@@ -1,0 +1,27 @@
+---
+// Note « site en lecture seule » : accueil et page À propos.
+import { AUTHOR } from '../data/site';
+
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel: H = 'h2' } = Astro.props;
+---
+<aside class="readonly-note" id="lecture-seule" aria-labelledby="lecture-seule-titre" data-pagefind-ignore>
+  <H id="lecture-seule-titre">Le site est maintenant en lecture seule</H>
+  <p>
+    J’ai écrit la plupart de ces tutos entre 2009 et 2012, quand j’étais encore étudiant (les tout premiers
+    datent même du lycée). À l’époque, pas de Docker, pas d’IA pour relire les commandes : on installait tout
+    à la main, directement sur le serveur.
+  </p>
+  <p>
+    En 2026, j’ai repris les articles qui tenaient encore la route pour les remettre à jour, avec l’aide d’une
+    IA, histoire que les contenus restent un peu vivants et que les commandes fonctionnent toujours. Les vidéos,
+    elles, sont celles d’origine. Par contre, il n’y aura plus de nouveaux tutos ici : la suite se passe sur mes
+    autres sites, à commencer par{' '}<a href={AUTHOR.url}>madrzejewski.com</a>.
+  </p>
+  <p>
+    Merci à tous ceux qui ont regardé, commenté et partagé ces vidéos pendant toutes ces années. Et si vous faites
+    partie des « anciens » et que le site vous a aidé à un moment, j’aimerais vraiment savoir comment. Racontez-moi
+    ça via <a href={AUTHOR.contact}>le formulaire de contact</a> de mon site, ou pinguez-moi
+    sur{' '}<a href={AUTHOR.linkedin}>LinkedIn</a>.
+  </p>
+</aside>

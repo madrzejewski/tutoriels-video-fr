@@ -1,0 +1,72 @@
+[
+  {
+    "id": 6,
+    "slug": "autres",
+    "path": "autres",
+    "name": "Articles",
+    "parent": null,
+    "indexed": false,
+    "title": "Articles",
+    "description": ""
+  },
+  {
+    "id": 329,
+    "slug": "autrestuto",
+    "path": "autrestuto",
+    "name": "Autres tutoriels",
+    "parent": null,
+    "indexed": false,
+    "title": "Autres tutoriels",
+    "description": ""
+  },
+  {
+    "id": 328,
+    "slug": "webdev",
+    "path": "webdev",
+    "name": "Développement web",
+    "parent": null,
+    "indexed": true,
+    "title": "Développement web : tutoriels vidéo",
+    "description": "Quelques tutoriels côté web : requêtes MySQL de base, listings de dossiers Apache, sprites CSS et astuces pour rendre un site internet plus rapide."
+  },
+  {
+    "id": 55,
+    "slug": "ubuntu",
+    "path": "ubuntu",
+    "name": "Linux & Ubuntu",
+    "parent": null,
+    "indexed": true,
+    "title": "Linux et Ubuntu : tutoriels vidéo",
+    "description": "Tutoriels vidéo pour utiliser Linux au quotidien : installer Ubuntu, la console et les commandes Unix, VirtualBox, le multimédia et la personnalisation du bureau."
+  },
+  {
+    "id": 375,
+    "slug": "serveur_dedie",
+    "path": "serveur_dedie",
+    "name": "Serveur Dédié",
+    "parent": null,
+    "indexed": true,
+    "title": "Serveur dédié Linux : tutoriels d'administration",
+    "description": "Installer et administrer un serveur dédié Debian 13 pas à pas : SSH, Apache et PHP-FPM, MariaDB, mail, pare-feu, sauvegardes et supervision."
+  },
+  {
+    "id": 4,
+    "slug": "tutoriel-video",
+    "path": "tutoriel-video",
+    "name": "Tous les tutoriels vidéos",
+    "parent": null,
+    "indexed": false,
+    "title": "Tous les tutoriels vidéos",
+    "description": ""
+  },
+  {
+    "id": 284,
+    "slug": "ubuntu-tutoriel-video",
+    "path": "ubuntu/ubuntu-tutoriel-video",
+    "name": "Ubuntu pour les débutants",
+    "parent": "ubuntu",
+    "indexed": true,
+    "title": "Ubuntu pour les débutants : le guide en vidéo",
+    "description": "Le guide vidéo pour débuter sous Ubuntu : installation, dual boot, logiciels, mises à jour, codecs, console et personnalisation du bureau, revu en 2026."
+  }
+]
