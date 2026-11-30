@@ -1,6 +1,8 @@
-# Build du site statique, vérifications, puis déploiement par rsync en SSH vers
-# le compte Linux du serveur (Nginx y sert le dossier). Aucune valeur de
-# connexion dans ce fichier : tout vient des secrets du dépôt (README, « Déploiement »).
+# Build du site statique, vérifications, puis déploiement avec Ansible sous
+# l'utilisateur tutoriels-video du serveur : release envoyée par rsync, Nginx
+# en conteneur Podman rootless, hôte Nginx Proxy Manager par son API.
+# Aucune valeur de connexion dans ce fichier : tout vient des variables et
+# secrets du dépôt (deploy/README.md).
 name: Build et déploiement
 
 on:
@@ -53,13 +55,15 @@ jobs:
           npm run nginx:gen
           git diff --exit-code -- deploy/nginx/ || { echo "deploy/nginx/ n'est pas à jour : lancer npm run nginx:gen et committer."; exit 1; }
 
+      # Mêmes montages et même image que le conteneur de production
+      # (deploy/roles/website/templates/tutoriels-video-nginx.container.j2).
       - name: Nginx avec la config du dépôt
         run: |
           docker run -d --name nginx-test -p 127.0.0.1:8088:8080 \
-            -v "$PWD/dist:/srv/tutoriels-video/site:ro" \
+            -v "$PWD/dist:/srv/site/current:ro" \
             -v "$PWD/deploy/nginx:/etc/nginx/tutoriels-video:ro" \
-            -v "$PWD/deploy/nginx/test/local.conf:/etc/nginx/conf.d/default.conf:ro" \
-            nginx:1.28-alpine
+            -v "$PWD/deploy/nginx/conf.d:/etc/nginx/conf.d:ro" \
+            nginx:1.30-alpine
           sleep 2
           docker exec nginx-test nginx -t
 
@@ -78,34 +82,48 @@ jobs:
     runs-on: ubuntu-24.04
     environment: production
     steps:
+      # deploy/ (playbook, rôles, config Nginx).
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - uses: actions/download-artifact@v4
         with:
           name: site
           path: dist/
 
-      - name: Clé SSH et empreinte du serveur
+      - name: Ansible
+        run: |
+          pipx install "ansible-core~=2.19.0"
+          ansible-galaxy collection install -r deploy/requirements.yml
+
+      # Connexion : variables du dépôt ou de l'environnement production (un
+      # secret du même nom marche aussi). Setup : deploy/README.md.
+      - name: Déploiement avec Ansible
         env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || secrets.DEPLOY_PORT }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS || secrets.DEPLOY_KNOWN_HOSTS }}
+          # 1 = montrer ce qui changerait, sans rien changer.
+          DEPLOY_DRY_RUN: ${{ vars.DEPLOY_DRY_RUN }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SECRETS: ${{ secrets.DEPLOY_SECRETS }}
+          ANSIBLE_CONFIG: deploy/ansible.cfg
+          ANSIBLE_FORCE_COLOR: "1"
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-
-      - name: rsync
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
-        run: |
-          # --delay-updates : les fichiers sont tous mis en place à la fin, le
-          # site ne sert jamais un mélange d'ancien et de nouveau HTML.
-          rsync -rlz --delete --delay-updates --checksum --chmod=D755,F644 \
-            -e "ssh -i ~/.ssh/deploy_key -p ${DEPLOY_PORT:-22} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-            dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH%/}/"
-
-      - name: Nettoyage
-        if: always()
-        run: rm -f ~/.ssh/deploy_key
+          set -eu
+          if [ -z "$DEPLOY_HOST" ]; then
+            echo "::warning::DEPLOY_HOST n'est pas défini : site vérifié et construit, mais pas déployé (deploy/README.md)."
+            exit 0
+          fi
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$work/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$work/known_hosts"
+          printf '%s\n' "$DEPLOY_SECRETS" > "$work/secrets.yml"
+          export ANSIBLE_PRIVATE_KEY_FILE="$work/key"
+          export ANSIBLE_SSH_ARGS="-o UserKnownHostsFile=$work/known_hosts -o StrictHostKeyChecking=yes -o ControlMaster=auto -o ControlPersist=120s"
+          set -- -e "@$work/secrets.yml" -e "dist_dir=$PWD/dist" -e "release=$GITHUB_SHA"
+          if [ "${DEPLOY_DRY_RUN:-}" = "1" ]; then set -- "$@" --check --diff; fi
+          ansible-playbook deploy/site.yml "$@"

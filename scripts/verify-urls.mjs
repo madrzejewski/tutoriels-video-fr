@@ -16,6 +16,8 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import http from 'node:http';
+import https from 'node:https';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -259,11 +261,27 @@ if (nginxBase) {
     if (res.status !== code) { problems.push(`${p} : ${res.status} au lieu de ${code}`); continue; }
     if (target !== undefined && target !== null) {
       const loc = res.headers.get('location');
+      // Derrière NPM (HTTPS), une redirection absolue en http:// ferait sortir du HTTPS.
+      if (loc?.startsWith('http://')) problems.push(`${p} : redirection absolue en http (${loc})`);
       const u = loc ? new URL(loc, ORIGIN) : null;
       const got = u ? u.pathname + u.search : null;
       if (got !== target) problems.push(`${p} : redirige vers ${loc} au lieu de ${target}`);
     }
     if (code === 410 && !(await res.text?.())?.includes('Ce tutoriel a été retiré')) problems.push(`${p} : la page 410 personnalisée n'est pas servie`);
+  }
+  // Apex → www, même chemin. fetch() ignore l'en-tête Host : node:http l'envoie.
+  {
+    const u = new URL('/a-propos/', nginxBase);
+    const res = await new Promise(resolve => {
+      const req = (u.protocol === 'https:' ? https : http).request(u, { headers: { Host: 'tutoriels-video.fr' }, servername: 'tutoriels-video.fr', timeout: 5000 }, r => {
+        r.resume();
+        resolve({ status: r.statusCode, location: r.headers.location ?? null });
+      });
+      req.on('timeout', () => req.destroy(new Error('délai dépassé')));
+      req.on('error', e => resolve({ status: `erreur ${e.message}`, location: null }));
+      req.end();
+    });
+    if (res.status !== 301 || res.location !== `${ORIGIN}/a-propos/`) problems.push(`apex /a-propos/ : ${res.status} vers ${res.location} au lieu de 301 vers ${ORIGIN}/a-propos/`);
   }
   // En-têtes de cache et types.
   const head = async p => (await fetch(nginxBase + p, { headers: { Host: 'www.tutoriels-video.fr' } })).headers;

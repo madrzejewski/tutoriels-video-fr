@@ -27,13 +27,14 @@ services:
   # docker compose --profile nginx up nginx
   nginx:
     profiles: [nginx, tools]
-    image: nginx:1.28-alpine
+    # Même image et mêmes montages que le conteneur de production (deploy/).
+    image: nginx:1.30-alpine
     ports:
       - "127.0.0.1:${NGINX_PORT:-8088}:8080"
     volumes:
-      - ./dist:/srv/tutoriels-video/site:ro
+      - ./dist:/srv/site/current:ro
       - ./deploy/nginx:/etc/nginx/tutoriels-video:ro
-      - ./deploy/nginx/test/local.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/nginx/conf.d:/etc/nginx/conf.d:ro
 
   # Captures mobile et bureau du site servi par Nginx, et recherche de
   # débordement horizontal : docker compose --profile tools run --rm browser

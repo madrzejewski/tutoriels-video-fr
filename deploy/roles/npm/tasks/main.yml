@@ -1,0 +1,72 @@
+# Nginx Proxy Manager : un proxy host (www + apex) et son certificat, créés ou
+# mis à jour par l'API de NPM depuis la machine elle-même. Ne supprime jamais rien.
+- name: Dossier de travail
+  ansible.builtin.file:
+    path: "{{ ansible_facts.user_dir }}/.cache/npm-sync"
+    state: directory
+    mode: "0700"
+  check_mode: false   # fichiers de travail : le script respecte lui-même --check
+
+- name: Hôte voulu
+  ansible.builtin.template:
+    src: npm-wanted.json.j2
+    dest: "{{ ansible_facts.user_dir }}/.cache/npm-sync/wanted.json"
+    mode: "0600"
+  check_mode: false
+
+- name: Script de synchronisation
+  ansible.builtin.copy:
+    src: npm_sync.py
+    dest: "{{ ansible_facts.user_dir }}/.cache/npm-sync/npm_sync.py"
+    mode: "0700"
+  check_mode: false
+
+- name: Mettre NPM en accord
+  ansible.builtin.command:
+    argv: "{{ ['python3', ansible_facts.user_dir + '/.cache/npm-sync/npm_sync.py', ansible_facts.user_dir + '/.cache/npm-sync/wanted.json'] + (['--check'] if ansible_check_mode else []) }}"
+  environment:
+    NPM_IDENTITY: "{{ npm_identity | default('') }}"
+    NPM_SECRET: "{{ npm_secret | default('') }}"
+    NPM_TOKEN: "{{ npm_token | default('') }}"
+    NPM_DNS_CREDENTIALS: "{{ npm_dns_credentials | default('') }}"
+  check_mode: false
+  register: npm_sync
+  # En cas d'échec, le script n'écrit rien sur stdout : la raison est dans stderr.
+  changed_when: npm_sync.rc == 0 and (npm_sync.stdout | from_json).changed
+  failed_when: npm_sync.rc != 0
+
+- name: Ce qui a changé dans NPM
+  ansible.builtin.debug:
+    var: npm_report
+  vars:
+    npm_report: "{{ npm_sync.stdout | from_json }}"
+
+# De bout en bout, comme un visiteur : à travers NPM. 502/504 = NPM ne joint
+# pas le conteneur (le plus souvent l'option -T manquante sur son réseau).
+- name: Le site répond à travers NPM
+  ansible.builtin.shell: |
+    code() { curl -s -o /dev/null -m 10 -w '%{http_code}' "$@" || true; }
+    d="{{ site_domain }}"
+    c=000
+    {% if npm_https_port | string | length > 0 %}
+    c=$(code -k --resolve "$d:{{ npm_https_port }}:127.0.0.1" "https://$d:{{ npm_https_port }}/")
+    {% endif %}
+    {% if npm_http_port | string | length > 0 %}
+    if [ "$c" = 000 ]; then c=$(code --resolve "$d:{{ npm_http_port }}:127.0.0.1" "http://$d:{{ npm_http_port }}/"); fi
+    {% endif %}
+    echo "$d $c"
+    case "$c" in 000|502|504) exit 1 ;; esac
+  register: through_npm
+  changed_when: false
+  failed_when: false
+  when: (npm_http_port | string | length > 0 or npm_https_port | string | length > 0) and not ansible_check_mode
+
+- name: Sinon, échouer avec la cause probable
+  ansible.builtin.assert:
+    that: through_npm.rc == 0
+    fail_msg: >-
+      {{ through_npm.stdout }}. Un 502/504 veut dire que NPM ne joint pas le conteneur :
+      ajouter "-T,{{ website_port }}" au réseau pasta de NPM (deploy/README.md).
+      000 : rien n'a répondu.
+    quiet: true
+  when: through_npm is not skipped

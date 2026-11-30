@@ -1,0 +1,54 @@
+# Déploiement du site (deploy/README.md).
+#   ANSIBLE_CONFIG=deploy/ansible.cfg ansible-playbook deploy/site.yml \
+#     -e @secrets.yml -e dist_dir=$PWD/dist [--check --diff]
+# Idempotent : sur un compte vide, il installe tout ; ensuite, il ne change que
+# ce qui diffère (le plus souvent : une nouvelle release, sans redémarrage).
+
+- name: Le site, sous l'utilisateur tutoriels-video
+  hosts: all
+  # systemctl --user et Podman rootless sans session ouverte.
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ ansible_facts.user_uid | default('') }}"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts.user_uid | default('') }}/bus"
+  roles:
+    - common
+    - website
+
+- name: Nginx Proxy Manager, devant le conteneur
+  hosts: all
+  roles:
+    - role: npm
+      tags: [npm]
+
+- name: Le site répond
+  hosts: all
+  tasks:
+    - name: La page d'accueil
+      ansible.builtin.uri:
+        url: "http://{{ services_bind }}:{{ website_port }}/"
+        headers: { Host: "{{ site_domain }}" }
+      register: home
+      until: home is succeeded
+      retries: 20
+      delay: 3
+      when: not ansible_check_mode
+
+    - name: Une ancienne URL WordPress redirige
+      ansible.builtin.uri:
+        url: "http://{{ services_bind }}:{{ website_port }}/feed"
+        headers: { Host: "{{ site_domain }}" }
+        follow_redirects: none
+        status_code: 301
+      register: old_url
+      failed_when: old_url.status != 301 or not (old_url.location | default('')).endswith('/feed/')
+      when: not ansible_check_mode
+
+    - name: L'apex redirige vers www
+      ansible.builtin.uri:
+        url: "http://{{ services_bind }}:{{ website_port }}/a-propos/"
+        headers: { Host: "{{ site_aliases[0] }}" }
+        follow_redirects: none
+        status_code: 301
+      register: apex
+      failed_when: apex.status != 301 or apex.location | default('') != 'https://' + site_domain + '/a-propos/'
+      when: not ansible_check_mode and site_aliases | length > 0

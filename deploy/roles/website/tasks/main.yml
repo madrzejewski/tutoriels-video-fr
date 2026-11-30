@@ -1,0 +1,118 @@
+# Le site statique, servi par Nginx dans un conteneur Podman rootless, derrière
+# Nginx Proxy Manager. Chaque déploiement est un nouveau dossier dans
+# ~/site/releases ; « current » bascule d'un seul renommage une fois l'envoi
+# terminé : les visiteurs ne voient jamais un site à moitié copié, et il n'y a
+# rien à redémarrer. Retour arrière : repointer « current » (deploy/README.md).
+- name: Chemins
+  ansible.builtin.set_fact:
+    site_root: "{{ ansible_facts.user_dir }}/site"
+
+- name: Le site est construit côté CI
+  ansible.builtin.stat:
+    path: "{{ dist_dir }}/index.html"
+  delegate_to: localhost
+  register: local_dist
+
+- name: Sinon, échouer
+  ansible.builtin.assert:
+    that: local_dist.stat.exists
+    fail_msg: "Pas de {{ dist_dir }}/index.html : construire le site d'abord (npm run build)."
+    quiet: true
+
+- name: Dossiers
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ site_root }}/releases"
+    - "{{ site_root }}/conf"
+
+- name: Y a-t-il une release en ligne ?
+  ansible.builtin.stat:
+    path: "{{ site_root }}/current"
+  register: current_release
+
+# Les fichiers identiques à la release en ligne deviennent des liens durs vers
+# elle : seul ce qui a changé est transféré et stocké.
+- name: Envoi de la release
+  ansible.posix.synchronize:
+    dest_port: "{{ ansible_port | int }}"   # pas templaté par le module lui-même
+    # Mêmes options SSH qu'Ansible (known_hosts vérifié) : sans ça, le module
+    # coupe la vérification de la clé du serveur.
+    use_ssh_args: true
+    verify_host: true
+    src: "{{ dist_dir }}/"
+    dest: "{{ site_root }}/releases/{{ release }}/"
+    archive: false
+    recursive: true
+    links: true
+    times: true
+    checksum: true
+    delete: true
+    link_dest: "{{ [site_root + '/current'] if current_release.stat.exists else omit }}"
+    rsync_opts:
+      - --chmod=D755,F644
+
+- name: Étiquette SELinux pour les conteneurs (seulement si SELinux est actif)
+  ansible.builtin.shell: |
+    if command -v selinuxenabled >/dev/null && selinuxenabled; then
+      chcon -R -t container_file_t "{{ site_root }}/releases/{{ release }}" && echo relabelled
+    fi
+  register: relabel
+  changed_when: "'relabelled' in relabel.stdout"
+
+# deploy/nginx/ tel quel : conf.d/default.conf (blocs server) et les fichiers
+# qu'il inclut (site.conf, maps.conf, redirects.conf, headers.conf).
+- name: Configuration Nginx
+  ansible.posix.synchronize:
+    dest_port: "{{ ansible_port | int }}"
+    use_ssh_args: true
+    verify_host: true
+    src: "{{ playbook_dir }}/nginx/"
+    dest: "{{ site_root }}/conf/"
+    archive: false
+    recursive: true
+    checksum: true
+    delete: true
+    rsync_opts:
+      - --chmod=D755,F644
+  notify: Reload Nginx
+
+- name: Unité du conteneur (quadlet)
+  ansible.builtin.template:
+    src: tutoriels-video-nginx.container.j2
+    dest: "{{ ansible_facts.user_dir }}/.config/containers/systemd/{{ container_name }}.container"
+    mode: "0644"
+  notify: [Reload systemd, Restart Nginx]
+
+# La nouvelle configuration est vérifiée et chargée avant la mise en ligne
+# des nouveaux fichiers.
+- name: Appliquer la configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: Nginx tourne
+  ansible.builtin.systemd_service:
+    name: "{{ container_name }}"
+    state: started
+    scope: user
+  when: not ansible_check_mode   # --check d'un premier déploiement : pas encore d'unité
+
+- name: Mise en ligne de la release (un seul renommage)
+  ansible.builtin.shell: |
+    cd "{{ site_root }}"
+    target="releases/{{ release }}"
+    [ "$(readlink current 2>/dev/null)" = "$target" ] && exit 0
+    ln -sfn "$target" current.new && mv -T current.new current && echo switched
+  register: switch
+  changed_when: "'switched' in switch.stdout"
+
+- name: Garder les {{ releases_kept }} dernières releases
+  ansible.builtin.shell: |
+    cd "{{ site_root }}/releases"
+    live="$(basename "$(readlink ../current)")"
+    ls -1t | grep -vxF "$live" | tail -n +{{ releases_kept }} | while read -r old; do
+      rm -rf -- "./$old" && echo "removed $old"
+    done
+  register: cleanup
+  changed_when: "'removed' in cleanup.stdout"

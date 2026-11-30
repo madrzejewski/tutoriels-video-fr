@@ -1,0 +1,14 @@
+{#- Un seul hôte NPM : www et l'apex, vers le conteneur. -#}
+{%- set advanced = '' -%}
+{#- Derrière Cloudflare (nuage orange), l'adresse du visiteur est dans
+    CF-Connecting-IP. NPM fait déjà confiance aux plages de Cloudflare mais lit
+    X-Real-IP ; cette ligne lui fait lire le bon en-tête, seulement pour les
+    requêtes qui viennent de ces plages. -#}
+{%- if npm_cloudflare_real_ip | bool -%}
+  {%- set advanced = '# Derrière Cloudflare : adresse du visiteur dans CF-Connecting-IP (deploy/README.md).\nreal_ip_header CF-Connecting-IP;\n' -%}
+{%- endif -%}
+{{ {'api': npm_api_url, 'forward_host': npm_forward_host, 'letsencrypt_email': npm_letsencrypt_email,
+    'dns_provider': npm_dns_provider, 'dns_propagation_seconds': npm_dns_propagation_seconds,
+    'custom_certificates': npm_custom_certificates | default([], true),
+    'hosts': [{'domains': [site_domain] + site_aliases | default([], true), 'port': website_port | int,
+               'advanced_config': advanced}]} | to_nice_json }}

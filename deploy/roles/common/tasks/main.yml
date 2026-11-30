@@ -1,0 +1,45 @@
+# Faits de l'utilisateur, vérifications qui demandent root pour être corrigées
+# (elles échouent avec la commande à lancer), et dossier des quadlets.
+- name: Faits de l'utilisateur (uid, home)
+  ansible.builtin.setup:
+    gather_subset: [min]
+  tags: [always]   # aussi utile avec --tags npm
+
+- name: Le linger est actif (les services tournent sans session ouverte)
+  ansible.builtin.stat:
+    path: "/var/lib/systemd/linger/{{ ansible_user }}"
+  register: linger
+
+- name: Sinon, échouer avec la commande root
+  ansible.builtin.assert:
+    that: linger.stat.exists
+    fail_msg: "En root : loginctl enable-linger {{ ansible_user }}  (ou deploy/bootstrap-root.sh)"
+    quiet: true
+
+- name: Version de Podman
+  ansible.builtin.command: podman --version
+  register: podman_version
+  changed_when: false
+  check_mode: false   # lecture seule, utile aussi en --check
+
+- name: Podman assez récent (4.8 ou plus, pour les quadlets)
+  ansible.builtin.assert:
+    that: (podman_version.stdout | regex_search('[0-9]+\.[0-9]+(\.[0-9]+)?')) is version('4.8', '>=')
+    fail_msg: "{{ podman_version.stdout }} : les quadlets demandent Podman 4.8 ou plus (Debian 13, Ubuntu 24.04)."
+    quiet: true
+
+# Chaque nuit, tire les images dont le tag pointe vers une nouvelle version et
+# redémarre leur conteneur (AutoUpdate=registry dans l'unité), avec retour à
+# l'ancienne image si la nouvelle ne démarre pas. Unité fournie par Podman.
+- name: Mise à jour des images chaque nuit (podman auto-update)
+  ansible.builtin.systemd_service:
+    name: podman-auto-update.timer
+    enabled: true
+    state: started
+    scope: user
+
+- name: Dossier des quadlets
+  ansible.builtin.file:
+    path: "{{ ansible_facts.user_dir }}/.config/containers/systemd"
+    state: directory
+    mode: "0755"

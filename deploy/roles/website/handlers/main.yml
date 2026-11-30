@@ -1,0 +1,16 @@
+- name: Restart Nginx
+  ansible.builtin.systemd_service:
+    name: "{{ container_name }}"
+    state: restarted
+    scope: user
+  # --check d'un premier déploiement : les unités n'existent pas encore (les
+  # quadlets ne sont pas écrits en --check), rien à redémarrer.
+  when: not ansible_check_mode
+
+# En douceur : les workers finissent leurs requêtes. Vérifiée d'abord : une
+# config cassée fait échouer le déploiement, pas le site.
+- name: Reload Nginx
+  ansible.builtin.shell: |
+    if podman container exists {{ container_name }}; then
+      podman exec {{ container_name }} nginx -t && podman exec {{ container_name }} nginx -s reload
+    fi

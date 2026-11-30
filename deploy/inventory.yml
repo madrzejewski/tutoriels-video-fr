@@ -1,0 +1,10 @@
+# Une seule cible : l'utilisateur Linux tutoriels-video de la machine qui fait
+# déjà tourner Nginx Proxy Manager. Ansible s'y connecte sous cet utilisateur
+# (Podman rootless, systemd --user). La machine vient de DEPLOY_HOST.
+all:
+  vars:
+    ansible_host: "{{ lookup('ansible.builtin.env', 'DEPLOY_HOST') }}"
+    ansible_port: "{{ lookup('ansible.builtin.env', 'DEPLOY_PORT') | default('22', true) }}"
+  hosts:
+    tutoriels-video:
+      ansible_user: tutoriels-video

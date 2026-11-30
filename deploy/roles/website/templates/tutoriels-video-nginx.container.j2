@@ -1,0 +1,25 @@
+# {{ ansible_managed }}
+# Le site statique (Nginx). Config : ~/site/conf, fichiers : ~/site/current.
+[Unit]
+Description=tutoriels-video.fr (Nginx)
+
+[Container]
+ContainerName={{ container_name }}
+Image={{ nginx_image }}
+# Nouvelle image derrière le tag vérifiée chaque nuit (podman-auto-update.timer).
+AutoUpdate=registry
+PublishPort={{ services_bind }}:{{ website_port }}:8080
+# Des dossiers, pas des fichiers : Ansible remplace les fichiers par un
+# renommage, et un fichier monté seul resterait l'ancien.
+Volume=%h/site:/srv/site:ro,z
+Volume=%h/site/conf:/etc/nginx/tutoriels-video:ro,z
+Volume=%h/site/conf/conf.d:/etc/nginx/conf.d:ro,z
+HealthCmd=wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1
+HealthInterval=30s
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

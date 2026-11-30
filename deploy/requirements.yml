@@ -1,0 +1,4 @@
+# Collections Ansible du déploiement : ansible-galaxy collection install -r deploy/requirements.yml
+collections:
+  - name: ansible.posix   # synchronize (rsync)
+    version: ">=1.6.0,<3.0.0"

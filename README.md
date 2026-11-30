@@ -2,8 +2,9 @@
 
 Le code de https://www.tutoriels-video.fr/, un site de tutoriels Linux, Ubuntu et serveurs que
 j'ai lancé en 2009, quand j'étais encore étudiant. Pendant longtemps c'était un WordPress.
-Aujourd'hui c'est un site statique : Astro génère les pages HTML, Nginx les sert, GitHub Actions
-déploie par rsync. Pas de PHP, pas de base de données, pas de service à côté.
+Aujourd'hui c'est un site statique : Astro génère les pages HTML, un Nginx en conteneur Podman
+rootless les sert derrière Nginx Proxy Manager, et GitHub Actions déploie avec Ansible. Pas de
+PHP, pas de base de données, pas de service à côté.
 
 Le site est en lecture seule : les 44 articles ont été remis à jour en 2026 pour rester utiles,
 mais les nouveaux contenus se passent sur [madrzejewski.com](https://madrzejewski.com/).
@@ -32,7 +33,8 @@ et un déploiement GitHub Actions vers un compte Linux. Elle a écrit le script 
 la config Nginx, la CI et les scripts de vérification. Ensuite on a fait des allers-retours : un
 sommaire qui suit la lecture, les dates de mise à jour, la note « lecture seule », des images à
 la une pour les articles qui n'en avaient pas, la mesure d'audience, moins de liens répétés vers
-mon site, les vidéos chargées au clic, le WebP, l'accessibilité.
+mon site, les vidéos chargées au clic, le WebP, l'accessibilité, et pour finir un déploiement
+avec Ansible dans un conteneur Podman, sur le même principe que mon site pro.
 
 Ce qui m'importait, c'est que l'IA ne travaille pas à l'aveugle. Elle avait de quoi vérifier ce
 qu'elle faisait, et ces outils sont dans le dépôt :
@@ -170,52 +172,47 @@ Réglé pour rester dans l'exemption de consentement de la CNIL : pas de cookie,
 Global Privacy Control respectés, paramètres d'URL et ancres jamais envoyés, seul le domaine de
 production est compté. Le pied de page le mentionne avec un bouton « Ne plus être compté ».
 
-## Serveur
+## Serveur et déploiement
 
-Nginx seul (`deploy/nginx/`) :
+Le détail (préparation du serveur, NPM, certificat, variables et secrets GitHub, retour
+arrière) est dans [`deploy/README.md`](deploy/README.md). En bref :
+
+```text
+Internet ──► Nginx Proxy Manager (TLS) ──► 127.0.0.1:18500 ──► conteneur Nginx (Podman rootless)
+                                                              sous l'utilisateur tutoriels-video
+```
+
+- **Le serveur** : un utilisateur Linux à part, `tutoriels-video`, préparé une fois en root par
+  `deploy/bootstrap-root.sh`. Le site vit dans `/home/tutoriels-video/site/` : une release par
+  déploiement, et un lien `current` vers celle en ligne.
+- **Le conteneur** : Nginx officiel, décrit par un quadlet (systemd `--user`), qui n'écoute que
+  sur le loopback. Il fait toutes les redirections SEO ; NPM fait le TLS et le http → https.
+- **Le déploiement** : à chaque push sur `main`, `.github/workflows/deploy.yml` construit le
+  site, lance `astro check` et la vérification des URL contre un Nginx de test (même image,
+  mêmes montages que la production), puis `ansible-playbook deploy/site.yml`. La release part
+  en rsync, `current` bascule d'un seul renommage : pas de coupure, et pas de redémarrage du
+  conteneur sauf si son unité change. L'hôte NPM et son certificat sont créés ou mis à jour par
+  l'API de NPM. Les pull requests font tout sauf le déploiement.
+
+Variables et secrets GitHub :
+
+| Nom | Type | Contenu |
+|---|---|---|
+| `DEPLOY_HOST` | variable | nom ou IP du serveur |
+| `DEPLOY_PORT` | variable | port SSH (facultatif, 22 par défaut) |
+| `DEPLOY_KNOWN_HOSTS` | variable | ligne(s) `known_hosts` du serveur |
+| `PUBLIC_ANALYTICS_URL`, `PUBLIC_ANALYTICS_WEBSITE_ID` | variables | Umami (voir plus haut) |
+| `DEPLOY_SSH_KEY` | secret (environnement `production`) | clé privée de déploiement |
+| `DEPLOY_SECRETS` | secret (environnement `production`) | compte NPM, au format de `deploy/secrets.example.yml` |
+
+Config Nginx (`deploy/nginx/`) :
 
 | Fichier | Rôle |
 |---|---|
-| `tutoriels-video.fr.conf` | blocs server : http → https, apex → www, TLS, `root` |
+| `conf.d/default.conf` | blocs server : apex → www, `root`, redirections relatives, IP du visiteur |
 | `site.conf` | règles du site : `/?p=`, `/?s=`, pagination, `/tag/`, `/author/`, `/wp-*`, `/xmlrpc.php`, `/videos/` (410), barre finale, flux, cache |
 | `redirects.conf` | 410 et 301 des contenus retirés (généré) |
 | `maps.conf` | `/?p=ID`, `/?page_id=ID`, `/?cat=ID` (généré) |
 | `headers.conf` | en-têtes de sécurité communs |
-| `test/local.conf` | la même config sans TLS, pour les tests |
 
-Installation, une fois, en root :
-
-```bash
-cp -r deploy/nginx /etc/nginx/tutoriels-video
-ln -s /etc/nginx/tutoriels-video/tutoriels-video.fr.conf /etc/nginx/sites-enabled/
-nginx -t && systemctl reload nginx
-```
-
-À adapter avant : `root` dans `tutoriels-video.fr.conf` (le même dossier que le secret
-`DEPLOY_PATH`) et les chemins des certificats. Les valeurs écrites sont des exemples.
-
-Si le site reste derrière Cloudflare, penser à `set_real_ip_from` + `real_ip_header CF-Connecting-IP`
-pour avoir les vraies IP dans les logs.
-
-La procédure de passage du WordPress à ce serveur est dans [`docs/bascule-dns.md`](docs/bascule-dns.md).
-
-## Déploiement
-
-`.github/workflows/deploy.yml` : à chaque push sur `main`, build, `astro check`, vérification
-des URL contre un Nginx lancé avec la config du dépôt, puis rsync en SSH (`--delete`,
-`--delay-updates`) vers le compte Linux du serveur. Les pull requests font tout sauf le déploiement.
-
-Secrets à créer dans le dépôt GitHub (environnement `production`) :
-
-| Secret | Contenu |
-|---|---|
-| `DEPLOY_HOST` | nom ou IP du serveur |
-| `DEPLOY_USER` | compte Linux qui reçoit les fichiers |
-| `DEPLOY_PATH` | dossier servi par Nginx (le `root`) |
-| `DEPLOY_PORT` | port SSH (facultatif, 22 par défaut) |
-| `DEPLOY_SSH_KEY` | clé privée SSH dédiée au déploiement (sans phrase de passe) |
-| `DEPLOY_KNOWN_HOSTS` | ligne(s) `known_hosts` du serveur (`ssh-keyscan -p <port> <hôte>`, à vérifier) |
-
-Côté serveur, la clé publique va dans `~/.ssh/authorized_keys` du compte de déploiement,
-idéalement restreinte (`restrict` et une commande rsync autorisée). Le compte n'a besoin que
-d'écrire dans `DEPLOY_PATH` : pas de sudo, et Nginx n'a pas à être rechargé pour un déploiement.
+Le passage du WordPress à ce serveur : [`docs/bascule-dns.md`](docs/bascule-dns.md).
