@@ -19,7 +19,6 @@ const schema = [
   {
     '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: SITE.name, description: SITE.tagline,
     publisher: { '@id': AUTHOR.id }, inLanguage: 'fr-FR',
-    potentialAction: [{ '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE.origin}/recherche/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' }],
   },
   { '@type': 'Person', '@id': AUTHOR.id, name: AUTHOR.name, url: AUTHOR.url, description: AUTHOR.description, sameAs: [AUTHOR.url] },
 ];

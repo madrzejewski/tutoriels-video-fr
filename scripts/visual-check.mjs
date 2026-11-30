@@ -19,6 +19,7 @@ const pages = [
   ['article-mail', '/installation-et-configuration-dun-serveur-de-mail-avec-postfix-et-courier/'],
   ['categorie', '/category/serveur_dedie/'],
   ['recherche', '/recherche/?q=ssh'],
+  ['erreur-404', '/n-existe-pas/'],
   ['a-propos', '/a-propos/'],
   ['erreur-410', '/integration-de-tinymce/'],
 ];
@@ -44,6 +45,21 @@ for (const scheme of schemes) {
     const page = await context.newPage();
     // Pas de YouTube dans le conteneur : les iframes restent vides.
     await page.route(/youtube-nocookie\.com/, route => route.abort());
+    // Bouton de thème : il impose l'autre thème, et le choix survit au rechargement.
+    {
+      await page.goto(base + '/', { waitUntil: 'networkidle' });
+      const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const before = await bg();
+      const other = scheme === 'dark' ? 'light' : 'dark';
+      await page.click('[data-theme-toggle]');
+      const forced = await page.evaluate(() => document.documentElement.dataset.theme);
+      const after = await bg();
+      await page.reload({ waitUntil: 'networkidle' });
+      const kept = await page.evaluate(() => document.documentElement.dataset.theme);
+      if (forced !== other || after === before || kept !== other) problems.push(`${scheme} ${vname} : bouton de thème (${forced}, ${before} → ${after}, après rechargement ${kept})`);
+      await shot(page, { path: `${out}/${scheme}-${vname}-theme-force-${other}.png` });
+      await page.evaluate(() => localStorage.removeItem('theme'));
+    }
     for (const [name, path] of pages) {
       await page.goto(base + path, { waitUntil: 'networkidle' });
       if (name === 'recherche') await page.waitForSelector('.search-result', { timeout: 15000 }).catch(() => problems.push(`${vname} ${name} : aucun résultat affiché`));

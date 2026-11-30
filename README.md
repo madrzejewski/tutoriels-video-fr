@@ -33,8 +33,9 @@ et un déploiement GitHub Actions vers un compte Linux. Elle a écrit le script 
 la config Nginx, la CI et les scripts de vérification. Ensuite on a fait des allers-retours : un
 sommaire qui suit la lecture, les dates de mise à jour, la note « lecture seule », des images à
 la une pour les articles qui n'en avaient pas, la mesure d'audience, moins de liens répétés vers
-mon site, les vidéos chargées au clic, le WebP, l'accessibilité, et pour finir un déploiement
-avec Ansible dans un conteneur Podman, sur le même principe que mon site pro.
+mon site, les vidéos chargées au clic, le WebP, l'accessibilité, un bouton thème clair/sombre,
+et pour finir un déploiement avec Ansible dans un conteneur Podman, sur le même principe que
+mon site pro.
 
 Ce qui m'importait, c'est que l'IA ne travaille pas à l'aveugle. Elle avait de quoi vérifier ce
 qu'elle faisait, et ces outils sont dans le dépôt :
@@ -143,8 +144,15 @@ que cette date bouge.
   dépliable sur mobile, avec la section en cours surlignée (`src/components/Toc.astro`).
   Temps de lecture à 200 mots par minute.
 
-Le JavaScript côté navigateur se limite à la recherche, au sommaire, au lecteur vidéo et à la
-mesure d'audience. Pas de framework.
+Le JavaScript côté navigateur se limite à la recherche, au sommaire, au lecteur vidéo, au bouton
+de thème et à la mesure d'audience. Pas de framework.
+
+- **Recherche** : la barre de l'en-tête mène à `/recherche/`, qui reste hors des index (`noindex`,
+  hors sitemap, aucun lien vers elle).
+
+- **Thème** : clair ou sombre selon le système, ou celui choisi avec le bouton de l'en-tête
+  (gardé dans `localStorage`, appliqué dans le `<head>` avant l'affichage pour éviter un flash).
+  Sans JavaScript, le bouton est caché et le système décide.
 
 ## SEO
 

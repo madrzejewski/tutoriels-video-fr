@@ -10,6 +10,8 @@ export const SITE = {
   homeDescription:
     "Tutoriels vidéo gratuits pour apprendre Linux, la ligne de commande et l'administration d'un serveur dédié Debian, revus et mis à jour en 2026.",
   founded: 2009,
+  /** Code du site. */
+  repo: 'https://github.com/madrzejewski/tutoriels-video-fr',
   /** Image de partage par défaut (accueil, catégories, pages) : scripts/make-covers.mjs, entrée « site ». */
   defaultImage: { src: '/images/une/site.jpg', width: 1200, height: 630, alt: '' },
 } as const;
