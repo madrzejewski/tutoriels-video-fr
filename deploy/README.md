@@ -25,7 +25,8 @@ lance `ansible-playbook deploy/site.yml`, connecté en SSH sous
    **pas de coupure, pas de redémarrage** pour une nouvelle version du site ;
 5. garde les 3 dernières releases ;
 6. crée ou met à jour l'hôte NPM (`www.tutoriels-video.fr` + `tutoriels-video.fr`)
-   par son API, avec le certificat qui couvre ces noms ; il ne supprime jamais rien ;
+   par son API, avec le certificat, SSL forcé, HTTP/2 et HSTS ; il ne supprime
+   jamais rien ;
 7. vérifie que le site répond, qu'une ancienne URL redirige et que l'apex
    redirige vers www.
 
@@ -94,11 +95,16 @@ dans `group_vars/all/main.yml` les ports que NPM publie sur la machine
 (`npm_http_port`, `npm_https_port`) : un 502/504 fait alors échouer le
 déploiement, avec la cause probable.
 
-### Certificat
+### Certificat, HTTP/2 et HSTS
 
-Le playbook cherche dans NPM un certificat qui couvre `www.tutoriels-video.fr`
-et `tutoriels-video.fr` (un wildcard compte) et l'associe à l'hôte. S'il n'y en
-a pas :
+Pour prendre un certificat déjà dans NPM : son numéro dans
+`npm_certificate_id` (`group_vars/all/main.yml`). Il apparaît dans NPM, menu
+SSL Certificates, ou dans l'adresse de sa page. Le déploiement échoue si ce
+numéro n'existe pas, et prévient si le certificat ne liste pas les deux noms.
+
+Sans numéro, le playbook cherche dans NPM un certificat qui couvre
+`www.tutoriels-video.fr` et `tutoriels-video.fr` (un wildcard compte). S'il
+n'y en a pas :
 
 - avec `npm_dns_provider` (dans `group_vars/all/main.yml`) et
   `npm_dns_credentials` (dans `DEPLOY_SECRETS`), il en demande un à Let's
@@ -108,6 +114,13 @@ a pas :
   le déploiement suivant l'associe tout seul ;
 - un certificat importé dans NPM (« Custom », par exemple par acme.sh) se
   déclare dans `npm_custom_certificates`, NPM ne gardant que son premier nom.
+
+Dès qu'un certificat est associé, l'hôte a toujours **Force SSL** (http →
+https), **HTTP/2** et **HSTS** (`npm_hsts: true`). Le HSTS de NPM a des
+valeurs fixes : `max-age` de 2 ans et `preload`. Un navigateur qui l'a reçu
+refuse ensuite le HTTP pour ce nom pendant 2 ans : à n'activer qu'avec un
+HTTPS qui marche. Les sous-domaines (`npm_hsts_subdomains`) restent en dehors.
+Le conteneur n'envoie pas de HSTS lui-même, pour éviter un en-tête en double.
 
 ## 2. GitHub
 

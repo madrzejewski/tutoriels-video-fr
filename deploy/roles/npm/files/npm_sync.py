@@ -12,9 +12,12 @@ wanted.json:
      "custom_certificates": [{"cn": "example.org", "names": ["example.org", "*.example.org"]}],
      "hosts": [{"domains": ["www.example.org"], "port": 18080,
                 "advanced_config": "", "websocket": false,
-                "ssl_forced": true}]}
+                "ssl_forced": true, "certificate_id": 0,
+                "hsts": true, "hsts_subdomains": false}]}
 
-ssl_forced (default true) only applies when the host has a certificate.
+ssl_forced (default true), HTTP/2 and HSTS (hsts, default false) only apply
+when the host has a certificate. certificate_id: use this NPM certificate
+instead of looking for one (it must exist); 0 or absent = look for one.
 
 Credentials come from the environment: NPM_IDENTITY and NPM_SECRET (an NPM
 user's e-mail and password), or NPM_TOKEN. The DNS challenge credentials, if
@@ -43,7 +46,7 @@ import urllib.request
 MANAGED = ("domain_names", "forward_scheme", "forward_host", "forward_port",
            "certificate_id", "ssl_forced", "http2_support", "block_exploits",
            "allow_websocket_upgrade", "advanced_config", "caching_enabled",
-           "access_list_id")
+           "access_list_id", "hsts_enabled", "hsts_subdomains")
 
 
 class Api:
@@ -138,7 +141,19 @@ def main():
 
 def sync_host(api, want, domains, label, wanted, certs, hosts, actions, warnings, check):
     """Certificate and proxy host of one wanted host (see the module docstring)."""
-    cert_id = find_certificate(certs, domains)
+    forced = int(want.get("certificate_id") or 0)
+    if forced:
+        cert = next((c for c in certs if c["id"] == forced), None)
+        if cert is None:
+            raise SystemExit(f"certificate #{forced} (certificate_id) not found in NPM, or this NPM "
+                             "user cannot see it (Item Visibility: All Items).")
+        missing = [d for d in domains if not covers(cert.get("domain_names") or [], d)]
+        if missing:
+            warnings.append(f"{label}: certificate #{forced} does not list {', '.join(missing)} "
+                            "(for a Custom certificate NPM only records its first name: check it covers them).")
+        cert_id = forced
+    else:
+        cert_id = find_certificate(certs, domains)
     if not cert_id:
         provider = wanted.get("dns_provider") or ""
         if not provider:
@@ -172,6 +187,10 @@ def sync_host(api, want, domains, label, wanted, certs, hosts, actions, warnings
         "certificate_id": cert_id,
         "ssl_forced": bool(cert_id) and bool(want.get("ssl_forced", True)),
         "http2_support": bool(cert_id),
+        # NPM only sends HSTS with a certificate and SSL forced.
+        "hsts_enabled": bool(cert_id) and bool(want.get("ssl_forced", True)) and bool(want.get("hsts", False)),
+        "hsts_subdomains": bool(cert_id) and bool(want.get("ssl_forced", True)) and bool(want.get("hsts", False))
+                           and bool(want.get("hsts_subdomains", False)),
         "block_exploits": True,
         "allow_websocket_upgrade": bool(want.get("websocket", False)),
         "advanced_config": want.get("advanced_config", ""),

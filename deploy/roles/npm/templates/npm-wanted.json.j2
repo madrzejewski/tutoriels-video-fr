@@ -11,4 +11,6 @@
     'dns_provider': npm_dns_provider, 'dns_propagation_seconds': npm_dns_propagation_seconds,
     'custom_certificates': npm_custom_certificates | default([], true),
     'hosts': [{'domains': [site_domain] + site_aliases | default([], true), 'port': website_port | int,
-               'advanced_config': advanced}]} | to_nice_json }}
+               'advanced_config': advanced, 'ssl_forced': true,
+               'certificate_id': npm_certificate_id | default(0, true) | int,
+               'hsts': npm_hsts | bool, 'hsts_subdomains': npm_hsts_subdomains | bool}]} | to_nice_json }}

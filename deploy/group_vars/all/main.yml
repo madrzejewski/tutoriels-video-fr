@@ -41,10 +41,20 @@ npm_cloudflare_real_ip: true
 # échoue sur un 502/504. Vides : pas de vérification.
 npm_http_port: ""
 npm_https_port: ""
-# Certificat. Le playbook réutilise un certificat de NPM qui couvre les deux
-# noms (un wildcard compte). S'il n'y en a pas : avec npm_dns_provider, il en
-# demande un (défi DNS, identifiants dans npm_dns_credentials) ; sans, l'hôte
-# reste en HTTP et le déploiement l'affiche en avertissement.
+# Certificat. Avec npm_certificate_id (son numéro dans NPM : Certificates, ou
+# l'URL de sa page), le playbook prend celui-là. Sinon, il cherche un
+# certificat de NPM qui couvre les deux noms (un wildcard compte). S'il n'y en
+# a pas : avec npm_dns_provider, il en demande un (défi DNS, identifiants dans
+# npm_dns_credentials) ; sans, l'hôte reste en HTTP et le déploiement
+# l'affiche en avertissement. Avec un certificat : SSL forcé (http → https) et
+# HTTP/2, toujours.
+npm_certificate_id: ""
+# HSTS envoyé par NPM (avec un certificat) : max-age de 2 ans et « preload »,
+# valeurs fixées par NPM. Les navigateurs qui l'ont vu refusent ensuite le
+# HTTP pour ce nom pendant 2 ans. Le conteneur n'envoie pas le sien (un seul
+# en-tête). Sous-domaines : seulement si tous ont du HTTPS.
+npm_hsts: true
+npm_hsts_subdomains: false
 npm_letsencrypt_email: "{{ npm_email | default('') }}"
 npm_dns_provider: ""            # nom du fournisseur chez NPM, par exemple acmedns
 npm_dns_propagation_seconds: 30
