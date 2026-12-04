@@ -9,6 +9,9 @@ PHP, pas de base de données, pas de service à côté.
 Le site est en lecture seule : les 44 articles ont été remis à jour en 2026 pour rester utiles,
 mais les nouveaux contenus se passent sur [madrzejewski.com](https://madrzejewski.com/).
 
+Voir l'article qui parle de cette migration vers Astro avec l'aide de Claude Code : 
+[https://madrzejewski.com/articles/migrer-wordpress-vers-astro-avec-claude-code/](Migrer un vieux WordPress vers Astro avec Claude Code)
+
 ## Une migration faite avec l'IA
 
 Je le dis franchement, la migration de WordPress vers Astro a été faite avec l'IA, en
