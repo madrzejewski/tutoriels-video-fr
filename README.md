@@ -10,7 +10,7 @@ Le site est en lecture seule : les 44 articles ont été remis à jour en 2026 p
 mais les nouveaux contenus se passent sur [madrzejewski.com](https://madrzejewski.com/).
 
 Voir l'article qui parle de cette migration vers Astro avec l'aide de Claude Code : 
-[https://madrzejewski.com/articles/migrer-wordpress-vers-astro-avec-claude-code/](Migrer un vieux WordPress vers Astro avec Claude Code)
+[Migrer un vieux WordPress vers Astro avec Claude Code](https://madrzejewski.com/articles/migrer-wordpress-vers-astro-avec-claude-code/)
 
 ## Une migration faite avec l'IA
 
