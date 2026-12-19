@@ -4,7 +4,7 @@
  *   docker compose run --rm web npm run verify
  *       Contrôles sur les fichiers : URL indexées présentes, contenus retirés
  *       absents du build et couverts par une règle Nginx, ?p=ID, liens internes,
- *       ancres, canonical, sitemaps.
+ *       ancres, canonical, liens externes en nofollow (sauf mes sites), sitemaps.
  *
  *   docker compose --profile nginx up -d nginx
  *   docker compose run --rm web npm run verify -- --nginx http://nginx:8080
@@ -18,6 +18,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
+import { anchors as linkTags, isExternal } from '../src/lib/external-links.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -155,6 +156,30 @@ const ids = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
   section('Ancres internes (#…)', anchors);
   section('Canonical = URL de la page', canon);
   section('Title et meta description', nofound);
+}
+
+// Liens externes : nofollow partout (archives wp-content/ comprises), jamais
+// sur mes sites (OWN_DOMAINS de src/lib/external-links.mjs).
+{
+  const wrong = [];
+  let count = 0;
+  const all = async dir => {
+    for (const e of await fs.readdir(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!['pagefind', '_astro'].includes(e.name)) await all(full); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const p = '/' + path.relative(dist, full);
+      for (const [, href, rel] of linkTags(await fs.readFile(full, 'utf8'))) {
+        const ext = isExternal(href);
+        const nofollow = rel.some(v => v.toLowerCase() === 'nofollow');
+        if (ext) count++;
+        if (ext && !nofollow) wrong.push(`${p} → ${href} : pas de nofollow`);
+        if (!ext && nofollow) wrong.push(`${p} → ${href} : nofollow sur un de mes sites`);
+      }
+    }
+  };
+  await all(dist);
+  section('Liens externes en nofollow, sauf mes sites', wrong, `${count} liens externes`);
 }
 
 // ------------------------------------------------------------------ 5. Sitemaps du build

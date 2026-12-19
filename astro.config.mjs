@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { pagefindIndex } from './src/lib/pagefind.mjs';
 import { codeTitle } from './src/lib/shiki-title.mjs';
 import { webpImages } from './src/lib/webp.mjs';
+import { externalLinks } from './src/lib/external-links.mjs';
 
 // Domaine canonique : toutes les URL absolues (canonical, Open Graph, sitemap,
 // flux RSS, JSON-LD) en dépendent.
@@ -16,8 +17,9 @@ export default defineConfig({
     // Pastacode appelait « apacheconf » ce que Shiki appelle « apache ».
     shikiConfig: { theme: 'github-dark', transformers: [codeTitle], langAlias: { apacheconf: 'apache' } },
   },
-  // WebP d'abord (il réécrit le HTML), l'index de recherche ensuite.
-  integrations: [webpImages(), pagefindIndex()],
+  // Réécritures du HTML d'abord (WebP, nofollow des liens externes), l'index de
+  // recherche ensuite.
+  integrations: [webpImages(), externalLinks(), pagefindIndex()],
   vite: {
     server: {
       watch: {
