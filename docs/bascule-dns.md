@@ -3,13 +3,12 @@
 Le WordPress reste la production jusqu'à la bascule. Dans l'ordre :
 
 1. **Quelques jours avant** : baisser le TTL des enregistrements `www` et apex (300 s par exemple).
-2. **Serveur prêt** (`deploy/README.md`) : `bootstrap-root.sh` lancé, `-T,18500` ajouté au
-   réseau de NPM, premier déploiement fait par GitHub Actions. Le playbook vérifie lui-même que
-   le conteneur répond et crée l'hôte NPM.
-3. **Certificat** : celui déjà dans NPM, choisi par `npm_certificate_id` (ou trouvé tout seul
-   s'il couvre `www.tutoriels-video.fr` et `tutoriels-video.fr`). Le déploiement l'associe à
-   l'hôte avec SSL forcé, HTTP/2 et HSTS. Vérifier dans le rapport « Ce qui a changé dans NPM »
-   qu'aucun avertissement ne dit « served in HTTP only ».
+2. **Serveur prêt** (`deploy/README.md`) : utilisateur, port `-T,18500` et hôte NPM créés par
+   `infra-alexis`, `bootstrap-root.sh` lancé pour la clé de la CI, premier déploiement fait par
+   GitHub Actions. Le playbook vérifie lui-même que le conteneur répond.
+3. **Certificat** : sur l'hôte NPM (`www.tutoriels-video.fr` + `tutoriels-video.fr`), qui
+   appartient à `infra-alexis` (il garde le certificat déjà en place). Vérifier dans NPM que
+   l'hôte a bien son certificat, SSL forcé, HTTP/2 et HSTS avant de basculer.
 4. **Récupérer par FTP** ce que le pare-feu de l'hébergement actuel bloque :
    `wp-content/uploads/2011/08/logo_tutoriel_suphp_securite.png` (voir « Points connus » dans le README).
 5. **Tester le nouveau serveur sans toucher au DNS**, en forçant l'adresse, pour `www` et pour

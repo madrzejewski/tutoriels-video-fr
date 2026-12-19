@@ -1,8 +1,11 @@
 # Déploiement du site (deploy/README.md).
 #   ANSIBLE_CONFIG=deploy/ansible.cfg ansible-playbook deploy/site.yml \
-#     -e @secrets.yml -e dist_dir=$PWD/dist [--check --diff]
+#     -e dist_dir=$PWD/dist [--check --diff]
 # Idempotent : sur un compte vide, il installe tout ; ensuite, il ne change que
 # ce qui diffère (le plus souvent : une nouvelle release, sans redémarrage).
+# Rien d'autre que le contenu, sous l'utilisateur tutoriels-video : l'hôte Nginx
+# Proxy Manager, le certificat, le port ouvert à NPM et la surveillance sont
+# dans le dépôt infra-alexis.
 
 - name: Le site, sous l'utilisateur tutoriels-video
   hosts: all
@@ -13,12 +16,6 @@
   roles:
     - common
     - website
-
-- name: Nginx Proxy Manager, devant le conteneur
-  hosts: all
-  roles:
-    - role: npm
-      tags: [npm]
 
 - name: Le site répond
   hosts: all

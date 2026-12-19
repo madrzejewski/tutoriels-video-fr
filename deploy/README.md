@@ -1,9 +1,23 @@
-# Déploiement (Ansible, Podman rootless, Nginx Proxy Manager)
+# Déploiement (Ansible, Podman rootless)
 
 Le site tourne sous un utilisateur Linux à part, `tutoriels-video`, dans un
 conteneur Nginx Podman rootless décrit par un quadlet (systemd `--user`).
-Nginx Proxy Manager (NPM), déjà installé sur la machine, fait le TLS et relaie
-le domaine vers le port local du conteneur.
+Nginx Proxy Manager (NPM), sur la même machine, fait le TLS et relaie les deux
+noms vers le port local du conteneur.
+
+**Ce dépôt ne déploie que le contenu, sous son utilisateur.** Il ne parle
+jamais à NPM. Tout ce qui entoure le site appartient au dépôt `infra-alexis`
+(registre `inventory/group_vars/all/sites.yml`, doc `docs/sites.md`) :
+
+| Dans `infra-alexis` | Dans ce dépôt |
+|---|---|
+| l'utilisateur `tutoriels-video`, ses sous-UID/GID, son linger | la clé de déploiement de la CI (`bootstrap-root.sh`) |
+| le port 18500 ouvert à NPM (option `-T` de son réseau pasta) | le conteneur qui écoute sur `127.0.0.1:18500` |
+| l'hôte NPM (`www.tutoriels-video.fr` + `tutoriels-video.fr`), son certificat, Force SSL, HTTP/2, HSTS, l'IP du visiteur derrière Cloudflare | les redirections SEO, la config Nginx, les releases |
+| la surveillance (Uptime Kuma), la sauvegarde de `~/site/conf` | les vérifications de fin de déploiement, en local |
+
+Changer de port, de domaine ou de certificat se fait donc dans `infra-alexis`
+(et, pour le port ou les domaines, aussi dans `group_vars/all/main.yml`).
 
 ```text
 Internet ──► NPM (TLS, http → https) ──► 127.0.0.1:18500 ──► tutoriels-video-nginx
@@ -24,11 +38,8 @@ lance `ansible-playbook deploy/site.yml`, connecté en SSH sous
 4. bascule `~/site/current` vers la nouvelle release d'un seul renommage :
    **pas de coupure, pas de redémarrage** pour une nouvelle version du site ;
 5. garde les 3 dernières releases ;
-6. crée ou met à jour l'hôte NPM (`www.tutoriels-video.fr` + `tutoriels-video.fr`)
-   par son API, avec le certificat, SSL forcé, HTTP/2 et HSTS ; il ne supprime
-   jamais rien ;
-7. vérifie que le site répond, qu'une ancienne URL redirige et que l'apex
-   redirige vers www.
+6. vérifie, directement sur `127.0.0.1:18500` (sans passer par NPM), que le
+   site répond, qu'une ancienne URL redirige et que l'apex redirige vers www.
 
 Sur un compte vide, le même playbook installe tout ; ensuite, il ne change que
 ce qui diffère.
@@ -44,14 +55,13 @@ ce qui diffère.
 
 ## 1. Préparer la machine (root, une fois)
 
-Paquets : `podman` (4.8 ou plus, pour les quadlets), `passt` (réseau rootless),
-`python3`, `rsync`, `curl`. Sur Debian 13 ou Ubuntu 24.04 :
+L'utilisateur `tutoriels-video` (avec ses sous-UID/GID et son linger) et
+l'ouverture du port 18500 à NPM sont faits par `infra-alexis`. Paquets
+attendus sur la machine : `podman` (4.8 ou plus, pour les quadlets), `passt`
+(réseau rootless), `python3`, `rsync`.
 
-```bash
-apt install podman passt python3 rsync curl
-```
-
-Une paire de clés réservée à la CI, puis le script de préparation :
+Reste à autoriser la clé de la CI. Une paire de clés réservée à la CI, puis le
+script :
 
 ```bash
 ssh-keygen -t ed25519 -N '' -C 'deploy tutoriels-video' -f deploy_key
@@ -59,68 +69,15 @@ scp deploy/bootstrap-root.sh deploy_key.pub root@serveur:
 ssh root@serveur sh bootstrap-root.sh deploy_key.pub
 ```
 
-Le script (relançable sans risque) crée l'utilisateur `tutoriels-video`, lui
-donne une plage de sous-UID/GID, active le **linger** (le conteneur démarre au
-boot sans session ouverte) et autorise la clé. Il vérifie aussi les paquets.
-Rien d'autre ne demande root : le conteneur écoute sur un port au-dessus de
-1024, et le déploiement n'a pas besoin de sudo.
+Le script (relançable sans risque) ajoute la clé à
+`~tutoriels-video/.ssh/authorized_keys` et vérifie les paquets. Si
+l'utilisateur, sa plage de sous-UID/GID ou son linger manquent, il les
+complète ; sinon il n'y touche pas. Rien d'autre ne demande root : le
+conteneur écoute sur un port au-dessus de 1024, et le déploiement n'a pas
+besoin de sudo.
 
-### NPM : joindre le conteneur
-
-Le conteneur publie son port sur le loopback de la machine
-(`127.0.0.1:18500`). NPM tourne lui aussi en Podman rootless : dans son
-conteneur, `127.0.0.1` est son propre loopback. Il faut donc que son réseau
-pasta fasse suivre ce port vers celui de la machine, avec `-T`, à ajouter à
-ceux qui y sont déjà :
-
-```ini
-[Container]
-Network=pasta:-T,18500,…
-```
-
-Puis redémarrer NPM. Sans ça, NPM répond 502.
-
-Dans l'autre sens, le playbook appelle l'API de NPM depuis la machine
-(`npm_api_url`, `http://127.0.0.1:8081` dans `group_vars/all/main.yml`) : il
-faut que NPM publie son port d'administration sur le loopback de la machine.
-
-Le compte NPM utilisé (`npm_identity`) doit pouvoir gérer les proxy hosts et
-les certificats. L'hôte a une configuration avancée (lire l'adresse du
-visiteur dans `CF-Connecting-IP`, derrière Cloudflare) : NPM ne laisse
-qu'un compte administrateur l'écrire. Sinon, mettre `npm_cloudflare_real_ip:
-false` dans `group_vars/all/main.yml`.
-
-Pour que le déploiement vérifie aussi le chemin complet à travers NPM, indiquer
-dans `group_vars/all/main.yml` les ports que NPM publie sur la machine
-(`npm_http_port`, `npm_https_port`) : un 502/504 fait alors échouer le
-déploiement, avec la cause probable.
-
-### Certificat, HTTP/2 et HSTS
-
-Pour prendre un certificat déjà dans NPM : son numéro dans
-`npm_certificate_id` (`group_vars/all/main.yml`). Il apparaît dans NPM, menu
-SSL Certificates, ou dans l'adresse de sa page. Le déploiement échoue si ce
-numéro n'existe pas, et prévient si le certificat ne liste pas les deux noms.
-
-Sans numéro, le playbook cherche dans NPM un certificat qui couvre
-`www.tutoriels-video.fr` et `tutoriels-video.fr` (un wildcard compte). S'il
-n'y en a pas :
-
-- avec `npm_dns_provider` (dans `group_vars/all/main.yml`) et
-  `npm_dns_credentials` (dans `DEPLOY_SECRETS`), il en demande un à Let's
-  Encrypt par le défi DNS : ça marche avant la bascule du DNS ;
-- sinon l'hôte reste en HTTP, et le déploiement l'affiche en avertissement.
-  Créer le certificat dans NPM (défi HTTP possible une fois le DNS basculé) :
-  le déploiement suivant l'associe tout seul ;
-- un certificat importé dans NPM (« Custom », par exemple par acme.sh) se
-  déclare dans `npm_custom_certificates`, NPM ne gardant que son premier nom.
-
-Dès qu'un certificat est associé, l'hôte a toujours **Force SSL** (http →
-https), **HTTP/2** et **HSTS** (`npm_hsts: true`). Le HSTS de NPM a des
-valeurs fixes : `max-age` de 2 ans et `preload`. Un navigateur qui l'a reçu
-refuse ensuite le HTTP pour ce nom pendant 2 ans : à n'activer qu'avec un
-HTTPS qui marche. Les sous-domaines (`npm_hsts_subdomains`) restent en dehors.
-Le conteneur n'envoie pas de HSTS lui-même, pour éviter un en-tête en double.
+Si NPM répond 502 alors que le déploiement passe, NPM ne joint pas le
+conteneur : voir le port `-T` côté `infra-alexis`.
 
 ## 2. GitHub
 
@@ -143,7 +100,8 @@ niveau du dépôt ; l'environnement `production` marche aussi pour les trois
 | Secret | Contenu |
 |---|---|
 | `DEPLOY_SSH_KEY` | la clé privée `deploy_key`, lignes `BEGIN`/`END` comprises |
-| `DEPLOY_SECRETS` | le bloc YAML de `deploy/secrets.example.yml` rempli (compte NPM) |
+
+Aucun identifiant NPM : le déploiement n'en a pas besoin.
 
 Sans `DEPLOY_HOST`, la CI construit et vérifie le site sans le déployer.
 
@@ -157,7 +115,7 @@ Depuis un poste, avec Ansible et la clé (même commande que la CI) :
 ```bash
 ansible-galaxy collection install -r deploy/requirements.yml
 DEPLOY_HOST=… ANSIBLE_CONFIG=deploy/ansible.cfg ANSIBLE_PRIVATE_KEY_FILE=deploy_key \
-  ansible-playbook deploy/site.yml -e @secrets.yml -e dist_dir=$PWD/dist
+  ansible-playbook deploy/site.yml -e dist_dir=$PWD/dist
 ```
 
 ## Au quotidien

@@ -3,7 +3,7 @@
 - name: Faits de l'utilisateur (uid, home)
   ansible.builtin.setup:
     gather_subset: [min]
-  tags: [always]   # aussi utile avec --tags npm
+  tags: [always]
 
 - name: Le linger est actif (les services tournent sans session ouverte)
   ansible.builtin.stat:

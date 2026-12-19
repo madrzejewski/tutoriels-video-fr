@@ -185,16 +185,20 @@ production est compté. Le pied de page le mentionne avec un bouton « Ne plus �
 
 ## Serveur et déploiement
 
-Le détail (préparation du serveur, NPM, certificat, variables et secrets GitHub, retour
-arrière) est dans [`deploy/README.md`](deploy/README.md). En bref :
+Le détail (préparation du serveur, variables et secrets GitHub, retour arrière) est dans
+[`deploy/README.md`](deploy/README.md). En bref :
 
 ```text
 Internet ──► Nginx Proxy Manager (TLS) ──► 127.0.0.1:18500 ──► conteneur Nginx (Podman rootless)
                                                               sous l'utilisateur tutoriels-video
 ```
 
-- **Le serveur** : un utilisateur Linux à part, `tutoriels-video`, préparé une fois en root par
-  `deploy/bootstrap-root.sh`. Le site vit dans `/home/tutoriels-video/site/` : une release par
+- **Ce qui n'est pas ici** : l'utilisateur Linux `tutoriels-video`, le port 18500 ouvert à NPM,
+  l'hôte NPM (`www` + apex), son certificat (TLS, HSTS, Cloudflare) et la surveillance
+  appartiennent au dépôt `infra-alexis` (son registre des sites, `docs/sites.md`). Ce dépôt ne
+  parle jamais à NPM : il ne déploie que le contenu, sous son utilisateur.
+- **Le serveur** : sous `tutoriels-video`, `deploy/bootstrap-root.sh` autorise la clé de la CI
+  (une fois, en root). Le site vit dans `/home/tutoriels-video/site/` : une release par
   déploiement, et un lien `current` vers celle en ligne.
 - **Le conteneur** : Nginx officiel, décrit par un quadlet (systemd `--user`), qui n'écoute que
   sur le loopback. Il fait toutes les redirections SEO ; NPM fait le TLS et le http → https.
@@ -202,8 +206,9 @@ Internet ──► Nginx Proxy Manager (TLS) ──► 127.0.0.1:18500 ──►
   site, lance `astro check` et la vérification des URL contre un Nginx de test (même image,
   mêmes montages que la production), puis `ansible-playbook deploy/site.yml`. La release part
   en rsync, `current` bascule d'un seul renommage : pas de coupure, et pas de redémarrage du
-  conteneur sauf si son unité change. L'hôte NPM et son certificat sont créés ou mis à jour par
-  l'API de NPM. Les pull requests font tout sauf le déploiement.
+  conteneur sauf si son unité change. Le playbook vérifie ensuite, sur le port local du
+  conteneur, que le site répond et que les redirections marchent. Les pull requests font tout
+  sauf le déploiement.
 
 Variables et secrets GitHub :
 
@@ -214,7 +219,6 @@ Variables et secrets GitHub :
 | `DEPLOY_KNOWN_HOSTS` | variable | ligne(s) `known_hosts` du serveur |
 | `PUBLIC_ANALYTICS_URL`, `PUBLIC_ANALYTICS_WEBSITE_ID` | variables | Umami (voir plus haut) |
 | `DEPLOY_SSH_KEY` | secret (environnement `production`) | clé privée de déploiement |
-| `DEPLOY_SECRETS` | secret (environnement `production`) | compte NPM, au format de `deploy/secrets.example.yml` |
 
 Config Nginx (`deploy/nginx/`) :
 

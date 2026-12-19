@@ -1,6 +1,7 @@
 # Build du site statique, vérifications, puis déploiement avec Ansible sous
 # l'utilisateur tutoriels-video du serveur : release envoyée par rsync, Nginx
-# en conteneur Podman rootless, hôte Nginx Proxy Manager par son API.
+# en conteneur Podman rootless. Jamais Nginx Proxy Manager : son hôte et le
+# certificat sont gérés par le dépôt infra-alexis.
 # Aucune valeur de connexion dans ce fichier : tout vient des variables et
 # secrets du dépôt (deploy/README.md).
 name: Build et déploiement
@@ -107,7 +108,6 @@ jobs:
           # 1 = montrer ce qui changerait, sans rien changer.
           DEPLOY_DRY_RUN: ${{ vars.DEPLOY_DRY_RUN }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_SECRETS: ${{ secrets.DEPLOY_SECRETS }}
           ANSIBLE_CONFIG: deploy/ansible.cfg
           ANSIBLE_FORCE_COLOR: "1"
         run: |
@@ -121,9 +121,8 @@ jobs:
           trap 'rm -rf "$work"' EXIT
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$work/key"
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$work/known_hosts"
-          printf '%s\n' "$DEPLOY_SECRETS" > "$work/secrets.yml"
           export ANSIBLE_PRIVATE_KEY_FILE="$work/key"
           export ANSIBLE_SSH_ARGS="-o UserKnownHostsFile=$work/known_hosts -o StrictHostKeyChecking=yes -o ControlMaster=auto -o ControlPersist=120s"
-          set -- -e "@$work/secrets.yml" -e "dist_dir=$PWD/dist" -e "release=$GITHUB_SHA"
+          set -- -e "dist_dir=$PWD/dist" -e "release=$GITHUB_SHA"
           if [ "${DEPLOY_DRY_RUN:-}" = "1" ]; then set -- "$@" --check --diff; fi
           ansible-playbook deploy/site.yml "$@"

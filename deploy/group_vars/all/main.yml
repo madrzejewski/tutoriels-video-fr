@@ -1,17 +1,16 @@
-# Réglages du déploiement, sans secret. Les secrets (compte NPM) viennent du
-# secret GitHub DEPLOY_SECRETS (deploy/secrets.example.yml), passé avec -e @fichier.
+# Réglages du déploiement. Aucun secret : la seule clé (SSH) vient de la CI.
 
 # --- Domaines -------------------------------------------------------------------
 # Le site, et l'apex qui redirige vers lui (301, même chemin : fait par le Nginx
-# du conteneur). Les deux noms partagent le même hôte NPM, donc le même certificat.
+# du conteneur). L'hôte NPM des deux noms et son certificat : dépôt infra-alexis.
 site_domain: www.tutoriels-video.fr
 site_aliases:
   - tutoriels-video.fr
 
 # --- Conteneur ------------------------------------------------------------------
 # Port publié sur le loopback de la machine, que NPM relaie. Jamais une adresse
-# publique : pas de TLS ni de filtrage ici. NPM tourne en Podman rootless : son
-# réseau pasta doit faire suivre ce port (option -T, deploy/README.md).
+# publique : pas de TLS ni de filtrage ici. Il est déclaré dans le registre des
+# sites d'infra-alexis, qui l'ouvre à NPM : changer les deux ensemble.
 services_bind: 127.0.0.1
 website_port: 18500
 # Branche stable (numéro pair) ; podman auto-update tire chaque nuit la
@@ -26,40 +25,3 @@ container_name: tutoriels-video-nginx
 dist_dir: "{{ playbook_dir }}/../dist"
 release: "{{ lookup('ansible.builtin.env', 'GITHUB_SHA') | default(lookup('ansible.builtin.pipe', 'date -u +%Y%m%d%H%M%S'), true) }}"
 releases_kept: 3
-
-# --- Nginx Proxy Manager --------------------------------------------------------
-# Son API, appelée depuis la machine elle-même. Identifiants : npm_identity et
-# npm_secret (DEPLOY_SECRETS).
-npm_api_url: http://127.0.0.1:8081
-npm_forward_host: "{{ services_bind }}"
-# Derrière Cloudflare (nuage orange) : adresse du visiteur lue dans
-# CF-Connecting-IP. Sans effet pour les requêtes qui ne viennent pas de
-# Cloudflare (NPM ne fait confiance qu'à ses plages).
-npm_cloudflare_real_ip: true
-# Ports que NPM publie sur la machine (ceux vers lesquels 80 et 443 sont
-# redirigés). Renseignés, le déploiement appelle le site à travers NPM et
-# échoue sur un 502/504. Vides : pas de vérification.
-npm_http_port: ""
-npm_https_port: ""
-# Certificat. Avec npm_certificate_id (son numéro dans NPM : Certificates, ou
-# l'URL de sa page), le playbook prend celui-là. Sinon, il cherche un
-# certificat de NPM qui couvre les deux noms (un wildcard compte). S'il n'y en
-# a pas : avec npm_dns_provider, il en demande un (défi DNS, identifiants dans
-# npm_dns_credentials) ; sans, l'hôte reste en HTTP et le déploiement
-# l'affiche en avertissement. Avec un certificat : SSL forcé (http → https) et
-# HTTP/2, toujours.
-npm_certificate_id: ""
-# HSTS envoyé par NPM (avec un certificat) : max-age de 2 ans et « preload »,
-# valeurs fixées par NPM. Les navigateurs qui l'ont vu refusent ensuite le
-# HTTP pour ce nom pendant 2 ans. Le conteneur n'envoie pas le sien (un seul
-# en-tête). Sous-domaines : seulement si tous ont du HTTPS.
-npm_hsts: true
-npm_hsts_subdomains: false
-npm_letsencrypt_email: "{{ npm_email | default('') }}"
-npm_dns_provider: ""            # nom du fournisseur chez NPM, par exemple acmedns
-npm_dns_propagation_seconds: 30
-# Certificats importés dans NPM (« Custom », par exemple par acme.sh) : NPM ne
-# garde que leur premier nom, leurs vrais noms sont donnés ici.
-#   - cn: tutoriels-video.fr
-#     names: [tutoriels-video.fr, "*.tutoriels-video.fr"]
-npm_custom_certificates: []

@@ -291,7 +291,7 @@ if (nginxBase) {
   if (!(await head('/')).get('cache-control')?.includes('must-revalidate')) headerProblems.push('HTML : pas de revalidation');
   // HSTS : ajouté par NPM, donc seulement en HTTPS (contre la production), et jamais en double.
   const hsts = (await head('/')).get('strict-transport-security');
-  if (nginxBase.startsWith('https:') && !hsts) headerProblems.push('HSTS absent (réglage npm_hsts de NPM)');
+  if (nginxBase.startsWith('https:') && !hsts) headerProblems.push('HSTS absent (hôte NPM, géré par infra-alexis)');
   if (hsts?.includes(',')) headerProblems.push(`HSTS en double : ${hsts}`);
   if (!(await head('/wp-content/uploads/2011/08/ssh-1.png.webp')).get('content-type')?.startsWith('image/webp')) headerProblems.push('WebP : mauvais Content-Type');
   if (!(await head('/feed/')).get('content-type')?.startsWith('application/rss+xml')) headerProblems.push('/feed/ : mauvais Content-Type');
