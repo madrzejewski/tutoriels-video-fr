@@ -62,8 +62,8 @@
       "title": "Qui écrit ces tutos ?",
       "intro": "",
       "posts": [],
-      "html": "<p>Je suis Alexis Madrzejewski. J’ai commencé ce site au lycée, et l’administration Linux est devenue mon métier depuis : j’ai passé treize ans chez un hébergeur web, du support technique à l’exploitation de ses plateformes. Mon parcours et mes articles techniques sont sur <a href=\"https://madrzejewski.com/\">madrzejewski.com</a>, avec mes <a href=\"https://madrzejewski.com/consulting/\">prestations d’administration de serveurs Linux, d’automatisation et d’infogérance</a>.</p>"
+      "html": "<p>Je suis <a href=\"https://madrzejewski.com/a-propos/\" rel=\"author\">Alexis Madrzejewski</a>. J’ai créé ce site en 2009, quand j’étais lycéen puis étudiant. Je ne le suis plus depuis longtemps : l’administration Linux est devenue mon métier, et j’ai passé treize ans chez un hébergeur web, du support technique à l’exploitation de ses plateformes. Mon parcours et mes articles techniques sont sur <a href=\"https://madrzejewski.com/\">madrzejewski.com</a>, avec mes <a href=\"https://madrzejewski.com/consulting/\">prestations d’administration de serveurs Linux, d’automatisation et d’infogérance</a>.</p>"
     }
   ],
-  "updated": "2026-11-30T08:53:15Z"
+  "updated": "2026-12-23T17:25:20Z"
 }

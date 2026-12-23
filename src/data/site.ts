@@ -19,14 +19,45 @@ export const SITE = {
 export const AUTHOR = {
   name: 'Alexis Madrzejewski',
   url: 'https://madrzejewski.com/',
+  /** Page de référence de l'auteur : url du Person, rel="author", article:author. */
+  about: 'https://madrzejewski.com/a-propos/',
   consulting: 'https://madrzejewski.com/consulting/',
   contact: 'https://madrzejewski.com/contact/',
   linkedin: 'https://www.linkedin.com/in/madrzejewskialexis/',
+  github: 'https://github.com/madrzejewski',
+  gitlab: 'https://gitlab.com/madrzejewski',
   description:
-    "Ingénieur Linux, DevOps et infrastructure. J'ai créé Tutoriels-Video en 2009 ; mon parcours, mes articles et mes prestations sont sur madrzejewski.com.",
-  /** Même @id que le schéma Yoast du site WordPress, pour la continuité. */
-  id: 'https://www.tutoriels-video.fr/#/schema/person/148b40e9caa3e100441a50c6419e0c8b',
+    "Ingénieur Linux, DevOps et infrastructure. J'ai créé Tutoriels-Video en 2009, quand j'étais lycéen puis étudiant ; l'administration Linux est devenue mon métier depuis. Mon parcours, mes articles et mes prestations sont sur madrzejewski.com.",
+  /**
+   * Le même @id que le Person de madrzejewski.com (src/lib/schema.ts du dépôt
+   * pro-website) : les moteurs relient les deux sites à une seule personne.
+   */
+  id: 'https://madrzejewski.com/a-propos/#person',
 } as const;
+
+/** L'auteur pour le JSON-LD, le même sur toutes les pages. */
+export const PERSON_SCHEMA = {
+  '@type': 'Person',
+  '@id': AUTHOR.id,
+  name: AUTHOR.name,
+  url: AUTHOR.about,
+  description: AUTHOR.description,
+  sameAs: [AUTHOR.about, AUTHOR.url, AUTHOR.linkedin, AUTHOR.github, AUTHOR.gitlab],
+};
+
+/** Le site pour le JSON-LD : créé, écrit et publié par l'auteur. */
+export const WEBSITE_SCHEMA = {
+  '@type': 'WebSite',
+  '@id': `${SITE.origin}/#website`,
+  url: `${SITE.origin}/`,
+  name: SITE.name,
+  description: SITE.tagline,
+  inLanguage: 'fr-FR',
+  dateCreated: '2009-06',
+  author: { '@id': AUTHOR.id },
+  creator: { '@id': AUTHOR.id },
+  publisher: { '@id': AUTHOR.id },
+};
 
 /** Catégories affichées dans le menu (les 4 indexées). */
 export const NAV = [

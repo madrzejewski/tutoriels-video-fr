@@ -4,7 +4,7 @@
 // autres restent en noindex et hors du sitemap.
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { SITE, AUTHOR, absolute } from '../../data/site';
+import { SITE, PERSON_SCHEMA, WEBSITE_SCHEMA, absolute } from '../../data/site';
 import { categories, categoryBySlug, categoryUrl, getPosts, inCategory, type Category } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -31,8 +31,8 @@ const schema = [
       { '@type': 'ListItem', position: parent ? 3 : 2, name: category.name },
     ],
   },
-  { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: SITE.name, publisher: { '@id': AUTHOR.id }, inLanguage: 'fr-FR' },
-  { '@type': 'Person', '@id': AUTHOR.id, name: AUTHOR.name, url: AUTHOR.url, sameAs: [AUTHOR.url] },
+  WEBSITE_SCHEMA,
+  PERSON_SCHEMA,
 ];
 ---
 <Base title={title} description={category.description || undefined} path={path} noindex={!category.indexed} schema={schema}>

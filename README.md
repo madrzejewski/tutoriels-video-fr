@@ -160,7 +160,7 @@ de thème et à la mesure d'audience. Pas de framework.
 ## SEO
 
 - title, meta description, canonical, Open Graph, `robots` par page (`src/layouts/Base.astro`) ;
-- JSON-LD : Article, WebPage, BreadcrumbList, WebSite et Person (même `@id` qu'avec Yoast) ;
+- JSON-LD : Article, WebPage, BreadcrumbList, WebSite et Person (même `@id` que sur madrzejewski.com, `url` vers sa page À propos) ;
 - sitemaps aux noms de Yoast (`/sitemap_index.xml`, `/post-sitemap.xml`, `/page-sitemap.xml`,
   `/category-sitemap.xml`), pour que les déclarations de la Search Console restent valides ;
 - `/robots.txt`, `/llms.txt`, flux RSS sur `/feed/` ;

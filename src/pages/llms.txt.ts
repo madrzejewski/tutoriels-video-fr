@@ -8,7 +8,7 @@ export async function GET() {
   const lines = [
     `# ${SITE.name}`,
     '',
-    `> Tutoriels vidéo gratuits en français sur Linux, la ligne de commande et l'administration d'un serveur dédié Debian. Créé en ${SITE.founded} par ${AUTHOR.name} (${AUTHOR.url}), revu et mis à jour en 2026.`,
+    `> Tutoriels vidéo gratuits en français sur Linux, la ligne de commande et l'administration d'un serveur dédié Debian. Créé en ${SITE.founded} par ${AUTHOR.name} (${AUTHOR.about}) quand il était lycéen puis étudiant, revu et mis à jour en 2026. Il est aujourd'hui ingénieur Linux, DevOps et infrastructure.`,
     '',
   ];
   const listed = new Set<string>();
