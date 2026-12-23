@@ -1,5 +1,6 @@
 ---
 title: "Quelques commandes Unix indispensables"
+seoTitle: "Commandes Linux et Unix de base indispensables"
 description: "Les commandes de base de la console Linux : se déplacer, lister, lire et manipuler des fichiers, changer les droits avec chmod et chown. Version à jour."
 date: 2010-12-29T16:27:57Z
 updated: 2026-11-30T08:49:03Z

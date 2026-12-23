@@ -1,5 +1,6 @@
 ---
 title: "Installation et configuration d'un serveur FreeNAS (TrueNAS)"
+seoTitle: "FreeNAS (TrueNAS) : installer un serveur NAS"
 description: "FreeNAS est devenu TrueNAS : transformer un PC en serveur de fichiers en 2026, avec XigmaNAS ou OpenMediaVault pour les machines plus modestes."
 date: 2009-11-02T19:32:58Z
 updated: 2026-11-30T09:01:40Z

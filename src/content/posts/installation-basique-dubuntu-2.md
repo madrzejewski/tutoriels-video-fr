@@ -1,5 +1,6 @@
 ---
 title: "Installation basique d'Ubuntu"
+seoTitle: "Installer Ubuntu sur un PC : installation pas à pas"
 description: "Installer Ubuntu sur un ordinateur vierge ou en remplaçant Windows : clé USB, démarrage, installateur, chiffrement du disque et partitions. Version 2026."
 date: 2010-07-11T17:19:06Z
 updated: 2026-11-30T08:49:14Z

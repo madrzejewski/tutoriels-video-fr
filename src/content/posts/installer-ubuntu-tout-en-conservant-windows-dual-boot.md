@@ -1,5 +1,6 @@
 ---
 title: "Installer Ubuntu tout en conservant Windows (dual boot)"
+seoTitle: "Installer Ubuntu en dual boot avec Windows 11 ou 10"
 description: "Installer Ubuntu tout en gardant Windows 10 ou 11 : préparation, BitLocker, clé USB, option « à côté de Windows » et menu de démarrage, version 2026."
 date: 2010-07-11T17:18:44Z
 updated: 2026-11-30T08:49:09Z

@@ -1,5 +1,6 @@
 ---
 title: "Quelques commandes Unix avancées"
+seoTitle: "Commandes Linux avancées : ps, find, grep, sed"
 description: "Commandes Unix avancées : processus avec ps, top et kill, recherche avec find et locate, filtres grep, sed, cut, sort et wc, et les pipes, version 2026."
 date: 2011-01-20T20:24:19Z
 updated: 2026-11-30T08:49:02Z

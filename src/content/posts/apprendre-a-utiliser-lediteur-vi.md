@@ -1,6 +1,7 @@
 ---
 title: "Apprendre à utiliser l'éditeur vi (et Vim)"
-description: "Les bases de vi et Vim pour éditer des fichiers sur un serveur : déplacements, modes, copier-coller, recherche, sauvegarde et un .vimrc propre en 2026."
+seoTitle: "Éditeur vi et Vim : commandes de base et quitter vi"
+description: "Les commandes de base de vi et Vim pour éditer un fichier sur un serveur : modes, déplacements, copier-coller, recherche, enregistrer et quitter vi."
 date: 2011-08-13T08:28:13Z
 updated: 2026-11-30T08:48:59Z
 categories: ["serveur_dedie"]

@@ -1,6 +1,7 @@
 ---
 title: "Quelques astuces pour rendre votre site internet plus rapide"
-description: "Accélérer un site web en 2026 : mesurer avec PageSpeed Insights et les DevTools, compression gzip et Brotli, cache navigateur, images WebP et AVIF, HTTP/2."
+seoTitle: "Site web lent ? Astuces pour l'accélérer"
+description: "Site web lent ? Mesurer avec PageSpeed Insights et les DevTools, puis accélérer : gzip et Brotli, cache navigateur, images WebP et AVIF, HTTP/2."
 date: 2011-05-08T14:09:44Z
 updated: 2026-11-30T08:51:21Z
 categories: ["autres","webdev"]

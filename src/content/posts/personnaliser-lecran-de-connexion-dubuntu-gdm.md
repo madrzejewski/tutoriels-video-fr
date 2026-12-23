@@ -1,5 +1,6 @@
 ---
 title: "Personnaliser l'écran de connexion d'Ubuntu (GDM)"
+seoTitle: "GDM : personnaliser l'écran de connexion d'Ubuntu"
 description: "Personnaliser l'écran de connexion d'Ubuntu (GDM) en 2026 : connexion automatique, options du greeter, fond d'écran et ce qu'est devenu GDM2Setup."
 date: 2010-07-22T16:03:40Z
 updated: 2026-11-30T09:01:35Z

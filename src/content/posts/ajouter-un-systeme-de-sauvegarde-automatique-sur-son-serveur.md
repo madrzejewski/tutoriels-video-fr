@@ -1,5 +1,6 @@
 ---
 title: "Ajouter un système de sauvegarde automatique sur son serveur"
+seoTitle: "Sauvegarde automatique d'un serveur Linux"
 description: "Sauvegarder un serveur Debian automatiquement : backup-manager mis à jour, dumps MariaDB propres, puis restic chiffré avec un minuteur systemd."
 date: 2011-09-02T12:44:57Z
 updated: 2026-11-30T08:48:56Z

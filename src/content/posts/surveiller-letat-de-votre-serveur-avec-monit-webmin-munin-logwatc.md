@@ -1,5 +1,6 @@
 ---
 title: "Surveiller l'état de votre serveur avec Monit et Webmin"
+seoTitle: "Monitoring d'un serveur avec Monit, Webmin et Munin"
 description: "Surveiller un serveur Debian avec Monit, Webmin, Logwatch et Munin : installation et configuration à jour, sécurité des interfaces web et alternatives."
 date: 2011-09-25T13:01:52Z
 updated: 2026-11-30T08:48:55Z

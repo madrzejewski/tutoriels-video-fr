@@ -1,5 +1,6 @@
 ---
 title: "Le multimédia et les codecs propriétaires sur Ubuntu"
+seoTitle: "Codecs sur Ubuntu : lire MP3, vidéos et DVD"
 description: "Lire MP3, vidéos et DVD sur Ubuntu : la fin de Medibuntu, ubuntu-restricted-extras, libdvd-pkg et VLC, ce qui a changé pour les codecs depuis 2010."
 date: 2010-08-19T08:04:04Z
 updated: 2026-11-30T09:01:34Z
