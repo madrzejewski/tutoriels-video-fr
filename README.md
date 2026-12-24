@@ -113,6 +113,23 @@ garde la note de mise à jour et le lien vers l'archive d'origine, et normalise 
 en chemins relatifs. Les liens « Télécharger la vidéo » vers `/videos/` sont retirés : les
 fichiers ne sont plus hébergés.
 
+### Ajouter ou modifier un contenu
+
+`/llms.txt` et `/llms-full.txt` se mettent à jour tout seuls : ils sont générés au build à
+partir des collections (`src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts`, briques communes
+dans `src/lib/llms.ts`). Ils ne s'éditent jamais à la main. Pour qu'un contenu y apparaisse
+correctement :
+
+- un article a un `title`, une `description` (elle sert aussi de résumé pour les IA), des dates
+  `date`/`updated` justes et au moins une catégorie indexée dans `categories` ;
+- s'il fait partie d'une série, son slug va dans la bonne section de `src/data/home.json` (sinon
+  il tombe dans « Autres tutoriels » de `llms.txt`) ;
+- un nouveau type de contenu (une autre collection, une nouvelle page hors `src/content/pages/`)
+  doit être ajouté à `llmsContent()` dans `src/lib/llms.ts`.
+
+`npm run verify` échoue si une URL des sitemaps manque dans l'un des deux fichiers, si un fichier
+liste une URL qui n'existe pas, est en noindex ou en double, ou si le total annoncé est faux.
+
 Pour ajouter une image à la une : une entrée dans `scripts/covers/covers.json`, puis générer les
 images et relancer l'import.
 
@@ -163,7 +180,7 @@ de thème et à la mesure d'audience. Pas de framework.
 - JSON-LD : Article, WebPage, BreadcrumbList, WebSite et Person (même `@id` que sur madrzejewski.com, `url` vers sa page À propos) ;
 - sitemaps aux noms de Yoast (`/sitemap_index.xml`, `/post-sitemap.xml`, `/page-sitemap.xml`,
   `/category-sitemap.xml`), pour que les déclarations de la Search Console restent valides ;
-- `/robots.txt`, `/llms.txt`, flux RSS sur `/feed/` ;
+- `/robots.txt` (robots d'IA explicitement autorisés), `/llms.txt` et `/llms-full.txt`, flux RSS sur `/feed/` ;
 - seules les 4 catégories indexées sur WordPress sont indexables, les autres sont en `noindex` ;
 - dates de publication et de mise à jour dans la page, le JSON-LD, les balises `article:*`, le
   flux RSS et les sitemaps (`<lastmod>` = mise à jour).

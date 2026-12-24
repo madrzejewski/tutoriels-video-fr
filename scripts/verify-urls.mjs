@@ -4,7 +4,8 @@
  *   docker compose run --rm web npm run verify
  *       Contrôles sur les fichiers : URL indexées présentes, contenus retirés
  *       absents du build et couverts par une règle Nginx, ?p=ID, liens internes,
- *       ancres, canonical, liens externes en nofollow (sauf mes sites), sitemaps.
+ *       ancres, canonical, liens externes en nofollow (sauf mes sites), sitemaps,
+ *       llms.txt et llms-full.txt (tous les contenus, aucune URL morte).
  *
  *   docker compose --profile nginx up -d nginx
  *   docker compose run --rm web npm run verify -- --nginx http://nginx:8080
@@ -204,8 +205,37 @@ const ids = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
     if (!noindex && !listedSet.has(p)) problems.push(`${p} indexable mais absent des sitemaps`);
   }
   for (const p of liveUrls) if (!listedSet.has(p)) problems.push(`${p} (sitemap WordPress) absent des nouveaux sitemaps`);
-  for (const f of ['robots.txt', 'llms.txt', 'feed/index.xml']) if (!(await exists(path.join(dist, f)))) problems.push(`${f} absent`);
+  for (const f of ['robots.txt', 'llms.txt', 'llms-full.txt', 'feed/index.xml']) if (!(await exists(path.join(dist, f)))) problems.push(`${f} absent`);
+  const robots = await fs.readFile(path.join(dist, 'robots.txt'), 'utf8').catch(() => '');
+  for (const f of ['llms.txt', 'llms-full.txt']) if (!robots.includes(`${ORIGIN}/${f}`)) problems.push(`robots.txt ne cite pas ${f}`);
   section('Sitemaps, robots.txt, llms.txt, flux RSS', problems, `${listed.length} URL dans les sitemaps`);
+
+  // llms.txt et llms-full.txt suivent le contenu : chaque article et page des
+  // sitemaps y est, et ils ne listent que des URL vivantes, sans doublon.
+  const llmsProblems = [];
+  const content = new Set(locs(await fs.readFile(path.join(dist, 'post-sitemap.xml'), 'utf8').catch(() => ''))
+    .concat(locs(await fs.readFile(path.join(dist, 'page-sitemap.xml'), 'utf8').catch(() => '')))
+    .filter(u => !/\.(png|jpe?g|gif|webp)$/i.test(u)).map(toPath).filter(p => p !== '/'));
+  const known = new Set([...listedSet, '/feed/', '/llms.txt', '/llms-full.txt']);
+  let count = 0;
+  for (const f of ['llms.txt', 'llms-full.txt']) {
+    const txt = await fs.readFile(path.join(dist, f), 'utf8').catch(() => '');
+    const own = [...txt.matchAll(/https?:\/\/[^\s)<>"]+/g)].map(m => m[0]).filter(u => u.startsWith(ORIGIN + '/')).map(toPath);
+    const linked = [...txt.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(m => m[1]).filter(u => u.startsWith(ORIGIN + '/')).map(toPath);
+    for (const p of content) if (!linked.includes(p)) llmsProblems.push(`${f} : ${p} manque`);
+    for (const p of new Set(own)) if (!known.has(p)) llmsProblems.push(`${f} : ${p} n'est pas une URL indexable du site`);
+    const seen = new Set();
+    for (const p of linked.filter(p => content.has(p))) {
+      if (seen.has(p)) llmsProblems.push(`${f} : ${p} listé deux fois`);
+      seen.add(p);
+    }
+    count += own.length;
+  }
+  const full = await fs.readFile(path.join(dist, 'llms-full.txt'), 'utf8').catch(() => '');
+  const total = Number(full.match(/^## Articles \((\d+) au total\)/m)?.[1]);
+  const nPosts = locs(await fs.readFile(path.join(dist, 'post-sitemap.xml'), 'utf8').catch(() => '')).filter(u => !/\.(png|jpe?g|gif|webp)$/i.test(u)).length;
+  if (total !== nPosts) llmsProblems.push(`llms-full.txt annonce ${total} articles, le post-sitemap en a ${nPosts}`);
+  section('llms.txt et llms-full.txt à jour', llmsProblems, `${content.size} contenus, ${count} liens vers le site`);
 }
 
 // ------------------------------------------------------------------ 6. Nginx (HTTP)
@@ -274,6 +304,7 @@ if (nginxBase) {
     ['/apple-touch-icon.png', 200],
     ['/wp-content/uploads/2011/08/ssh-1.png.webp', 200],
     ['/llms.txt', 200],
+    ['/llms-full.txt', 200],
     ['/recherche/', 200],
     ['/pagefind/pagefind.js', 200],
     ['/videos/', 410],
